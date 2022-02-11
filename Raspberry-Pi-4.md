@@ -8,7 +8,7 @@
   * [Home Assistant](##Home-Assistant)<br>
   * [Grafana](##Grafana)<br>
   * [Pi-Hole](##Pi-Hole)<br>
-  * [PiVPN](##PiVPN)<br>
+  * [PiVPN](#PiVPN)<br>
 * [Potential Programs](#Potential-Programs)<br>
   * [NGINX](##NGINX)<br>
   * [CUPS](##CUPS)<br>
