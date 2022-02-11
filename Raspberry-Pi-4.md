@@ -1,9 +1,11 @@
 # Setting up the Raspberry Pi 4
 
-# Watchdog - resetting the Pi when it fails
-# XRDP - remote desktop
-# Docker - containerize programs
-# Home Assistant - smart home automation
-# Grafana - monitor the Pi hardware
-# Pi-Hole - network-wide ad blocking
-# PiVPN - turn the Pi into a VPN
+# Installed Programs
+## Watchdog - reset the Pi when it fails
+## XRDP - remote desktop
+## Docker - containerize programs
+## Portainer - provides GUI for docker containers
+## Home Assistant - smart home automation
+## Grafana - monitor the Pi hardware
+## Pi-Hole - network ad-blocking
+## PiVPN - turn the Pi into a VPN
