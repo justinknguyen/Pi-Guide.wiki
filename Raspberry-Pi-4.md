@@ -14,7 +14,7 @@
   * [CUPS](#CUPS)<br>
 
 # Setting up the Raspberry Pi 4
-The following model was purchased from Canakit: https://www.canakit.com/raspberry-pi-4-starter-kit.html
+The following model was purchased from CanaKit: https://www.canakit.com/raspberry-pi-4-starter-kit.html
 * Raspberry Pi 4 Model B with 1.5GHz 64-bit quad-core ARMv8 CPU
 * 4GB RAM
 * CanaKit 3.5A USB-C Power Supply with Noise Filter (UL Listed) specially designed for the Raspberry Pi 4 (5-foot cable)
@@ -23,6 +23,8 @@ The following model was purchased from Canakit: https://www.canakit.com/raspberr
 * Micro HDMI to HDMI Cable (6-foot cable)
 * SanDisk 32GB Class 10 MicroSD Card 
 * USB Card Reader Dongle
+## Modification to CanaKit Fan
+The provided case fan runs at 100% and thus outputs too much noise. Installing a 30 Ohm resistor between the power pin of the Pi and the case fan lowers the noise output to a bearable level while providing enough cooling.
 
 # Installed Programs
 The following programs should be installed and configured in the order listed.
