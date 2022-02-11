@@ -14,6 +14,16 @@
   * [CUPS](#CUPS)<br>
 
 # Setting up the Raspberry Pi 4
+The following model was purchased from Canakit: https://www.canakit.com/raspberry-pi-4-starter-kit.html
+* Components:
+  * Raspberry Pi 4 Model B with 1.5GHz 64-bit quad-core ARMv8 CPU
+  * 4GB RAM
+  * CanaKit 3.5A USB-C Power Supply with Noise Filter (UL Listed) specially designed for the Raspberry Pi 4 (5-foot cable)
+  * CanaKit Premium Black Case (High Gloss), Set of 3 Aluminum Heat Sinks
+  * CanaKit Fan
+  * Micro HDMI to HDMI Cable (6-foot cable)
+  * SanDisk 32GB Class 10 MicroSD Card 
+  * USB Card Reader Dongle
 
 # Installed Programs
 The following programs should be installed and configured in the order listed.
