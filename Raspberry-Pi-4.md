@@ -18,7 +18,7 @@ network ad-blocking
 ## PiVPN 
 turn the Pi into a VPN
 
-# Interesting Programs to Install
+# Potential Programs
 ## NGINX
 create own website
 ## CUPS
