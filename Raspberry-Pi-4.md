@@ -41,8 +41,11 @@ You can download the required files for SSH and Internet here:
 * [ssh](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/ssh) <br>
 * [wpa_supplicant.conf](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/wpa_supplicant.conf)
 <br><br>
-### Adding a Profile <br>
-Once enabling SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we will manage the Raspberry Pi from now on instead of using the Pi desktop.
+### Optional: Change Password <br>
+Once enabling SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we will manage the Raspberry Pi from now on instead of using the Pi desktop.<br><br>
+If you setup the Pi with a monitor, you should already have been presented with the option to change your password. If you setup the Pi headless you will need to SSH into the Pi using PuTTY with the Pi's IP address. The IP address of the Pi can be found under your router settings. The default username is pi and the password is raspberry. <br>
+Once you SSH in, type the following to change your password:
+`passwd`
 
 # Installed Programs
 The following programs should be installed and configured in the order listed.
