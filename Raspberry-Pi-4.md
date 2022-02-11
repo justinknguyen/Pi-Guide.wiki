@@ -1,6 +1,7 @@
 # Setting up the Raspberry Pi 4
 
 # Installed Programs
+The following programs should be installed and configured in the order listed.
 ## Watchdog 
 reset the Pi when it fails
 ## XRDP 
