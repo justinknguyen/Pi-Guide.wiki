@@ -1,6 +1,7 @@
 # Table of Contents
 * [Getting Started](#Getting-Started) <br>
   * [Building the Raspberry Pi 4](#Building-the-Raspberry-Pi-4)<br>
+  * [Setting up the Raspberry Pi 4](#Setting-up-the-Raspberry-Pi-4)<br>
 * [Installed Programs](#Installed-Programs)<br>
   * [Watchdog](#Watchdog)<br>
   * [XRDP](#XRDP)<br>
@@ -26,10 +27,10 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 * USB Card Reader Dongle
 ## Building the Raspberry Pi 4
 A good youtube video to follow for building and setup is https://www.youtube.com/watch?v=7rcNjgVgc-I <br>
-
 ### Modification to CanaKit Fan
 The provided case fan outputs too much noise running at 100% constantly. <br><br>
 Installing a 30 Ohm resistor between the power pin of the Pi and the case fan lowers the noise output to a bearable level while providing enough cooling.
+## Setting up the Raspberry Pi 4
 
 # Installed Programs
 The following programs should be installed and configured in the order listed.
