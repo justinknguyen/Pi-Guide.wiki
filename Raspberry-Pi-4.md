@@ -38,6 +38,7 @@ Once imaged onto the MicroSD card, insert into the Pi 4 and then connect your mo
 ### Setup Headless <br>
 If you want to setup the Pi headless (via SSH terminal instead of a monitor and Pi desktop), you need to enable SSH and Internet prior to inserting the card into the Pi 4. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br>
 [ssh](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/ssh)
+[wpa_supplicant.conf](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/wpa_supplicant.conf)
 <br><br>
 ### Adding a Profile <br>
 Once enabling SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we will manage the Raspberry Pi from now on instead of using the Pi desktop.
