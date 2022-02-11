@@ -1,0 +1,1 @@
+Setting up the Raspberry Pi Zero 2 W
