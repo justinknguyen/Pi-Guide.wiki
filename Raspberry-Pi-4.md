@@ -1,5 +1,5 @@
 # Table of Contents
-* [Setting up the Raspberry Pi 4](#Setting-up-the-Raspberry-Pi-4) <br>
+* [Setup](#Setup) <br>
 * [Installed Programs](#Installed-Programs)<br>
   * [Watchdog](#Watchdog)<br>
   * [XRDP](#XRDP)<br>
@@ -13,7 +13,7 @@
   * [NGINX](#NGINX)<br>
   * [CUPS](#CUPS)<br>
 
-# Setting up the Raspberry Pi 4
+# Setup
 The following model was purchased from CanaKit: https://www.canakit.com/raspberry-pi-4-starter-kit.html
 * Raspberry Pi 4 Model B with 1.5GHz 64-bit quad-core ARMv8 CPU
 * 4GB RAM
