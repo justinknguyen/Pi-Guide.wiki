@@ -32,12 +32,12 @@ The provided case fan outputs too much noise running at 100% constantly. <br><br
 Installing a 30 Ohm resistor between the power pin of the Pi and the case fan lowers the noise output to a bearable level while providing enough cooling.
 ## Setting up the Raspberry Pi 4
 **Setup with Monitor** <br>
-The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without an additional computer. <br><br>
+The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without an additional computer. You still require a monitor to setup the Pi. <br><br>
 If you rather use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. <br>
-Once imaged onto the MicroSD card, insert into the Pi 4 and then connect your mouse, keyboard, and HDMI cable to continue setup using the Pi Desktop. Once done, enable SSH under Preferences>Raspberry Pi Configuration>Interfaces <br><br>
+Once imaged onto the MicroSD card, insert into the Pi 4 and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under Preferences>Raspberry Pi Configuration>Interfaces. <br><br>
 **Setup Headless** <br>
-If you want to setup the Pi headless (via SSH terminal instead of Pi Desktop), you need to enable SSH and Internet prior to inserting the card into the Pi 4. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br><br>
-Once enabling SSH through either of the above methods, download an terminal to SSH into the Pi, such as PuTTy https://www.putty.org/. This is how we will manage the Raspberry Pi from now on instead of using the Pi Desktop.
+If you want to setup the Pi headless (via SSH terminal instead of Pi desktop), you need to enable SSH and Internet prior to inserting the card into the Pi 4. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br><br>
+Once enabling SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we will manage the Raspberry Pi from now on instead of using the Pi desktop.
 
 # Installed Programs
 The following programs should be installed and configured in the order listed.
