@@ -24,7 +24,7 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 * SanDisk 32GB Class 10 MicroSD Card 
 * USB Card Reader Dongle
 ## Modification to CanaKit Fan
-The provided case fan outputs too much noise running at 100% constantly. <br>
+The provided case fan outputs too much noise running at 100% constantly. <br><br>
 Installing a 30 Ohm resistor between the power pin of the Pi and the case fan lowers the noise output to a bearable level while providing enough cooling.
 
 # Installed Programs
