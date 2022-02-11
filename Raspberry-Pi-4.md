@@ -43,7 +43,7 @@ You can download the required files for SSH and Internet here:
 <br><br>
 ### Optional: Change Password <br>
 Once enabling SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we will manage the Raspberry Pi from now on instead of using the Pi desktop.<br><br>
-If you setup the Pi with a monitor, you should already have been presented with the option to change your password. If you setup the Pi headless you will need to SSH into the Pi using PuTTY with the Pi's IP address. The IP address of the Pi can be found under your router settings. The default username is pi and the password is raspberry. <br>
+If you setup the Pi with a monitor, you should already have been presented with the option to change your password. If you setup the Pi headless you will need to SSH into the Pi using PuTTY with the Pi's IP address. The IP address of the Pi can be found under your router settings. The default username is pi and the password is raspberry. <br><br>
 Once you SSH in, type the following to change your password:
 `passwd`
 
