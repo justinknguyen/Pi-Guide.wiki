@@ -1,3 +1,14 @@
+# Table of Contents
+* [Setting up the Raspberry Pi Zero 2 W](#Setting-up-the-Raspberry-Pi-Zero-2-W) <br>
+* [Installed Programs](#Installed-Programs)<br>
+  * [Room Assistant](##Room-Assistant)<br>
+  * [Mosquitto](##Mosquitto)<br>
+  * [Watchdog](##Watchdog)<br>
+  * [XRDP](##XRDP)<br>
+  * [Pi-Hole](##Pi-Hole)<br>
+* [Potential Programs](#Potential-Programs)<br>
+  * [RetroPie](##RetroPie)<br>
+
 # Setting up the Raspberry Pi Zero 2 W
 
 # Installed Programs
