@@ -4,4 +4,4 @@
 # XRDP - remote desktop
 # Mosquitto - MQTT communication with Pi 4
 # Room Assistant - room presence detection
-# Pi-Hole - network-wide ad blocking
+# Pi-Hole - network-wide adblocking
