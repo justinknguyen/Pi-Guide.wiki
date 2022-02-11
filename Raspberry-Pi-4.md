@@ -1,5 +1,4 @@
-[Setup](# 
-Setting up the Raspberry Pi 4)
+[Setup](#Setting-up-the-Raspberry-Pi-4)
 
 # Setting up the Raspberry Pi 4
 
