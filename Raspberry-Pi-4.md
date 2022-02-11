@@ -35,7 +35,8 @@ Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4
 Turn the Pi into a VPN server. When connected to any public network, being able to VPN to the Pi at home provides you with security/privacy and all access to your home network (i.e., essentially connected to your home WiFi network while away from home).
 
 # Potential Programs
+These programs are interesting but I do not see any use for it for now.
 ## NGINX
-create own website
+Create your own website hosted on your Pi.
 ## CUPS
-turn wired printer into wireless
+Turn any wired/old printer into wireless printer.
