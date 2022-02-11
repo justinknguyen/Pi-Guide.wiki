@@ -31,10 +31,10 @@ A good YouTube video for building and setup: https://www.youtube.com/watch?v=7rc
 The provided case fan outputs too much noise running at 100% constantly. <br><br>
 Installing a 30 Ohm resistor between the power pin of the Pi and the case fan lowers the noise output to a bearable level while providing enough cooling.
 ## Setting up the Raspberry Pi 4
-The above YouTube link shows how to setup the Pi 4, however, this assumes you got the CanaKit package. The CanaKit package pre-installs "Noobs" on the provided MicroSD card which provides a GUI to install the Raspberry Pi OS without a computer. <br><br>
+The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without a computer. <br><br>
 If you rather use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. <br>
-Connect your MicroSD card to your computer and install Raspberry Pi OS onto the card. Insert it back into the Pi and connect your mouse, keyboard, and HDMI cable to continue with the setup. <br><br>
-If you don't want to continue the setup using the Raspberry Pi desktop, you can enable SSH and WiFi after installing Raspberry Pi OS onto your MicroSD card.
+Once imaged onto the MicroSD card, insert into the Pi 4 and then connect your mouse, keyboard, and HDMI cable to continue setup using the Pi Desktop. <br><br>
+If you want to setup the Pi headless (via SSH terminal instead of Pi Desktop), you need to enable SSH and WiFi prior to inserting the card into the Pi 4.
 
 # Installed Programs
 The following programs should be installed and configured in the order listed.
