@@ -29,7 +29,7 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 A good YouTube video for building and setup: https://www.youtube.com/watch?v=7rcNjgVgc-I <br>
 ### Modification to CanaKit Fan
 The provided case fan outputs too much noise running at 100% constantly. <br><br>
-Installing a 30 Ohm resistor between the power pin of the Pi and the case fan lowers the noise output to a bearable level while providing enough cooling.
+Installing a 30 Ohm resistor in series between the power pin of the Pi and the case fan lowers the noise output to a quiet level while providing enough cooling.
 ## Setting up the Raspberry Pi 4
 ### Setup with Monitor <br>
 The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without an additional computer. You still require a monitor to setup the Pi. <br><br>
