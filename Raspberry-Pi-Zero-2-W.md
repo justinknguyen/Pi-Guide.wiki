@@ -12,6 +12,6 @@ room presence detection
 ## Pi-Hole
 network ad-blocking
 
-# Interesting Programs to Install
+# Potential Programs
 ## RetroPie
 emulator for retro gaming consoles
