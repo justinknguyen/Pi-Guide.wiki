@@ -21,3 +21,5 @@ turn the Pi into a VPN
 # Interesting Programs to Install
 ## NGINX
 create own website
+## CUPS
+turn wired printer into wireless
