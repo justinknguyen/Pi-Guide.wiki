@@ -18,21 +18,21 @@
 # Installed Programs
 The following programs should be installed and configured in the order listed.
 ## Watchdog 
-reset the Pi when it fails
+Reboot the Pi when there is a hardware failure.
 ## XRDP 
-remote desktop
+Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ## Docker 
-containerize programs
+Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can be easier also as there is a less chance of it conflicting with other programs.
 ## Portainer 
-provides GUI for docker containers
+Provides GUI for docker containers to easily manage.
 ## Home Assistant 
-smart home automation
+Can connect anything "smart" into one single app for a unified Smart Home. Main benefit is being able to integrate into Apple HomeKit.
 ## Grafana 
-monitor the Pi hardware
+Monitor the Pi hardware; mainly CPU temp/load and storage.
 ## Pi-Hole 
-network ad-blocking
+Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will to redirected to the slave).
 ## PiVPN 
-turn the Pi into a VPN
+Turn the Pi into a VPN server. When connected to any public network, being able to VPN to the Pi at home provides you with security/privacy and all access to your home network (i.e., essentially connected to your home WiFi network while away from home).
 
 # Potential Programs
 ## NGINX
