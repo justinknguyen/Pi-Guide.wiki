@@ -14,9 +14,9 @@
 # Installed Programs
 The following programs should be installed and configured in the order listed.
 ## Room Assistant
-room presence detection
+Using BluetoothLowEnergy (BLE) to detect the distance away from the Pi using a BLE compatible device. This can be used to detect room presence and integrate with Home Assistant to setup smart home automations.
 ## Mosquitto 
-MQTT communication with Pi 4
+MQTT communication. This is how the Pi Zero 2 W can communicate with the Pi 4 and provide Room Assistant data (on Pi Zero 2 W) to Home Assistant (on Pi 4).
 ## Watchdog 
 Reboot the Pi when there is a hardware failure.
 ## XRDP
