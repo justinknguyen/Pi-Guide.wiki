@@ -2,7 +2,7 @@
 
 # Watchdog - resetting the Pi when it fails
 # XRDP - remote desktop
-# Docker - containerize installed programs
+# Docker - containerize programs
 # Home Assistant - smart home automation
 # Grafana - monitor the Pi hardware
 # Pi-Hole - network-wide ad blocking
