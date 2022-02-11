@@ -2,6 +2,16 @@
 * [Setting up the Raspberry Pi 4](#Setting-up-the-Raspberry-Pi-4) <br>
 * [Installed Programs](#Installed-Programs)<br>
   * [Watchdog](##Watchdog)<br>
+  * [XRDP](##XRDP)<br>
+  * [Docker](##Docker)<br>
+  * [Portainer](##Portainer)<br>
+  * [Home Assistant](##Home-Assistant)<br>
+  * [Grafana](##Grafana)<br>
+  * [Pi-Hole](##Pi-Hole)<br>
+  * [PiVPN](##PiVPN)<br>
+* [Potential Programs](#Potential-Programs)<br>
+  * [NGINX](##NGINX)<br>
+  * [CUPS](##CUPS)<br>
 
 # Setting up the Raspberry Pi 4
 
