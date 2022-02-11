@@ -18,12 +18,12 @@ room presence detection
 ## Mosquitto 
 MQTT communication with Pi 4
 ## Watchdog 
-reset the Pi when it fails
+Reboot the Pi when there is a hardware failure.
 ## XRDP
-remote desktop
+Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ## Pi-Hole
-network ad-blocking
+Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will to redirected to the slave).
 
 # Potential Programs
 ## RetroPie
-emulator for retro gaming consoles
+An emulator that includes a vast library of retro gaming consoles.
