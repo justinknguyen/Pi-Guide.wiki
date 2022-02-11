@@ -1,5 +1,6 @@
 # Table of Contents
 * [Getting Started](#Getting-Started) <br>
+  * [Building the Raspberry Pi 4](#Building-the-Raspberry-Pi-4)<br>
 * [Installed Programs](#Installed-Programs)<br>
   * [Watchdog](#Watchdog)<br>
   * [XRDP](#XRDP)<br>
