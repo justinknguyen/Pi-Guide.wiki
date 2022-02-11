@@ -1,4 +1,7 @@
-[Setup](#Setting-up-the-Raspberry-Pi-4)
+# Table of Contents
+[Setting up the Raspberry Pi 4](#Setting-up-the-Raspberry-Pi-4)
+[Installed Programs](#Installed-Programs)
+[Watchdog](##Watchdog)
 
 # Setting up the Raspberry Pi 4
 
