@@ -38,7 +38,7 @@ The above YouTube link shows how to setup the Pi 4, however, this assumes you bo
 If you rather use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. <br>
 Once imaged onto the MicroSD card, insert into the Pi 4 and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under Preferences>Raspberry Pi Configuration>Interfaces. <br><br>
 **Troubleshooting** <br>
-In rare cases, connecting to the monitor won't display anything, if so, try following this guide https://windowsreport.com/raspberry-pi-hdmi-not-working/ by uncommenting the following lines in `boot/config.txt` of the MicroSD card:
+In rare cases, connecting to the monitor won't display anything. If so, try [Setup Headless](#Setup-Headless) or follow this website https://windowsreport.com/raspberry-pi-hdmi-not-working/ by uncommenting the following lines in `boot/config.txt` of the MicroSD card:
 * hdmi_force_hotplug=1
 * hdmi_drive=2 
 
