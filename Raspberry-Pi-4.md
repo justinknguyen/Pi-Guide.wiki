@@ -207,8 +207,11 @@ sudo docker run -d -p 9000:9000 --name=portainer --restart=always -v /var/run/do
 ```
 A few of the big things we do here is first define the ports we want Portainer to have access to. In our case, this will be port 9000. <br>
 We assign this docker container the name “portainer” so we can quickly identify it if we ever needed. <br>
-Additionally, we also tell the Docker manager that we want it to restart this Docker if it is ever unintentionally offline. <br><br>
+Additionally, we also tell the Docker manager that we want it to restart this Docker if it is ever unintentionally offline.
+### Testing
 You can now access the WebUI by typing `http://[PIIPADDRESS]:9000` into your search bar.
+### Sources
+* https://pimylifeup.com/raspberry-pi-portainer/
 <br>
 
 ## Home Assistant 
