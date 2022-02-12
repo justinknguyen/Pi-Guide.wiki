@@ -51,7 +51,13 @@ Once you SSH in, type the following to change your password:
 # Installed Programs
 The following programs should be installed and configured in the order listed.
 ## Watchdog 
-Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
+Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.<br><br>
+1. SSH into Pi and enter `ls -al /dev/watchdog*`
+2. If you see `/dev/watchdog` you're all set. All you have to do is configure the watchdog facility built into Systemd.
+3. Enter `sudo nano /etc/systemd/system.conf`, then uncomment and set the following lines to:<br>
+`RuntimeWatchdogSec=10`<br>
+`ShutdownWatchdogSec=10min`<br>
+
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ## Docker 
