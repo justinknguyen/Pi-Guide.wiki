@@ -270,7 +270,7 @@ cd Prometheus/
 ```
 nano prometheus.yml
 ```
-7. Replace `PIIPADDRESS` below then copy and paste the following in:
+7.  Copy and paste the following in then replace `PIIPADDRESS`:
 ```
 global:
   scrape_interval: 5s
