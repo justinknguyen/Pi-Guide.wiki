@@ -112,8 +112,7 @@ sudo apt install xrdp
 ```
 systemctl show -p SubState --value xrdp
 ```
-The command will print “running”. <br>
-3. By default XRDP uses the /etc/ssl/private/ssl-cert-snakeoil.key file which is readable only by users that are members of the “ssl-cert” group. You’ll need to add the user that runs the XRDP server to the ssl-cert group. By entering:
+3. By default XRDP uses the `/etc/ssl/private/ssl-cert-snakeoil.key` file which is readable only by users that are members of the “ssl-cert” group. You’ll need to add the user that runs the XRDP server to the ssl-cert group. By entering:
 ```
 sudo adduser pi ssl-cert
 ```
