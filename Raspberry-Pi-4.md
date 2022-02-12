@@ -64,7 +64,7 @@ crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
 crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
 ```
 2. If you see `/dev/watchdog` you're all set. All you have to do is configure the watchdog facility built into Systemd.
-3. Enter 
+3. Enter: 
 ```
 sudo nano /etc/systemd/system.conf
 ```
