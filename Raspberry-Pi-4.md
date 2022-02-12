@@ -216,6 +216,33 @@ You can now access the WebUI by typing `http://[PIIPADDRESS]:9000` into your sea
 
 ## Home Assistant 
 Can connect anything "smart" into one single app for a unified Smart Home. Main benefit is being able to integrate into Apple HomeKit.
+### Installation
+1. Create a `docker-compose.yml` file by typing:
+```
+sudo nano docker-compose.yml
+```
+2. Inside the nano editor, copy and paste the following to install Home Assistant:
+```
+version: '3'
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: "ghcr.io/home-assistant/home-assistant:stable"
+    volumes:
+      - /home/pi/homeassistant:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+```
+3. Start Home Assistant
+```
+docker-compose up -d
+```
+### Testing
+You can now access the WebUI by typing `http://[PIIPADDRESS]:8123` into your search bar.
+### Sources
+* https://www.home-assistant.io/installation/raspberrypi/
 <br>
 
 ## Grafana 
