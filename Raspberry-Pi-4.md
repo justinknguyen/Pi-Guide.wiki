@@ -27,11 +27,13 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 * Micro HDMI to HDMI Cable (6-foot cable)
 * SanDisk 32GB Class 10 MicroSD Card 
 * USB Card Reader Dongle
+
 ## Building the Raspberry Pi 4
 A good YouTube video for building and setting it up: https://www.youtube.com/watch?v=7rcNjgVgc-I <br>
 ### Modifying the Case Fan
 The provided case fan outputs too much noise running at 100% constantly. <br><br>
 Installing a 30 Ohm resistor in series between the power pin of the Pi and the case fan lowers the noise output to a quiet level while providing enough cooling.
+
 ## Setting up the Raspberry Pi 4
 ### Setup with Monitor
 The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without an additional computer. You still require a monitor to setup the Pi. <br><br>
@@ -58,6 +60,8 @@ Once you SSH in, type the following to change your password:
 
 # Installed Programs
 The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything.
+<br>
+
 ## Watchdog 
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
 ### Configuration
@@ -96,6 +100,7 @@ running this code will render your Raspberry Pi inaccessible until it’s reset 
 ### Sources
 * https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
 * https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
+<br>
 
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
@@ -133,6 +138,7 @@ Type "rdp" into your windows search bar and open "Remote Desktop Connection". On
 ### Sources
 * https://linuxize.com/post/how-to-install-xrdp-on-raspberry-pi/
 * https://stackoverflow.com/questions/70146297/raspberry-pi-remote-desktop-connection-problem-giving-up
+<br>
   
 ## Docker 
 Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can be easier also as there is a less chance of it conflicting with other programs.
