@@ -52,7 +52,7 @@ Once you SSH in, type the following to change your password:
 The following programs should be installed and configured in the order listed.
 ## Watchdog 
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
-### Installation
+### Configuration
 1. SSH into Pi and enter `ls -al /dev/watchdog*` <br>
 You should see something similar below.
 ```
