@@ -201,4 +201,4 @@ These programs are interesting but I have no use for them right now.
 ## NGINX
 Create your own website hosted on your Pi.
 ## CUPS
-Turn any wired printer into wireless printer.
+Turn any wired printer into wireless.
