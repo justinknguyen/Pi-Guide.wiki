@@ -153,7 +153,27 @@ groups $pi
 ```
 sudo reboot
 ```
-5. 
+5. Install Docker-Compose
+```
+sudo apt-get install libffi-dev libssl-dev
+sudo apt install python3-dev
+sudo apt-get install -y python3 python3-pip
+```
+Once python3 and pip3 are installed, run:
+```
+sudo pip3 install docker-compose
+```
+6. Enable the Docker system service to start your containers on boot
+```
+sudo systemctl enable docker
+```
+### Testing
+Test by running the Hello World container:
+```
+docker run hello-world
+```
+### Sources
+* https://dev.to/elalemanyo/how-to-install-docker-and-docker-compose-on-raspberry-pi-1mo
 
 ## Portainer 
 Provides GUI for docker containers to easily manage.
