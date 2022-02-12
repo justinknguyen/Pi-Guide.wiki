@@ -50,7 +50,7 @@ Once you SSH in, type the following to change your password:
 # Installed Programs
 The following programs should be installed and configured in the order listed.
 ## Watchdog 
-Reboot the Pi when there is a hardware failure.
+Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ## Docker 
