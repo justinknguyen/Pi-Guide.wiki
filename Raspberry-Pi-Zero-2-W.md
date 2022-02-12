@@ -22,7 +22,7 @@ Reboot the Pi when there is a hardware failure.
 ## XRDP
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ## Pi-Hole
-Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will to redirected to the slave).
+Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will be redirected to the slave).
 
 # Potential Programs
 ## RetroPie
