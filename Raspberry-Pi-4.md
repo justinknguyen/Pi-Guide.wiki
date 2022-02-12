@@ -60,7 +60,7 @@ Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware 
 ```
 ls -al /dev/watchdog*
 ```
-You should see something similar below.
+you should see something similar below:
 ```
 pi@pi4:~ $ ls -al /dev/watchdog*
 crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
