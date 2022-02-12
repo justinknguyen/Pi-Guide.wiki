@@ -71,13 +71,36 @@ What the lines above say is:
 * On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
 4. Reboot the Pi by entering `sudo reboot`. 
 ### Testing
-Run a "fork bomb" on your shell:  `sudo bash -c ':(){ :|:& };:'`
+Run a "fork bomb" on your shell:  `sudo bash -c ':(){ :|:& };:'` <br>
+Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog.
 ### Sources
 * https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
 * https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
 
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
+### Configuration
+1. SSH into Pi and enter `sudo raspi-config`.
+2. Go to (1) System Options -> S5 Boot/Auto Login -> select "B3 Desktop GUI - requiring user to login".
+3. Run the following commands:
+```
+sudo apt update
+sudo apt-get install raspberrypi-ui-mods xinit xserver-xorg
+```
+4. Enter `sudo reboot`.
+### Installation
+1. Enter `sudo apt install xrdp`.
+2. When the installation process is complete, the Xrdp service will automatically start. You can verify that Xrdp is running by typing:
+```
+systemctl show -p SubState --value xrdp
+```
+The command will print “running”.
+3. By default XRDP uses the /etc/ssl/private/ssl-cert-snakeoil.key file which is readable only by users that are members of the “ssl-cert” group. You’ll need to add the user that runs the XRDP server to the ssl-cert group. By entering:
+```
+sudo adduser pi ssl-cert
+```
+Note: replace "pi" with the name of your login username if you changed it.
+  
 ## Docker 
 Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can be easier also as there is a less chance of it conflicting with other programs.
 ## Portainer 
