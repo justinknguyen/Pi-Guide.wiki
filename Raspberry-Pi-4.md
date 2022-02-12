@@ -71,10 +71,7 @@ What the lines above say is:
 * On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
 4. Reboot the Pi by entering `sudo reboot`. 
 ### Testing
-Run a "fork bomb" on your shell:
-```
-sudo bash -c ':(){ :|:& };:'
-```
+Run a "fork bomb" on your shell:  `sudo bash -c ':(){ :|:& };:'`
 
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
