@@ -289,6 +289,22 @@ scrape_configs:
 ```
 docker run -d --name prometheus -p 9090:9090 -v /home/pi/Prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
 ```
+10. Install Grafana:
+```
+docker run -d --name=grafana -p 3000:3000 grafana/grafana
+```
+### Testing
+You can now access the WebUI by typing `[PIIPADDRESS]:3000` into your search bar.
+### Configuration
+1. Once logged into Grafana, click on `Add your first data source` then select `Prometheus`.
+2. In URL, type in `http://[PIIPADDRESS]:9090` then click `Save & Test`.
+3. Google "Node Exporter Grafana Dashboards" and choose one (e.g., https://grafana.com/grafana/dashboards/11074)
+4. Copy the ID (in this case, 11074).
+5. Go back to Grafana, hover over the `+` icon on the left, and click `Import`.
+6. Paste in the ID and click `Load`.
+7. Under `VictoriaMetrics`, select `Prometheus` and then import.
+### Sources
+* https://www.youtube.com/watch?v=83LWo7h_hvs&t=54s
 <br>
 
 ## Pi-Hole 
