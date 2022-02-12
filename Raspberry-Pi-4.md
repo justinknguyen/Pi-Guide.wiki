@@ -303,7 +303,7 @@ You can now access the WebUI by typing `[PIIPADDRESS]:3000` into your search bar
 5. Go back to Grafana, hover over the "+" icon on the left, and click "Import".
 6. Paste in the ID and click "Load".
 7. Under "VictoriaMetrics", select "Prometheus" and then import.
-8. IMPORTANT: login to Portainer and click on you "Local" environment then "Containers". You should see node exporter, prometheus, and grafan installed. Click on each one and scroll down until you see "RESTART POLICIES" then set each to "Always". This will make it so they start on their own whenever the Pi is rebooted.
+8. IMPORTANT: login to Portainer and click on your "Local" environment then "Containers". You should see node exporter, prometheus, and grafan installed. Click on each one and scroll down until you see "RESTART POLICIES" then set each to "Always". This will make it so they start on their own whenever the Pi is rebooted.
 ### Sources
 * https://www.youtube.com/watch?v=83LWo7h_hvs&t=54s
 <br>
