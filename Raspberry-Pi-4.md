@@ -51,12 +51,30 @@ Once you SSH in, type the following to change your password:
 # Installed Programs
 The following programs should be installed and configured in the order listed.
 ## Watchdog 
-Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.<br><br>
-1. SSH into Pi and enter `ls -al /dev/watchdog*`
+Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
+### Installation
+1. SSH into Pi and enter `ls -al /dev/watchdog*` <br>
+You should see something similar below.
+```
+pi@pi4:~ $ ls -al /dev/watchdog*
+crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
+crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
+```
 2. If you see `/dev/watchdog` you're all set. All you have to do is configure the watchdog facility built into Systemd.
 3. Enter `sudo nano /etc/systemd/system.conf`, then uncomment and set the following lines to:<br>
-`RuntimeWatchdogSec=10`<br>
-`ShutdownWatchdogSec=10min`<br>
+```
+RuntimeWatchdogSec=10
+ShutdownWatchdogSec=10min
+```
+What the lines above say is:
+* Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
+* On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
+4. Reboot the Pi by entering `sudo reboot`. 
+### Testing
+Run a "fork bomb" on your shell:
+```
+sudo bash -c ':(){ :|:& };:'
+```
 
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
