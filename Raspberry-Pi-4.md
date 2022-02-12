@@ -72,6 +72,9 @@ What the lines above say is:
 4. Reboot the Pi by entering `sudo reboot`. 
 ### Testing
 Run a "fork bomb" on your shell:  `sudo bash -c ':(){ :|:& };:'`
+### Sources
+* https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
+* https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
 
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
