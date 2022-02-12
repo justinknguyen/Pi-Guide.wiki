@@ -52,11 +52,11 @@ Once you SSH in, type the following to change your password:
 ***
 
 # Installed Programs
-The following programs should be installed and configured in the order listed.
+The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything.
 ## Watchdog 
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
 ### Configuration
-1. SSH into Pi and enter:
+1. Check if you have `/dev/watchdog` by entering:
 ```
 ls -al /dev/watchdog*
 ```
@@ -66,8 +66,8 @@ pi@pi4:~ $ ls -al /dev/watchdog*
 crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
 crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
 ```
-2. If you see `/dev/watchdog` you're all set. All you have to do is configure the watchdog facility built into Systemd.
-3. Enter: 
+If you see `/dev/watchdog` you're all set. All you have to do is configure the watchdog facility built into Systemd.
+2. Enter: 
 ```
 sudo nano /etc/systemd/system.conf
 ```
@@ -79,7 +79,7 @@ ShutdownWatchdogSec=10min
 What the lines above say is:
 * Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
 * On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
-4. Reboot the Pi by entering:
+4. Reboot:
 ```
 sudo reboot
 ``` 
@@ -96,7 +96,7 @@ Running this code will render your Raspberry Pi inaccessible until it’s reset 
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ### Configuration
-1. SSH into Pi and enter:
+1. Enter:
 ```
 sudo raspi-config
 ```
@@ -106,16 +106,16 @@ sudo raspi-config
 sudo apt update
 sudo apt-get install raspberrypi-ui-mods xinit xserver-xorg
 ```
-4. Enter:
+4. Reboot:
 ```
 sudo reboot
 ```
 ### Installation
-1. Enter:
+1. Install XRDP:
 ```
 sudo apt install xrdp
 ```
-2. When the installation process is complete, the Xrdp service will automatically start. You can verify that Xrdp is running by typing:
+2. When the installation process is complete, the XRDP service will automatically start. You can verify that XRDP is running by typing:
 ```
 systemctl show -p SubState --value xrdp
 ```
