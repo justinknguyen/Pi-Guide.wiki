@@ -14,7 +14,6 @@
 * [Potential Programs](#Potential-Programs)<br>
   * [NGINX](#NGINX)<br>
   * [CUPS](#CUPS)<br>
-<br><br>
 
 # Getting Started
 The following model was purchased from CanaKit: https://www.canakit.com/raspberry-pi-4-starter-kit.html
