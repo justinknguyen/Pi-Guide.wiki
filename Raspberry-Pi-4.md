@@ -39,8 +39,8 @@ If you rather use your computer to install Raspberry Pi OS directly, download th
 Once imaged onto the MicroSD card, insert into the Pi 4 and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under Preferences>Raspberry Pi Configuration>Interfaces. <br><br>
 **Troubleshooting** <br>
 In rare cases, connecting to the monitor won't display anything, if so, try following this guide https://windowsreport.com/raspberry-pi-hdmi-not-working/ by uncommenting the following lines in `boot/config.txt` of the MicroSD card:
-* #hdmi_force_hotplug=1
-* #hdmi_drive=2 
+* hdmi_force_hotplug=1
+* hdmi_drive=2 
 
 ### Setup Headless <br>
 If you want to setup the Pi headless (via SSH terminal instead of a monitor and Pi desktop), you need to enable SSH and Internet prior to inserting the card into the Pi 4. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br><br>
