@@ -144,7 +144,7 @@ curl -sSL https://get.docker.com | sh
 ```
 sudo usermod -aG docker $pi
 ```
-Check it running with:
+check it running with:
 ```
 groups $pi
 ```
@@ -158,7 +158,7 @@ sudo apt-get install libffi-dev libssl-dev
 sudo apt install python3-dev
 sudo apt-get install -y python3 python3-pip
 ```
-Once python3 and pip3 are installed, run:
+once python3 and pip3 are installed, run:
 ```
 sudo pip3 install docker-compose
 ```
