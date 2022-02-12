@@ -107,7 +107,7 @@ running this code will render your Raspberry Pi inaccessible until it’s reset 
 
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
-### Configuration
+### Pre-install
 1. Enter:
 ```
 sudo raspi-config
