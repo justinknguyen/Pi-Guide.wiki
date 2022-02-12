@@ -132,6 +132,29 @@ Type "rdp" into your windows search bar and open "Remote Desktop Connection". On
   
 ## Docker 
 Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can be easier also as there is a less chance of it conflicting with other programs.
+### Installation
+1. Update and Upgrade:
+```
+sudo apt-get update && sudo apt-get upgrade
+```
+2. Install Docker:
+```
+curl -sSL https://get.docker.com | sh
+```
+3. Add a Non-Root User to the Docker Group:
+```
+sudo usermod -aG docker $pi
+```
+Check it running with:
+```
+groups $pi
+```
+4. Reboot:
+```
+sudo reboot
+```
+5. 
+
 ## Portainer 
 Provides GUI for docker containers to easily manage.
 ## Home Assistant 
