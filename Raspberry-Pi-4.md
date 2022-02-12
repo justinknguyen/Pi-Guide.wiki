@@ -53,7 +53,10 @@ The following programs should be installed and configured in the order listed.
 ## Watchdog 
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
 ### Configuration
-1. SSH into Pi and enter `ls -al /dev/watchdog*` <br>
+1. SSH into Pi and enter:
+```
+ls -al /dev/watchdog*
+```
 You should see something similar below.
 ```
 pi@pi4:~ $ ls -al /dev/watchdog*
@@ -69,9 +72,15 @@ ShutdownWatchdogSec=10min
 What the lines above say is:
 * Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
 * On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
-4. Reboot the Pi by entering `sudo reboot`. 
+4. Reboot the Pi by entering:
+```
+sudo reboot
+``` 
 ### Testing
-Run a "fork bomb" on your shell:  `sudo bash -c ':(){ :|:& };:'` <br>
+Run a "fork bomb" on your shell:
+```
+sudo bash -c ':(){ :|:& };:'
+```
 Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog.
 ### Sources
 * https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
@@ -80,21 +89,30 @@ Running this code will render your Raspberry Pi inaccessible until it’s reset 
 ## XRDP 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ### Configuration
-1. SSH into Pi and enter `sudo raspi-config`.
+1. SSH into Pi and enter:
+```
+sudo raspi-config
+```
 2. Go to (1) System Options -> S5 Boot/Auto Login -> select "B3 Desktop GUI - requiring user to login".
-3. Run the following commands:
+3. Exit back to the terminal and run the following commands:
 ```
 sudo apt update
 sudo apt-get install raspberrypi-ui-mods xinit xserver-xorg
 ```
-4. Enter `sudo reboot`.
+4. Enter:
+```
+sudo reboot
+```
 ### Installation
-1. Enter `sudo apt install xrdp`.
+1. Enter:
+```
+sudo apt install xrdp
+```
 2. When the installation process is complete, the Xrdp service will automatically start. You can verify that Xrdp is running by typing:
 ```
 systemctl show -p SubState --value xrdp
 ```
-The command will print “running”.
+The command will print “running”. <br>
 3. By default XRDP uses the /etc/ssl/private/ssl-cert-snakeoil.key file which is readable only by users that are members of the “ssl-cert” group. You’ll need to add the user that runs the XRDP server to the ssl-cert group. By entering:
 ```
 sudo adduser pi ssl-cert
