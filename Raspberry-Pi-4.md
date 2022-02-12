@@ -27,12 +27,14 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 * Micro HDMI to HDMI Cable (6-foot cable)
 * SanDisk 32GB Class 10 MicroSD Card 
 * USB Card Reader Dongle
+<br>
 
 ## Building the Raspberry Pi 4
 A good YouTube video for building and setting it up: https://www.youtube.com/watch?v=7rcNjgVgc-I <br>
 ### Modifying the Case Fan
 The provided case fan outputs too much noise running at 100% constantly. <br><br>
 Installing a 30 Ohm resistor in series between the power pin of the Pi and the case fan lowers the noise output to a quiet level while providing enough cooling.
+<br>
 
 ## Setting up the Raspberry Pi 4
 ### Setup with Monitor
