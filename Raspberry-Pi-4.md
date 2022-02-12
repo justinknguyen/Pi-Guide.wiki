@@ -15,6 +15,8 @@
   * [NGINX](#NGINX)<br>
   * [CUPS](#CUPS)<br>
 
+***
+
 # Getting Started
 The following model was purchased from CanaKit: https://www.canakit.com/raspberry-pi-4-starter-kit.html
 * Raspberry Pi 4 Model B with 1.5GHz 64-bit quad-core ARMv8 CPU
