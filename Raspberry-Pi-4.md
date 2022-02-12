@@ -314,6 +314,8 @@ Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4
 ## PiVPN 
 Turn the Pi into a VPN server. When connected to any public network, being able to VPN to the Pi at home provides you with security/privacy and all access to your home network (i.e., essentially connected to your home WiFi network while away from home).
 
+***
+
 # Potential Programs
 These programs are interesting, but I have no use for them right now.
 ## NGINX
