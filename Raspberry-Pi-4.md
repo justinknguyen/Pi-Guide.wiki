@@ -66,7 +66,6 @@ pi@pi4:~ $ ls -al /dev/watchdog*
 crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
 crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
 ```
-If you see `/dev/watchdog` you're all set. All you have to do is configure the watchdog facility built into Systemd.
 2. Enter: 
 ```
 sudo nano /etc/systemd/system.conf
@@ -79,7 +78,7 @@ ShutdownWatchdogSec=10min
 What the lines above say is:
 * Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
 * On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
-4. Reboot:
+3. Reboot:
 ```
 sudo reboot
 ``` 
