@@ -117,6 +117,11 @@ systemctl show -p SubState --value xrdp
 sudo adduser pi ssl-cert
 ```
 Note: replace "pi" with the name of your login username if you changed it.
+### Testing
+Type in "rdp" into your windows search bar an open "Remote Desktop Connection". Once opened, you can enter the IP address of the Pi to login and view the desktop.
+### Sources
+* https://linuxize.com/post/how-to-install-xrdp-on-raspberry-pi/
+* https://stackoverflow.com/questions/70146297/raspberry-pi-remote-desktop-connection-problem-giving-up
   
 ## Docker 
 Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can be easier also as there is a less chance of it conflicting with other programs.
