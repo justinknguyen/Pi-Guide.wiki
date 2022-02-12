@@ -235,6 +235,7 @@ services:
     privileged: true
     network_mode: host
 ```
+to save the file, press `Ctrl+X` then `Y` then `Enter`.
 3. Start Home Assistant
 ```
 docker-compose up -d
