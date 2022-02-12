@@ -209,7 +209,7 @@ A few of the big things we do here is first define the ports we want Portainer t
 We assign this docker container the name “portainer” so we can quickly identify it if we ever needed. <br>
 Additionally, we also tell the Docker manager that we want it to restart this Docker if it is ever unintentionally offline.
 ### Testing
-You can now access the WebUI by typing `http://[PIIPADDRESS]:9000` into your search bar.
+You can now access the WebUI by typing `[PIIPADDRESS]:9000` into your search bar.
 ### Sources
 * https://pimylifeup.com/raspberry-pi-portainer/
 <br>
@@ -241,13 +241,54 @@ services:
 docker-compose up -d
 ```
 ### Testing
-You can now access the WebUI by typing `http://[PIIPADDRESS]:8123` into your search bar.
+You can now access the WebUI by typing `[PIIPADDRESS]:8123` into your search bar.
 ### Sources
 * https://www.home-assistant.io/installation/raspberrypi/
 <br>
 
 ## Grafana 
-Monitor the Pi hardware; mainly CPU temp/load and storage.
+Monitor the Pi hardware. Most important information to me are CPU temp/load and storage.
+### Installation
+1. Run everything as sudo:
+```
+sudo su
+```
+2. Install Node Exporter:
+```
+docker run -d  --net="host"  --pid="host"  -v "/:/host:ro,rslave"  quay.io/prometheus/node-exporter:latest  --path.rootfs=/host
+```
+3. You can test if Node Exporter is running by entering `[PIIPADDRESS]:9100` into your search bar.
+4. Make a directory for Prometheus:
+```
+mkdir Prometheus
+```
+5. cd into Prometheus:
+```
+cd Prometheus/
+```
+6. Create a `prometheus.yml` file by entering:
+```
+nano prometheus.yml
+```
+7. Replace `PIIPADDRESS` below then copy and paste the following in:
+```
+global:
+  scrape_interval: 5s
+  external_labels:
+    monitor: 'node'
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['PIIPADDRESS:9090'] ## IP Address of the localhost. Match the port to your container port
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['PIIPADDRESS:9100'] ## IP Address of the localhost
+```
+8. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+9. Install Prometheus:
+```
+docker run -d --name prometheus -p 9090:9090 -v /home/pi/Prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+```
 <br>
 
 ## Pi-Hole 
