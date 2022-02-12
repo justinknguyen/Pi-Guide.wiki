@@ -191,17 +191,19 @@ docker run hello-world
 ## Portainer 
 Provides GUI for docker containers to easily manage.
 <br>
+
 ## Home Assistant 
 Can connect anything "smart" into one single app for a unified Smart Home. Main benefit is being able to integrate into Apple HomeKit.
 <br>
+
 ## Grafana 
 Monitor the Pi hardware; mainly CPU temp/load and storage.
-
 <br>
+
 ## Pi-Hole 
 Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will be redirected to the slave).
-
 <br>
+
 ## PiVPN 
 Turn the Pi into a VPN server. When connected to any public network, being able to VPN to the Pi at home provides you with security/privacy and all access to your home network (i.e., essentially connected to your home WiFi network while away from home).
 
