@@ -75,9 +75,9 @@ then uncomment and set the following lines to:
 RuntimeWatchdogSec=10
 ShutdownWatchdogSec=10min
 ```
-What the lines above say is:
-* Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
-* On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
+what the lines above say is:
+* refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
+* on shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
 3. Reboot:
 ```
 sudo reboot
@@ -87,7 +87,7 @@ Run a "fork bomb" on your shell:
 ```
 sudo bash -c ':(){ :|:& };:'
 ```
-Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog.
+running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog.
 ### Sources
 * https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
 * https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
