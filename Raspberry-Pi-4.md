@@ -14,6 +14,7 @@
 * [Potential Programs](#Potential-Programs)<br>
   * [NGINX](#NGINX)<br>
   * [CUPS](#CUPS)<br>
+<br><br>
 
 # Getting Started
 The following model was purchased from CanaKit: https://www.canakit.com/raspberry-pi-4-starter-kit.html
@@ -46,6 +47,7 @@ If you setup the Pi with a monitor, you should already have been presented with 
 The default username is `pi` and the password is `raspberry`. <br><br>
 Once you SSH in, type the following to change your password:
 `passwd`
+<br><br>
 
 # Installed Programs
 The following programs should be installed and configured in the order listed.
