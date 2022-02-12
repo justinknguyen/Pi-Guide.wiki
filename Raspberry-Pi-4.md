@@ -37,7 +37,7 @@ Installing a 30 Ohm resistor in series between the power pin of the Pi and the c
 ## Setting up the Raspberry Pi 4
 ### Setup with Monitor
 The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without an additional computer. You still require a monitor to setup the Pi. <br><br>
-If you rather use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. <br>
+If you rather use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. Choose "Raspberry Pi OS (64-bit). <br>
 Once imaged onto the MicroSD card, insert into the Pi 4 and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under Preferences>Raspberry Pi Configuration>Interfaces. <br><br>
 **Troubleshooting** <br>
 In rare cases, connecting to the monitor won't display anything. If so, try [Setup Headless](#Setup-Headless) or follow this website https://windowsreport.com/raspberry-pi-hdmi-not-working/ by uncommenting the following lines in `boot/config.txt` of the MicroSD card:
