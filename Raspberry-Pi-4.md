@@ -360,6 +360,17 @@ sudo apt install python3
 git clone https://github.com/anudeepND/whitelist.git
 sudo python3 whitelist/scripts/whitelist.py
 ```
+### Troubleshooting
+If you're getting Rate Limit errors in Pi-Hole, perform the following:
+1. Enter:
+```
+sudo nano /etc/pihole/pihole-FTL.conf
+```
+2. Type the following line in:
+```
+RATE_LIMIT=0/0
+```
+This will uncap the Rate Limit, however, it's better to simply raise the limit. I have mine at 2000/600.
 ### Sources
 * https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
 * https://github.com/anudeepND/whitelist
