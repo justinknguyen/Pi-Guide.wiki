@@ -604,7 +604,7 @@ Copy everything in this config file and make the same .conf file on your Windows
 Install the WireGuard app. Next, enter the following into your SSH terminal `pivpn -qr PROFILENAME` and scan the QR code with your phone. You can now connect to the VPN.
 ### Testing
 Once activating the VPN, you should have internet access. If you are on a public WiFi network, go to https://www.dnsleaktest.com/ and take note of the IP address. Next, activate the VPN and run the test again. You should now see your home network's public IP address. <br><br>
-I recommend setting up a dynamicDNS for your router.
+I recommend setting up a dynamicDNS for your router so your public IP address doesn't change.
 ### Sources
 * https://www.pivpn.io/
 * https://pimylifeup.com/raspberry-pi-wireguard/
