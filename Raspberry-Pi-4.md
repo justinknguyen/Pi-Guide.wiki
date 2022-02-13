@@ -566,7 +566,38 @@ interface eth0
 
 ## PiVPN 
 Turn the Pi into a VPN server. When connected to any public network, being able to VPN to the Pi at home provides you with security/privacy and all access to your home network (i.e., essentially connected to your home WiFi network while away from home).
+### Installation
+1. Update and Upgrade:
+```
+sudo apt update
+sudo apt full-upgrade
+```
+2. Install curl:
+```
+sudo apt install curl -y
+```
+3. Install PiVPN:
+```
+sudo curl -L https://install.pivpn.io | bash
+```
+4. Go through the install wizard and make sure you select WireGuard.
 
+### Configuration
+1. In your router settings, port forward the port 51820.
+2. Create your WireGuard profile:
+```
+sudo pivpn add
+```
+**To VPN from your Windows computer**, install WireGuard to your computer from https://www.wireguard.com/install/. Next, enter the following into your SSH terminal and replace the section below with the profile name you created:
+```
+sudo nano /home/pi/configs/[PROFILENAME].conf
+```
+Copy everything in this config file and make the same .conf file on your Windows computer by pasting everything in it. Now open WireGuard and open this .conf that you just created. You can now connect to the VPN. <br><br>
+**To VPN from your phone**, download the WireGuard app. Next, enter the following into your SSH terminal `pivpn -qr PROFILENAME` and scan the QR code with your phone. You can now connect to the VPN.
+
+### Sources
+* https://www.pivpn.io/
+ 
 ***
 
 # Potential Programs
