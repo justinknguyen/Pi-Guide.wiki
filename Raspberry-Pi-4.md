@@ -66,7 +66,7 @@ Once you SSH in, type the following to change your password:
 ***
 
 # Installed Programs
-The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything.
+The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything. Again, when you SSH into the Pi, the default username is `pi` and the password is `raspberry`.
 <br>
 
 ## Watchdog 
