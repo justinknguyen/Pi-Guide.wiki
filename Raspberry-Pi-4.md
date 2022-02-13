@@ -316,7 +316,7 @@ You can now access the WebUI by typing `[PIIPADDRESS]:3000` into your search bar
 Network-wide ad-blocking with recursive DNS (Unbound) and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will be redirected to the slave). <br><br>
 **Disclaimer**<br>
 This Pi-Hole guide will not show how to configure with a second Pi. Detailed instructions on how to do that will be here, [Pi Zero 2 W: Pi-Hole](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-Zero-2-W#Pi-Hole).
-### Installation (Pi-Hole)
+### Installation 
 1. Install Pi-Hole:
 ```
 sudo curl -sSL https://install.pi-hole.net | bash
@@ -327,9 +327,9 @@ sudo curl -sSL https://install.pi-hole.net | bash
 ```
 pihole -a -p [NEWPASSWORD]
 ```
-### Testing (Pi-Hole)
+### Testing
 You can now access the WebUI by typing `[PIIPADDRESS]/admin` into your search bar.
-### Configuration (Pi-Hole)
+### Configuration 
 **Router Settings**<br>
 Using an Asus router,
 1. Under "WAN" and "WAN DNS Setting", ensure "Connect to DNS Server automatically" is set to `Yes`.
@@ -379,7 +379,7 @@ This will uncap the Rate Limit, however, it's better to simply raise the limit. 
 
 ## Unbound 
 Recursive DNS for Pi-Hole. Tends to resolve faster than iterative queries and also provides privacy by getting rid of the third party, such as Google, Cloudflare, OpenDNS, etc.
-### Installation (Unbound)
+### Installation
 1. Update:
 ```
 sudo apt update
@@ -392,7 +392,7 @@ sudo apt install unbound
 ```
 wget https://www.internic.net/domain/named.root -qO- | sudo tee /var/lib/unbound/root.hints
 ```
-### Configuration (Unbound)
+### Configuration
 1. Create the unbound config file:
 ```
 sudo nano /etc/unbound/unbound.conf.d/pi-hole.conf
@@ -470,7 +470,7 @@ server:
 ```
 sudo service unbound restart
 ```
-### Testing (Unbound)
+### Testing
 1. Query the following:
 ```
 dig pi-hole.net @127.0.0.1 -p 5335
