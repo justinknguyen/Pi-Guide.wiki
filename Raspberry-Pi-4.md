@@ -331,7 +331,7 @@ You can now access the WebUI by typing `[PIIPADDRESS]/admin` into your search ba
 I am using an Asus router.
 1. Under "WAN" and "WAN DNS Setting", ensure "Connect to DNS Server automatically" is set to `Yes`.
 2. For IPv4: under "LAN" and "DHCP Server", enter the IPv4 address you took note of earlier under "DNS Server 1", then hit "Apply".
-3. For IPv6: under "IPv6", enter the IPv6 address you took note of earlier under "IPv6 DNS Server 1", then hit "Apply". <br><br>
+3. For IPv6: under "IPv6", enter the IPv6 address you took note of earlier under "IPv6 DNS Server 1", then hit "Apply".
 **Adding Adlists**<br>
 Click on "Group Management" then "Adlists" and add any adlist you want. I recommend adding the links in green here, https://firebog.net/. You can copy and paste multiple links at a time. <br><br>
 Once added, either enter `pihole -g` into PuTTY or within the WebUI, go to "Tools" then "Update Gravity". Finally, click on "Update".<br><br>
