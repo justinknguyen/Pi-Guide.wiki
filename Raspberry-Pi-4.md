@@ -522,12 +522,29 @@ If the above steps still do not work, the following can be performed on an Asus 
 ```
 nano /jffs/scripts/dnsmasq.postconf 
 ```
-2. Paste the following in. Make sure you enter your IPv6 address within the square brackets below. You can get rid of ",[second IPv6]" if you don't have a second Pi.
+2. Paste the following in. Make sure you enter your IPv6 address within the square brackets below. You can get rid of `,[second IPv6]` if you don't have a second Pi.
 ```
 #!/bin/sh
 CONFIG=$1
 source /usr/sbin/helper.sh
 pc_replace "dhcp-option=lan,option6:23,[::]" "dhcp-option=lan,option6:23,[IPv6 address of pihole],[second IPv6]" $CONFIG
+```
+3. Enter:
+```
+chmod 755 /jffs/scripts/dnsmasq.postconf
+```
+4. Reboot the router.
+5. SSH into Pi and enter:
+```
+sudo nano /etc/dhcpcd.conf
+```
+6. Scroll down to the bottom and you should see something similar below.
+```
+interface eth0
+	static ip_address= [IPv4 Address of the Pihole]/24
+	static ip6_address= [IPv6 Address of the Pihole]/64
+	static routers=[IP Address of the router]
+	static domain_name_servers=[IP Address of the router] [LAN IPv6 Address of the router]
 ```
 <br>
 
