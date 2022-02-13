@@ -45,15 +45,93 @@ Once you SSH in, type the following to change your password:
 `passwd`
 
 # Installed Programs
-The following programs should be installed and configured in the order listed.
+The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything. Again, when you SSH into the Pi, the default username is `pi` and the password is `raspberry`.
+<br>
+
 ## Room Assistant
 Using BluetoothLowEnergy (BLE) to detect the distance away from the Pi using a BLE compatible device. This can be used to detect room presence and integrate with Home Assistant to setup smart home automations.
+
 ## Mosquitto 
 MQTT communication. This is how the Pi Zero 2 W can communicate with the Pi 4 and provide Room Assistant data (on Pi Zero 2 W) to Home Assistant (on Pi 4).
+
 ## Watchdog 
-Reboot the Pi when there is a hardware failure.
+Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
+### Configuration
+1. Check if you have `/dev/watchdog` by entering:
+```
+ls -al /dev/watchdog*
+```
+You should see something similar below:
+```
+pi@pi4:~ $ ls -al /dev/watchdog*
+crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
+crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
+```
+2. Enter: 
+```
+sudo nano /etc/systemd/system.conf
+```
+Then uncomment and set the following lines to:
+```
+RuntimeWatchdogSec=10
+ShutdownWatchdogSec=10min
+```
+What the lines above say is:
+* Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
+* On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
+3. Reboot:
+```
+sudo reboot
+``` 
+### Testing
+Run a "fork bomb" on your shell:
+```
+sudo bash -c ':(){ :|:& };:'
+```
+Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog.
+### Sources
+* https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
+* https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
+<br>
+
 ## XRDP
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
+### Pre-install
+1. Enter:
+```
+sudo raspi-config
+```
+2. Go to (1) System Options -> S5 Boot/Auto Login -> select "B3 Desktop GUI - requiring user to login".
+3. Exit back to the terminal and run the following commands:
+```
+sudo apt update
+sudo apt-get install raspberrypi-ui-mods xinit xserver-xorg
+```
+4. Reboot:
+```
+sudo reboot
+```
+### Installation
+1. Install XRDP:
+```
+sudo apt install xrdp
+```
+2. When the installation process is complete, the XRDP service will automatically start. You can verify that XRDP is running by typing:
+```
+systemctl show -p SubState --value xrdp
+```
+3. By default XRDP uses the `/etc/ssl/private/ssl-cert-snakeoil.key` file which is readable only by users that are members of the “ssl-cert” group. You’ll need to add the user that runs the XRDP server to the ssl-cert group by entering:
+```
+sudo adduser pi ssl-cert
+```
+<ins>Note:</ins> replace "pi" with the name of your login username if you changed it.
+### Testing
+Type "rdp" into your windows search bar and open "Remote Desktop Connection". Once opened, you can enter the IP address of the Pi to login and view the desktop.
+### Sources
+* https://linuxize.com/post/how-to-install-xrdp-on-raspberry-pi/
+* https://stackoverflow.com/questions/70146297/raspberry-pi-remote-desktop-connection-problem-giving-up
+<br>
+
 ## Pi-Hole
 Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will be redirected to the slave).
 
