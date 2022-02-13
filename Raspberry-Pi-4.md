@@ -10,6 +10,7 @@
   * [Home Assistant](#Home-Assistant)<br>
   * [Grafana](#Grafana)<br>
   * [Pi-Hole](#Pi-Hole)<br>
+  * [Unbound](#Unbound)<br>
   * [PiVPN](#PiVPN)<br>
 * [Potential Programs](#Potential-Programs)<br>
   * [NGINX](#NGINX)<br>
@@ -357,6 +358,9 @@ sudo apt install python3
 git clone https://github.com/anudeepND/whitelist.git
 sudo python3 whitelist/scripts/whitelist.py
 ```
+
+## Unbound 
+Recursive DNS for Pi-Hole. Tends to resolve faster than iterative queries and also provides privacy by getting rid of the third party, such as Google, Cloudflare, OpenDNS, etc.
 ### Installation (Unbound)
 1. Update:
 ```
