@@ -538,7 +538,7 @@ chmod 755 /jffs/scripts/dnsmasq.postconf
 ```
 sudo nano /etc/dhcpcd.conf
 ```
-6. Scroll down to the bottom and you should see something similar below.
+6. Scroll down to the bottom and you should set the lines similar to below.
 ```
 interface eth0
 	static ip_address= [IPv4 Address of the Pihole]/24
