@@ -529,7 +529,7 @@ sudo rm /etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
 sudo service unbound restart
 ```
 If the above steps still do not work, the following can be performed on an Asus router:
-1. SSH into your router (for an Asus router, enable SSH and SSH Port Forwarding by going to "Administration" then "System. Set "Enable JFFS custom scripts and configs" also.):
+1. SSH into your router (for an Asus router, enable SSH and SSH Port Forwarding by going to "Administration" then "System”. Set "Enable JFFS custom scripts and configs" also.):
 ```
 nano /jffs/scripts/dnsmasq.postconf 
 ```
