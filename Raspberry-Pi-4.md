@@ -589,7 +589,7 @@ sudo curl -L https://install.pivpn.io | bash
 ```
 sudo pivpn add
 ```
-**To VPN from your Windows computer**, install WireGuard to your computer from https://www.wireguard.com/install/. Next, enter the following into your SSH terminal and replace the section below with the profile name you created:
+**To connect to the VPN from your Windows computer**, install WireGuard on your computer from https://www.wireguard.com/install/. Next, enter the following into your SSH terminal and replace the section below with the profile name you created:
 ```
 sudo nano /home/pi/configs/[PROFILENAME].conf
 ```
