@@ -595,7 +595,7 @@ Install WireGuard on your computer from https://www.wireguard.com/install/. Next
 sudo nano /home/pi/configs/[PROFILENAME].conf
 ```
 Copy everything in this config file and make the same .conf file on your Windows computer by pasting everything in it. Now open WireGuard and open this .conf that you just created. You can now connect to the VPN. <br><br>
-**To VPN from your phone** <br>
+**To connect to the VPN from your phone** <br>
 Install the WireGuard app. Next, enter the following into your SSH terminal `pivpn -qr PROFILENAME` and scan the QR code with your phone. You can now connect to the VPN.
 
 ### Sources
