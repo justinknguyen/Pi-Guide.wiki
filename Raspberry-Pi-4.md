@@ -426,6 +426,54 @@ server:
     private-address: fd00::/8
     private-address: fe80::/10
 ```
+3. Restart Unbound:
+```
+sudo service unbound restart
+```
+### Testing (Unbound)
+1. Query the following:
+```
+dig pi-hole.net @127.0.0.1 -p 5335
+```
+2. You should see something similar below (look for `status: NOERROR`);
+```
+
+pi@pi4:~ $ dig pi-hole.net @127.0.0.1 -p 5335
+
+; <<>> DiG 9.16.22-Raspbian <<>> pi-hole.net @127.0.0.1 -p 5335
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25728
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;pi-hole.net.                   IN      A
+
+;; ANSWER SECTION:
+pi-hole.net.            300     IN      A       3.18.136.52
+
+;; Query time: 59 msec
+;; SERVER: 127.0.0.1#5335(127.0.0.1)
+;; WHEN: Sat Feb 12 17:42:12 MST 2022
+;; MSG SIZE  rcvd: 56
+```
+3. You can test DNSSEC validation using:
+```
+dig sigfail.verteiltesysteme.net @127.0.0.1 -p 5335
+dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
+```
+4. The first command should give a status report of `SERVFAIL` and no IP address. The second should give `NOERROR` plus an IP address.
+5. Go to the WebUI for Pi-Hole and head to "Settings" then "DNS", and uncheck whatever is checked under "Upstream DNS Servers".
+6. Under "Custom 1 (IPv4)" enter;
+```
+127.0.0.1#5335
+```
+7. Under "Custom 3 (IPv6)" enter:
+```
+::1#5335
+```
 <br>
 
 ## PiVPN 
