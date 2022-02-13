@@ -57,6 +57,7 @@ You can download the required files for SSH and Internet here:
 * [wpa_supplicant.conf](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/wpa_supplicant.conf) 
 <br><br>
 Once you enable SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we’ll manage the Raspberry Pi from now on instead of using the Pi desktop.
+<br><br>
 
 ### Change Password
 If you setup the Pi with a monitor, you would have been presented with the option to change your password. If you setup the Pi headless, you will need to SSH into the Pi using PuTTY with the Pi's IP address. The IP address of the Pi can be found under your router settings. <br><br>
@@ -163,7 +164,7 @@ curl -sSL https://get.docker.com | sh
 ```
 sudo usermod -aG docker $pi
 ```
-check it running with:
+Check it running with:
 ```
 groups $pi
 ```
@@ -177,7 +178,7 @@ sudo apt-get install libffi-dev libssl-dev
 sudo apt install python3-dev
 sudo apt-get install -y python3 python3-pip
 ```
-once python3 and pip3 are installed, run:
+Once python3 and pip3 are installed, run:
 ```
 sudo pip3 install docker-compose
 ```
