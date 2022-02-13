@@ -482,13 +482,12 @@ pi-hole.net.            300     IN      A       3.18.136.52
 dig sigfail.verteiltesysteme.net @127.0.0.1 -p 5335
 dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
 ```
-4. 
-5. Go to the WebUI for Pi-Hole and head to "Settings" then "DNS", and uncheck whatever is checked under "Upstream DNS Servers".
-6. Under "Custom 1 (IPv4)" enter;
+4. Go to the WebUI for Pi-Hole and head to "Settings" then "DNS", and uncheck whatever is checked under "Upstream DNS Servers".
+5. Under "Custom 1 (IPv4)" enter;
 ```
 127.0.0.1#5335
 ```
-7. (If you have IPv6) Under "Custom 3 (IPv6)" enter:
+6. (If you have IPv6) Under "Custom 3 (IPv6)" enter:
 ```
 ::1#5335
 ```
