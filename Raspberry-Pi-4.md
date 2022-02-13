@@ -358,6 +358,7 @@ sudo apt install python3
 git clone https://github.com/anudeepND/whitelist.git
 sudo python3 whitelist/scripts/whitelist.py
 ```
+<br>
 
 ## Unbound 
 Recursive DNS for Pi-Hole. Tends to resolve faster than iterative queries and also provides privacy by getting rid of the third party, such as Google, Cloudflare, OpenDNS, etc.
@@ -457,7 +458,7 @@ sudo service unbound restart
 ```
 dig pi-hole.net @127.0.0.1 -p 5335
 ```
-2. You should see something similar below (look for `status: NOERROR`);
+2. You should see something similar below (look for `status: NOERROR`). If you have IPv6 enabled, it's likely this will fail and you'll get `SERVFAIL`. To solution to fix that will be provided further down.
 ```
 
 pi@pi4:~ $ dig pi-hole.net @127.0.0.1 -p 5335
