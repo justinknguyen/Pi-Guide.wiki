@@ -458,7 +458,7 @@ sudo service unbound restart
 ```
 dig pi-hole.net @127.0.0.1 -p 5335
 ```
-2. You should see something similar below (look for `status: NOERROR`). If you have IPv6 enabled, it's likely this will fail and you'll get `SERVFAIL`. To solution to fix that will be provided further down.
+2. You should see something similar below (look for `status: NOERROR`). If you have IPv6 enabled, it's likely this will fail and you'll get `SERVFAIL`. The solution to fix that will be provided further down.
 ```
 
 pi@pi4:~ $ dig pi-hole.net @127.0.0.1 -p 5335
@@ -498,7 +498,21 @@ dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
 ```
 
 ### Getting IPv6 to Work with Unbound
-IPv6 is tricky to get working with Unbound, with an Asus router at least.
+IPv6 is tricky to get working with Unbound, with an Asus router at least. If your IPv6 is breaking Pi-Hole and Unbound, then perform the following:
+1. Edit file `sudo nano /etc/resolvconf.conf` and comment out the last line which should read:
+```
+unbound_conf=/etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
+```
+2. Delete the unwanted unbound configuration file:
+```
+sudo rm /etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
+```
+3. Restart unbound:
+```
+sudo service unbound restart
+```
+If the above steps still do not work, the following can be performed on an Asus router:
+1. 
 <br>
 
 ## PiVPN 
