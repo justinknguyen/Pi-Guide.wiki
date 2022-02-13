@@ -211,11 +211,11 @@ sudo docker pull portainer/portainer-ce:latest
 ```
 sudo docker run -d -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:latest
 ```
-A few of the big things we do here is first define the ports we want Portainer to have access to. In our case, this will be port 9000. <br>
-We assign this docker container the name “portainer” so we can quickly identify it if we ever needed. <br>
+A few of the big things we do here is first define the ports we want Portainer to have access to. In our case, this will be port 9000. 
+We assign this docker container the name “portainer” so we can quickly identify it if we ever needed.
 Additionally, we also tell the Docker manager that we want it to restart this Docker if it is ever unintentionally offline.
 ### Testing
-You can now access the WebUI by typing `[PIIPADDRESS]:9000` into your search bar.
+You can now access the WebUI by typing `[PIIPADDRESS]:9000` into your search bar. Follow the link under Sources to learn how to use Portainer.
 ### Sources
 * https://pimylifeup.com/raspberry-pi-portainer/
 <br>
@@ -247,9 +247,10 @@ services:
 docker-compose up -d
 ```
 ### Testing
-You can now access the WebUI by typing `[PIIPADDRESS]:8123` into your search bar.
+You can now access the WebUI by typing `[PIIPADDRESS]:8123` into your search bar. Follow the second link under Sources to learn how to use Home Assistant.
 ### Sources
 * https://www.home-assistant.io/installation/raspberrypi/
+* https://www.home-assistant.io/getting-started/onboarding/
 <br>
 
 ## Grafana 
@@ -299,17 +300,17 @@ docker run -d --name prometheus -p 9090:9090 -v /home/pi/Prometheus/prometheus.y
 ```
 docker run -d --name=grafana -p 3000:3000 grafana/grafana
 ```
-### Testing
-You can now access the WebUI by typing `[PIIPADDRESS]:3000` into your search bar.
 ### Configuration
-1. Once logged into Grafana, click on "Add your first data source" then select "Prometheus".
+1. Login to Grafana by typing `[PIIPADDRESS]:3000` into your search bar. Click on "Add your first data source" then select "Prometheus".
 2. In the "URL" box, type in `http://[PIIPADDRESS]:9090` then click "Save & Test".
 3. Google "Node Exporter Grafana Dashboards" and choose one (e.g., https://grafana.com/grafana/dashboards/11074).
 4. Copy the ID (in this case, 11074).
 5. Go back to Grafana, hover over the "+" icon on the left, and click "Import".
 6. Paste in the ID and click "Load".
 7. Under "VictoriaMetrics", select "Prometheus" and then import.
-8. IMPORTANT: login to Portainer and click on your "Local" environment then "Containers". You should see node exporter, prometheus, and grafana installed. Click on each one and scroll down until you see "RESTART POLICIES" then set each to "Always". They will now start on their own whenever the Pi is rebooted.
+8. <ins>IMPORTANT:</ins> login to Portainer and click on your "Local" environment then "Containers". You should see node exporter, prometheus, and grafana installed. Click on each one and scroll down until you see "RESTART POLICIES" then set each to "Always". They will now start on their own whenever the Pi is rebooted.
+### Testing
+Gathering data metrics will take some time, so check back later and see if the data metrics are registering in your dashboard.
 ### Sources
 * https://www.youtube.com/watch?v=83LWo7h_hvs&t=54s
 <br>
@@ -329,8 +330,6 @@ sudo curl -sSL https://install.pi-hole.net | bash
 ```
 pihole -a -p [NEWPASSWORD]
 ```
-### Testing
-You can now access the WebUI by typing `[PIIPADDRESS]/admin` into your search bar.
 ### Configuration 
 **Router Settings**<br>
 Using an Asus router,
@@ -339,7 +338,7 @@ Using an Asus router,
 3. For IPv6: under "IPv6", enter the IPv6 address you took note of earlier under "IPv6 DNS Server 1", then hit "Apply".
 <!-- -->
 **Pi-Hole DNS Settings**<br>
-Within the WebUI of Pi-Hole, head to "Settings" then "DNS". Here you'll see the upstream DNS server you're using. I recommend using "Quad9 (filtered, DNSSEC)". Ensure you check both boxes under the "IPv4" column. Same applies to IPv6 if you have it enabled. <br><br>
+Login to Pi-Hole by typing `[PIIPADDRESS]/admin` into your search bar. Head to "Settings" then "DNS". Here you'll see the upstream DNS server you're using. I recommend using "Quad9 (filtered, DNSSEC)". Ensure you check both boxes under the "IPv4" column. Same applies to IPv6 if you have it enabled. <br><br>
 For "Interface settings", I have "Allow only local requests" checked, but if you notice any devices not being ad-blocked, select "Permit all origins". <br><br>
 For "Advanced DNS settings", I enabled the first two check boxes and also enabled conditional forwarding. Conditional forwarding allows me to view the name of devices in the client list of Pi-Hole. Depending on your router, your IP address will look a little different, but it should be similar to something like this:
 * Local network in CIDR notation: 192.168.50.0/24
@@ -362,6 +361,9 @@ sudo apt install python3
 git clone https://github.com/anudeepND/whitelist.git
 sudo python3 whitelist/scripts/whitelist.py
 ```
+### Testing
+Go to any site you know with ads and check if they're blocked. Make sure you turn off any ad-blocking extensions you may have. A site I recommend is https://www.speedtest.net/. <br><br>
+If you have IPv6 enabled, you can test if your IPv6 is working by going to https://test-ipv6.com/, then making sure ad-blocking works on any site.
 ### Troubleshooting
 If you're getting Rate Limit errors in Pi-Hole, perform the following:
 1. Enter:
