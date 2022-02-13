@@ -363,9 +363,9 @@ sudo python3 whitelist/scripts/whitelist.py
 ```
 ### Testing
 Go to any site you know with ads and check if they're blocked. Make sure you turn off any ad-blocking extensions you may have. A site I recommend is https://www.speedtest.net/. <br><br>
-If you have IPv6 enabled, you can test if your IPv6 is working by going to https://test-ipv6.com/, then making sure ad-blocking works on any site.
+If you have IPv6 enabled, you can test if IPv6 is working by going to https://test-ipv6.com/, then making sure ad-block works.
 ### Troubleshooting
-If you're getting Rate Limit errors in Pi-Hole, perform the following:
+If you're getting "Rate Limit" errors in Pi-Hole, perform the following:
 1. Enter:
 ```
 sudo nano /etc/pihole/pihole-FTL.conf
@@ -474,6 +474,15 @@ server:
 ```
 sudo service unbound restart
 ```
+4. Go to the WebUI for Pi-Hole and head to "Settings" then "DNS", and uncheck whatever is checked under "Upstream DNS Servers".
+5. Under "Custom 1 (IPv4)" enter:
+```
+127.0.0.1#5335
+```
+6. If you have IPv6, under "Custom 3 (IPv6)" enter:
+```
+::1#5335
+```
 ### Testing
 1. Query the following:
 ```
@@ -507,15 +516,6 @@ pi-hole.net.            300     IN      A       3.18.136.52
 ```
 dig sigfail.verteiltesysteme.net @127.0.0.1 -p 5335
 dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
-```
-4. Go to the WebUI for Pi-Hole and head to "Settings" then "DNS", and uncheck whatever is checked under "Upstream DNS Servers".
-5. Under "Custom 1 (IPv4)" enter:
-```
-127.0.0.1#5335
-```
-6. If you have IPv6, under "Custom 3 (IPv6)" enter:
-```
-::1#5335
 ```
 
 ### Getting IPv6 to Work with Unbound
