@@ -477,12 +477,12 @@ pi-hole.net.            300     IN      A       3.18.136.52
 ;; WHEN: Sat Feb 12 17:42:12 MST 2022
 ;; MSG SIZE  rcvd: 56
 ```
-3. You can test DNSSEC validation using:
+3. You can test DNSSEC validation using the commands below. The first command should give a status report of `SERVFAIL` and no IP address. The second should give `NOERROR` plus an IP address.
 ```
 dig sigfail.verteiltesysteme.net @127.0.0.1 -p 5335
 dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
 ```
-4. The first command should give a status report of `SERVFAIL` and no IP address. The second should give `NOERROR` plus an IP address.
+4. 
 5. Go to the WebUI for Pi-Hole and head to "Settings" then "DNS", and uncheck whatever is checked under "Upstream DNS Servers".
 6. Under "Custom 1 (IPv4)" enter;
 ```
