@@ -32,14 +32,15 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 ## Building the Raspberry Pi 4
 A good YouTube video for building and setting it up: https://www.youtube.com/watch?v=7rcNjgVgc-I <br>
 ### Modifying the Case Fan
-The provided case fan outputs too much noise running at 100% constantly. <br><br>
+The provided case fan outputs too much noise running at 100% constantly. <br>
 Installing a 30 Ohm resistor in series between the power pin of the Pi and the case fan lowers the noise output to a quiet level while providing enough cooling.
 <br><br>
 
 ## Setting up the Raspberry Pi 4
 ### Setup with Monitor (Recommended)
 The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without an additional computer. You still require a monitor to setup the Pi. <br><br>
-If you rather use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. Choose "Raspberry Pi OS (64-bit)". <br>
+If you rather use your computer to install Raspberry Pi OS directly, or have your own MicroSD card, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. Choose "Raspberry Pi OS (64-bit)". <br>
+<ins>Note:</ins> If you want to install [RetroPie](https://retropie.org.uk/), then you'll need to install "Raspberry Pi OS (Legacy)". RetroPie doesn't work on Bullseye (newest version), only on Buster for now. <br><br>
 Once imaged onto the MicroSD card, insert it in the Pi 4 and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under Preferences>Raspberry Pi Configuration>Interfaces. <br><br>
 **Recommendations**<br>
 It’s best to connect the Pi by ethernet as the WiFi card is a little slow. You should also set a static IP address for the Pi in your router settings so it doesn’t change. Having the IP address static is essential to keep all your programs working. <br><br>
@@ -57,9 +58,9 @@ You can download the required files for SSH and Internet here:
 <br><br>
 Once you enable SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we’ll manage the Raspberry Pi from now on instead of using the Pi desktop.
 
-### Optional: Change Password
-If you setup the Pi with a monitor, you would have been presented with the option to change your password. If you setup the Pi headless, you will need to SSH into the Pi using PuTTY with the Pi's IP address. The IP address of the Pi can be found under your router settings. <br>
-The default username is `pi` and the password is `raspberry`. <br><br>
+### Change Password
+If you setup the Pi with a monitor, you would have been presented with the option to change your password. If you setup the Pi headless, you will need to SSH into the Pi using PuTTY with the Pi's IP address. The IP address of the Pi can be found under your router settings. <br><br>
+The default username is `pi` and the password is `raspberry`. <br>
 Once you SSH in, type the following to change your password:
 `passwd`
 
@@ -76,7 +77,7 @@ Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware 
 ```
 ls -al /dev/watchdog*
 ```
-you should see something similar below:
+You should see something similar below:
 ```
 pi@pi4:~ $ ls -al /dev/watchdog*
 crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
@@ -86,14 +87,14 @@ crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
 ```
 sudo nano /etc/systemd/system.conf
 ```
-then uncomment and set the following lines to:
+Then uncomment and set the following lines to:
 ```
 RuntimeWatchdogSec=10
 ShutdownWatchdogSec=10min
 ```
-what the lines above say is:
-* refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
-* on shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
+What the lines above say is:
+* Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
+* On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
 3. Reboot:
 ```
 sudo reboot
@@ -103,7 +104,7 @@ Run a "fork bomb" on your shell:
 ```
 sudo bash -c ':(){ :|:& };:'
 ```
-running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog.
+Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog.
 ### Sources
 * https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
 * https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
@@ -139,7 +140,7 @@ systemctl show -p SubState --value xrdp
 ```
 sudo adduser pi ssl-cert
 ```
-Note: replace "pi" with the name of your login username if you changed it.
+<ins>Note:</ins> replace "pi" with the name of your login username if you changed it.
 ### Testing
 Type "rdp" into your windows search bar and open "Remote Desktop Connection". Once opened, you can enter the IP address of the Pi to login and view the desktop.
 ### Sources
