@@ -597,7 +597,8 @@ Copy everything in this config file and make the same .conf file on your Windows
 
 ### Sources
 * https://www.pivpn.io/
- 
+* https://pimylifeup.com/raspberry-pi-wireguard/
+* https://blog.crankshafttech.com/2021/03/how-to-setup-pihole-pivpn-unbound.html?m=1 
 ***
 
 # Potential Programs
