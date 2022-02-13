@@ -584,7 +584,7 @@ sudo curl -L https://install.pivpn.io | bash
 4. Go through the install wizard and make sure you select WireGuard.
 
 ### Configuration
-1. In your router settings, port forward the port 51820.
+1. In your router settings, port forward the port `51820`.
 2. Create your WireGuard profile:
 ```
 sudo pivpn add
