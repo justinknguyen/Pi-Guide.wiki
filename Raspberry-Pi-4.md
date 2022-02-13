@@ -342,7 +342,7 @@ For "Advanced DNS settings", I enabled the first two check boxes and also enable
 * IP address of your DHCP server (router): 192.168.50.1
   * the format is just your router's IP address.
 * Local domain name (optional): router.asus.com
-  * the format is the domain you use to sign into your router's settings. Yours could just be the router's IP address.
+  * the format is the domain you use to sign into your router's settings. 
 
 **Adding Adlists**<br>
 Click on "Group Management" then "Adlists" and add any adlist you want. I recommend adding the links in green here, https://firebog.net/. You can copy and paste multiple links at a time. <br><br>
