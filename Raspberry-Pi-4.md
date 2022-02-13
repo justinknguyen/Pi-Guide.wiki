@@ -320,7 +320,7 @@ sudo curl -sSL https://install.pi-hole.net | bash
 ```
 2. Go through the install wizard using default settings (just keep pressing Enter/Yes). 
 3. Once installed, take note of the IPv4 and (if enabled) IPv6 address. This will be used for your router settings.
-4. Finally, change the password by entering:
+4. Change the Pi-Hole login password by entering:
 ```
 pihole -a -p [NEWPASSWORD]
 ```
