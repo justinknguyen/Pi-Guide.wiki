@@ -46,7 +46,8 @@ In rare cases, connecting to the monitor won't display anything. If so, try [Set
 * hdmi_force_hotplug=1
 * hdmi_drive=2 
 <br><br>
-ethernet, static ip
+**Recommendations**<br>
+I would recommend to connect the Pi by ethernet and set a static IP address.
 ### Setup Headless
 If you want to setup the Pi headless (via SSH terminal instead of a monitor and Pi desktop), you need to enable SSH and Internet prior to inserting the card into the Pi 4. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br><br>
 You can download the required files for SSH and Internet here:
@@ -358,6 +359,10 @@ sudo apt install python3
 git clone https://github.com/anudeepND/whitelist.git
 sudo python3 whitelist/scripts/whitelist.py
 ```
+### Sources
+* https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
+* https://github.com/anudeepND/whitelist
+* https://firebog.net/
 <br>
 
 ## Unbound 
@@ -512,7 +517,7 @@ sudo rm /etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
 sudo service unbound restart
 ```
 If the above steps still do not work, the following can be performed on an Asus router:
-1. 
+1. SSH into your router
 <br>
 
 ## PiVPN 
