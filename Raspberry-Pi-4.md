@@ -318,16 +318,19 @@ This Pi-Hole guide will not show how to configure with a second Pi. Detailed ins
 ```
 sudo curl -sSL https://install.pi-hole.net | bash
 ```
-2. Go through the install wizard using default settings (just keep pressing Enter/Yes).
-3. Once installed, change the password by entering:
+2. Go through the install wizard using default settings (just keep pressing Enter/Yes). 
+3. Once installed, take note of the IPv4 and (if enabled) IPv6 address. This will be used for your router settings.
+4. Finally, change the password by entering:
 ```
 pihole -a -p [NEWPASSWORD]
 ```
 ### Testing (Pi-Hole)
 You can now access the WebUI by typing `[PIIPADDRESS]/admin` into your search bar.
 ### Configuration (Pi-Hole)
+**Router Settings**<br>
+
 **Adding Adlists**<br>
-Click on "Group Management" then "Adlists" and add any adlist you want. I recommend adding the links in green here, https://firebog.net/. You can copy and paste multiple links at a time. <br>
+Click on "Group Management" then "Adlists" and add any adlist you want. I recommend adding the links in green here, https://firebog.net/. You can copy and paste multiple links at a time. <br><br>
 Once added, either enter `pihole -g` into PuTTY or within the WebUI, go to "Tools" then "Update Gravity". Finally, click on "Update".<br><br>
 **Adding Whitelists**<br>
 1. Install python3:
@@ -470,7 +473,7 @@ dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
 ```
 127.0.0.1#5335
 ```
-7. Under "Custom 3 (IPv6)" enter:
+7. (If you have IPv6) Under "Custom 3 (IPv6)" enter:
 ```
 ::1#5335
 ```
