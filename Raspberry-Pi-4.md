@@ -546,6 +546,11 @@ interface eth0
 	static routers=[IP Address of the router]
 	static domain_name_servers=[IP Address of the router] [LAN IPv6 Address of the router]
 ```
+### Sources
+* https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
+* https://docs.pi-hole.net/guides/dns/unbound/
+* https://www.snbforums.com/threads/asuswrt-merlin-serving-ipv6-router-ip-instead-of-ipv6-dns-server-ip-f-w-384-19.67225/
+* https://discourse.pi-hole.net/t/the-client-pi-hole-triggers-a-warning-in-dnsmasq-core-that-the-maximum-number-of-concurrent-dns-requests-has-been-reached/52475/3
 <br>
 
 ## PiVPN 
