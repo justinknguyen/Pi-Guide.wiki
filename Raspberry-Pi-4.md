@@ -518,7 +518,17 @@ sudo rm /etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
 sudo service unbound restart
 ```
 If the above steps still do not work, the following can be performed on an Asus router:
-1. SSH into your router
+1. SSH into your router (for an Asus router, enable SSH and SSH Port Forwarding by going to "Administration" then "System. Set "Enable JFFS custom scripts and configs" also.):
+```
+nano /jffs/scripts/dnsmasq.postconf 
+```
+2. Paste the following in. Make sure you enter your IPv6 address within the square brackets below. You can get rid of ",[second IPv6]" if you don't have a second Pi.
+```
+#!/bin/sh
+CONFIG=$1
+source /usr/sbin/helper.sh
+pc_replace "dhcp-option=lan,option6:23,[::]" "dhcp-option=lan,option6:23,[IPv6 address of pihole],[second IPv6]" $CONFIG
+```
 <br>
 
 ## PiVPN 
