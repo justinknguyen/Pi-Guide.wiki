@@ -148,9 +148,9 @@ sudo systemctl start room-assistant.service
 sudo systemctl status room-assistant
 ```
 ### How to Setup Room Assistant (on Pi Zero 2 W) with Home Assistant (on Pi 4)
-Head to [Mosquitto](#Mosquitto) and complete the steps. After completing, login to the WebUI of Home Assistant and head over to Configuration>Devices & Services. Next, add the "MQTT" integration and the following fields should be set as so:
+Head to [Mosquitto](#Mosquitto) and complete the steps. After completing, login to the WebUI of Home Assistant and head over to Configuration>Devices & Services. Next, add the "MQTT" integration and set the following fields to:
 * Broker: [PIIPADDRESS]
-  * The IP address of the Pi 4.
+  * IP address of Pi 4.
 * Port: 1883
 * Username: [USERNAME]
   * What you created while setting up Mosquitto.
