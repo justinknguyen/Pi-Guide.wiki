@@ -155,7 +155,30 @@ Head to [Mosquitto](#Mosquitto) and complete the steps. After completing,
 <br>
 
 ## Mosquitto 
-MQTT communication. This is how the Pi Zero 2 W can communicate with the Pi 4 and provide Room Assistant data (on Pi Zero 2 W) to Home Assistant (on Pi 4).
+MQTT communication. This is how the Pi Zero 2 W can communicate with the Pi 4 and provide Room Assistant data (on Pi Zero 2 W) to Home Assistant (on Pi 4). <br><br>
+**Disclaimer** <br>
+This will NOT be installed on the Pi Zero 2 W, instead it will be installed on the Pi 4. This guide is placed here for convenience with setting up with Room Assistant.
+### Installation
+1. SSH into Pi 4 and enter:
+```
+sudo apt update
+sudo apt upgrade
+```
+2. Install Mosquitto:
+```
+sudo apt install mosquitto mosquitto-clients
+```
+3. Check status:
+```
+sudo systemctl status mosquitto
+```
+### Configuration
+1. Create a username and password:
+
+### Testing
+1. 
+
+
 <br>
 
 ## Watchdog 
