@@ -1,1 +1,0 @@
-[Go Home](https://github.com/justinknguyen/PiGuide/wiki/PiGuide)
