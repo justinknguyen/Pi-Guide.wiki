@@ -1,7 +1,7 @@
 # Table of Contents
 * [Getting Started](#Getting-Started) <br>
   * [Building the Raspberry Pi 4](#Building-the-Raspberry-Pi-4)<br>
-  * [Setting Up the Raspberry Pi 4](#Setting-Up-the-Raspberry-Pi-4)<br>
+  * [Setting up the Raspberry Pi 4](#Setting-up-the-Raspberry-Pi-4)<br>
 * [Installed Programs](#Installed-Programs)<br>
   * [Watchdog](#Watchdog)<br>
   * [XRDP](#XRDP)<br>
@@ -36,7 +36,7 @@ The provided case fan outputs too much noise running at 100% constantly. <br>
 Installing a 30 Ohm resistor in series between the power pin of the Pi and the case fan lowers the noise output to a quiet level while providing enough cooling.
 <br><br>
 
-## Setting Up the Raspberry Pi 4
+## Setting up the Raspberry Pi 4
 ### Setup with Monitor (Recommended)
 The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without an additional computer. You still require a monitor to setup the Pi. <br><br>
 If you rather use your computer to install Raspberry Pi OS directly, or have your own MicroSD card, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. Choose "Raspberry Pi OS (64-bit)". <br>
