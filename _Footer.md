@@ -1,1 +1,1 @@
-[Jump to Top](#Getting-Started)
+[Go Home](https://github.com/justinknguyen/PiGuide/wiki/PiGuide)
