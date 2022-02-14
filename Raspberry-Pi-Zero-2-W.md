@@ -1,6 +1,6 @@
 # Table of Contents
 * [Getting Started](#Getting-Started) <br>
-  * [Building the Raspberry Pi Zero 2 W](#Building-the-Raspberry-Pi-Zero-2-W)<br>
+  * [Building the Raspberry Pi Zero 2 W](#Building-the-Raspberry-Pi-Zero-2-W) <br>
   * [Setting up the Raspberry Pi Zero 2 W](#Setting-up-the-Raspberry-Pi-Zero-2-W) <br>
 * [Installed Programs](#Installed-Programs)<br>
   * [Room Assistant](#Room-Assistant)<br>
@@ -13,9 +13,16 @@
 
 ***
 # Getting Started
-The following model was purchased from CanaKit:
+The following model was purchased from CanaKit: https://www.canakit.com/raspberry-pi-zero-2-w.html
+* Raspberry Pi Zero 2 W Board
+* 64 GB Samsung EVO+ MicroSD Card
+* 2.5A Power Supply
+* Self cooling Aluminum Pi Zero Case
+* USB OTG Cable
+* Mini HDMI Adapter
 ## Building the Raspberry Pi Zero 2 W
-A good YouTube video for building and setting it up: https://www.youtube.com/watch?v=NjQtP0NVcJ4
+A good YouTube video for building and setting it up: https://www.youtube.com/watch?v=NjQtP0NVcJ4 <br><br>
+The MicroSD card is not accessible after assembling, so it should be done after setting it up.
 ## Setting up the Raspberry Pi Zero 2 W
 ### Setup with Monitor (Recommended)
 Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. Choose "Raspberry Pi OS (64-bit)". <br>
@@ -44,15 +51,19 @@ The default username is `pi` and the password is `raspberry`. <br>
 Once you SSH in, type the following to change your password:
 `passwd`
 
+***
+
 # Installed Programs
 The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything. Again, when you SSH into the Pi, the default username is `pi` and the password is `raspberry`.
 <br>
 
 ## Room Assistant
 Using BluetoothLowEnergy (BLE) to detect the distance away from the Pi using a BLE compatible device. This can be used to detect room presence and integrate with Home Assistant to setup smart home automations.
+<br>
 
 ## Mosquitto 
 MQTT communication. This is how the Pi Zero 2 W can communicate with the Pi 4 and provide Room Assistant data (on Pi Zero 2 W) to Home Assistant (on Pi 4).
+<br>
 
 ## Watchdog 
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
@@ -134,7 +145,14 @@ Type "rdp" into your windows search bar and open "Remote Desktop Connection". On
 
 ## Pi-Hole
 Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will be redirected to the slave).
+<br>
+
+***
 
 # Potential Programs
+These programs are interesting, but I have no use for them right now.
 ## RetroPie
 An emulator that includes a vast library of retro gaming consoles.
+### Sources
+* https://retropie.org.uk/docs/Manual-Installation/
+* https://raspberrypi.stackexchange.com/questions/102028/how-do-i-set-my-gpu-split
