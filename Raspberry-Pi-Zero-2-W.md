@@ -156,6 +156,7 @@ Head to [Mosquitto](#Mosquitto) and complete the steps. After completing, login 
   * What you created while setting up Mosquitto.
 * Password: [PASSWORD]
   * What you created while setting up Mosquitto.
+<!-- -->
 Within your Room Assistant config file (Step 3 of Configuration), replace `homeassistant.local` with the IP address of Pi 4. <br><br>
 Finally, follow this YouTube video to learn how to setup simple cards and automations in Home Assistant with Room Assistant: https://www.youtube.com/watch?v=x5ublCxDDWE&t=379s.  
 ### Sources
