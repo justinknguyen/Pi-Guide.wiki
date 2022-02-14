@@ -23,6 +23,8 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 ## Building the Raspberry Pi Zero 2 W
 A good YouTube video for building and setting it up: https://www.youtube.com/watch?v=NjQtP0NVcJ4 <br><br>
 The MicroSD card is not accessible after assembling, so it should be done after setting it up.
+<br><br>
+
 ## Setting up the Raspberry Pi Zero 2 W
 ### Setup with Monitor (Recommended)
 Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. Choose "Raspberry Pi OS (64-bit)". <br>
@@ -59,6 +61,97 @@ The following programs should be installed and configured in the order listed. P
 
 ## Room Assistant
 Using BluetoothLowEnergy (BLE) to detect the distance away from the Pi using a BLE compatible device. This can be used to detect room presence and integrate with Home Assistant to setup smart home automations.
+### Installation
+1. Install NodeJS using the following commands:
+```
+curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+2. We need to install some other dependencies as well, do so by running:
+```
+sudo apt-get update && sudo apt-get install build-essential libavahi-compat-libdnssd-dev libsystemd-dev bluetooth libbluetooth-dev libudev-dev libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-de
+```
+3. Install Room Assistant:
+```
+sudo npm i --global --unsafe-perm room-assistant
+```
+4. _Optional:_ If you want to run Bluetooth related integrations, you should also grant some additional permissions by executing the commands below:
+```
+sudo setcap cap_net_raw+eip $(eval readlink -f `which node`)
+sudo setcap cap_net_raw+eip $(eval readlink -f `which hcitool`)
+sudo setcap cap_net_admin+eip $(eval readlink -f `which hciconfig`)
+```
+### Configuration
+1. Create a config folder for Room Assistant with:
+```
+mkdir -p ~/room-assistant/config
+```
+2. Create a new config file with:
+```
+nano ~/room-assistant/config/local.yml
+```
+3. Paste the following in with the proper replacements (click on the second link under Sources to learn how to use BLE and configure with your iPhone):
+```
+global:
+  integrations:
+    - homeAssistant
+    - bluetoothClassic
+homeAssistant:
+  mqttUrl: 'mqtt://homeassistant.local:1883'
+  mqttOptions:
+    username: youruser
+    password: yourpass
+bluetoothClassic:
+  addresses:
+    - <bluetooth-mac-of-device-to-track>
+```
+4. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+5. Go to your room-assistant directory by executing:
+```
+cd ~/room-assistant
+```
+6. Run Room Assistant:
+```
+room-assistant
+```
+7. Make sure it always runs by creating a file using:
+```
+sudo nano /etc/systemd/system/room-assistant.service
+```
+8. Paste the following in:
+```
+[Unit]
+Description=room-assistant service
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/room-assistant
+WorkingDirectory=/home/pi/room-assistant
+TimeoutStartSec=120
+TimeoutStopSec=30
+Restart=always
+RestartSec=10
+WatchdogSec=60
+User=pi
+
+[Install]
+WantedBy=multi-user.target
+```
+9. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+10. Enable and start your service by executing the commands below:
+```
+sudo systemctl enable room-assistant.service
+sudo systemctl start room-assistant.service
+```
+11. Check status of Room Assistant:
+```
+sudo systemctl status room-assistant
+```
+### How to Setup Room Assistant (on Pi Zero 2 W) with Home Assistant (on Pi 4)
+Head to [Mosquitto](#Mosquitto) and complete the steps. After completing,
+### Sources
+* https://www.room-assistant.io/guide/quickstart-pi.html#configuring-room-assistant
+* https://www.room-assistant.io/integrations/bluetooth-low-energy.html#settings
 <br>
 
 ## Mosquitto 
