@@ -377,7 +377,8 @@ sudo nano /etc/pihole/pihole-FTL.conf
 RATE_LIMIT=0/0
 ```
 This will uncap the Rate Limit, however, it's better to simply raise the limit. I have mine at 2000/600. <br><br>
-If you have an Asus router and you suspect IPv6 is breaking Pi-Hole, perform the second half of the steps outlined here, [Getting IPv6 to Work with Unbound](#Getting-IPv6-to-Work-with-Unbound).
+If you have an Asus router and you suspect IPv6 is breaking Pi-Hole, perform the second half of the steps outlined here, [Getting IPv6 to Work with Unbound](#Getting-IPv6-to-Work-with-Unbound). <br><br>
+If your ad-blocking does not work in the future, try updating Pi-Hole with `pihole -up`.
 ### Sources
 * https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
 * https://github.com/anudeepND/whitelist
