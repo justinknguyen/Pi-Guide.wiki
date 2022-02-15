@@ -625,3 +625,7 @@ Create your own website hosted on your Pi.
 Turn any wired printer into wireless.
 ### Sources
 * https://pimylifeup.com/raspberry-pi-print-server/
+
+
+***
+[Guide for Raspberry Pi Zero 2 W](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-Zero-2-W)
