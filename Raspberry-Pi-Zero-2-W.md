@@ -550,7 +550,39 @@ Head into your router settings and replace the DNS servers for Pi-Hole with the 
 ```
 sudo systemctl status keepalived.service
 ```
-
+2. In your command terminal on Windows, check if both Pi's are responding by pinging them:
+```
+ping [PRIMARYPIIPADDRESS]
+ping [SECONDARYPIIPADDRESS]
+```
+3. Now, ping the virtual IP address:
+```
+ping [VIRTUALIPADDRESS]
+```
+4. In our case, there is a noticeable time difference between the ping from Pi 4 and Pi Zero 2 W. This is because the Pi 4 is connected by ethernet, whereas the Pi Zero 2 W is not. This makes it easy to see the switching between the two Pi's in real time. If you can't tell the difference between the two Pi's by this method, you can manually check the logs of each by entering `sudo systemctl status keepalived.service`. Start by pinging our virtual IP address constantly by entering:
+```
+ping [VIRTUALIPADDRESS] -t
+```
+5. Now, turn `sudo reboot` the primary Pi and you can see the time jump up randomly. This means that the virtual IP address switched to our secondary Pi. Once the primary Pi boots back up, we can see the time lower and becoming consistent. If your virtual IP address does not switch back to the primary Pi, follow the Troubleshooting steps below.
+### Troubleshooting
+In my case, the virtual IP address does not switch back to the primary Pi after a reboot without restarting keepalived with `sudo systemctl restart keepalived.service`. So, all we have to do is make a crontask to automate this restart when the Pi boots back up.
+1. Enter on both Pi's:
+```
+sudo crontab -e
+```
+2. Copy and paste the following in:
+```
+@reboot sleep 60 sudo systemctl restart keepalived.service
+```
+3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+4. Unsure if this is needed, but I've also set a delay for when Pi-Hole starts up after a reboot by going into:
+```
+sudo nano /etc/pihole/pihole-FTL.conf
+```
+Then copy and pasting the following in:
+```
+DELAY_STARTUP=5
+```
 ### Sources
 * https://www.youtube.com/watch?v=IFVYe3riDRA
 * https://github.com/vmstan/gravity-sync
