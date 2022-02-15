@@ -346,6 +346,7 @@ crontab -e
 ```
 6. Choose the nano editor, then you should see the crontask.
 ### Installation (keepalived)
+keepalived is to have a High Availability setup between two Pi's, meaning, one Pi will act as the master server and the other will act as the slave server. When the master server shuts down, internet traffic will be redirected to the slave server until the master server comes back online.
 1. Update:
 ```
 sudo apt update
