@@ -440,7 +440,7 @@ Explanation of the options:
 * unicast_peer: should be the IP address of the other (peer) server.
 * auth_pass: create your own (max 8 character) password. Must be the same on the Master and Backup configs.
 * virtual_ipaddress: this will be the High Availability IP address.
-11. If you have IPv6 enabled on Pi-Hole, enter the following after everything (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
+11. If you have IPv6 enabled on Pi-Hole, enter the following after everything above (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
 ```
 vrrp_instance PIHOLEv6 {
 state MASTER
@@ -512,7 +512,7 @@ chk_ftl
  
 }
 ```
-14. If you have IPv6 enabled on Pi-Hole, enter the following after everything (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
+14. If you have IPv6 enabled on Pi-Hole, enter the following after everything above (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
 ```
 vrrp_instance PIHOLEv6 {
 state BACKUP
