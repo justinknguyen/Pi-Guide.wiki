@@ -7,7 +7,7 @@
   * [Mosquitto](#Mosquitto)<br>
   * [Watchdog](#Watchdog)<br>
   * [XRDP](#XRDP)<br>
-  * [Pi-Hole, Gravity Sync, and keepalived](#Pi-Hole)<br>
+  * [Pi-Hole, Gravity Sync, and keepalived](#Pi-Hole-Gravity-Sync-and-keepalived)<br>
 * [Potential Programs](#Potential-Programs)<br>
   * [RetroPie](#RetroPie)<br>
 
