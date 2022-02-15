@@ -571,12 +571,13 @@ In my case, the virtual IP address does not switch back to the primary Pi after 
 ```
 sudo crontab -e
 ```
-2. Copy and paste the following in:
+2. Copy and paste the following in at the bottom:
 ```
 @reboot sleep 60 sudo systemctl restart keepalived.service
 ```
 3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
-4. Unsure if this is needed, but I've also set a delay for when Pi-Hole starts up after a reboot by going into:
+<!-- -->
+Unsure if this is needed, but I've also set a delay for when Pi-Hole starts up after a reboot by going into:
 ```
 sudo nano /etc/pihole/pihole-FTL.conf
 ```
