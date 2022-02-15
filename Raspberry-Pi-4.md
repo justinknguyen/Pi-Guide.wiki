@@ -250,13 +250,28 @@ docker-compose up -d
 ```
 ### Testing
 You can now access the WebUI by typing `[PIIPADDRESS]:8123` into your search bar. Follow the second link under Sources to learn how to use Home Assistant.
+### Backing up Home Assistant
+1. Stop the Home Assistant service by logging into Portainer.
+2. Create a .tar file of the Home Assistant folder (mine is located at `/home/pi/homeassistant`:
+```
+sudo tar -cf ha-backup.tar homeassistant/
+```
+3. Download WinSCP from https://winscp.net/eng/download.php. This is to easily transfer files between your computer and the Pi.
+4. Transfer the `ha-backup.tar` file to your computer using WinSCP.
+5. On your new Pi install, use WinSCP to transfer the .tar file from your computer to the Pi `/home/pi` directory, then unpack the .tar with (ensure Home Assistant is not running on the new Pi):
+```
+sudo tar -xvf ha-backup.tar
+```
+6. Extracting the .tar should automatically overwrite the Home Assistant config folder. Now, start Home Assistant back up.
+
 ### Sources
 * https://www.home-assistant.io/installation/raspberrypi/
 * https://www.home-assistant.io/getting-started/onboarding/
+* https://www.youtube.com/watch?v=u8vOxg-SI74
 <br>
 
 ## Rclone
-Rclone is used to backup Home Assistant to Google Drive, but it can be used to backup anything to any cloud service.
+Rclone is to backup anything to any cloud service.
 ### Installation
 1. Update and Upgrade:
 ```
@@ -281,9 +296,9 @@ rclone config
 8. Choose default config and enter `N` to auto config.
 9. Copy the link given and paste in your web browser. Then paste this verification code back into your terminal.
 10. Verify that the configuration is correct and Quit.
-11. For this example, I will backup Home Assistant. You may see errors saying Failed to copy.
+11. Backup a folder:
 ```
-rclone copy /home/pi/homeassistant "gdrive:backups"
+rclone copy [FOLDERDIRECTORY] "gdrive:backups"
 ```
 12. _Optional:_ Automate backups everyday at midnight:
 ```
@@ -291,7 +306,7 @@ crontab -e
 ```
 13. Add the following line:
 ```
-0 0 * * * rclone copy /home/pi/homeassistant "gdrive:backups"
+0 0 * * * rclone copy [FOLDERDIRECTORY] "gdrive:backups"
 ```
 ### Sources
 * https://gist.githubusercontent.com/sissbruecker/c9263e237f5972e25d9d84b71dd89292/raw/031ef6a4b81cc02f20527a69a46a420ac5afcb16/setup-rclone-gdrive-backup.sh
