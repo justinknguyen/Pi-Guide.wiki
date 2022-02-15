@@ -603,3 +603,8 @@ An emulator that includes a vast library of retro gaming consoles.
 ### Sources
 * https://retropie.org.uk/docs/Manual-Installation/
 * https://raspberrypi.stackexchange.com/questions/102028/how-do-i-set-my-gpu-split
+
+
+***
+
+[Guide for Raspberry Pi 4](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4)
