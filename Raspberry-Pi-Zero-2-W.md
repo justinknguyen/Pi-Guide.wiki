@@ -293,9 +293,63 @@ Type "rdp" into your windows search bar and open "Remote Desktop Connection". On
 ## Pi-Hole
 Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will be redirected to the slave). <br><br>
 **Disclaimer**<br>
-To install and setup Pi-Hole follow the guide outlined under Raspberry Pi 4 here, [Pi 4: Pi-Hole](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4#Pi-Hole). <br>
+To install and setup Pi-Hole follow the guide outlined under Raspberry Pi 4 here, [Pi 4: Pi-Hole](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4#Pi-Hole). If you have Unbound on your primary Pi, install and configure Unbound on your second Pi also. <br>
 The following guide will show how to setup a second Pi as a slave server and sync between the two Pi's.
-### Installation
+### Installation (Gravity Sync)
+This install guide will begin by setting up syncing between the two Pi's. Adding adlists or whitelists in one Pi will automatically add them to the other Pi.
+1. Match your settings in Pi-Hole in your second Pi with your primary Pi.
+2. Disable DHCP in Pi-Hole settings.
+3. SSH into second Pi and enter:
+```
+sudo apt update && apt install sqlite3 sudo git rsync ssh
+```
+4. Ensure passwordless sudo on both Pi's. On secondary Pi, enter:
+```
+sudo EDITOR=nano visudo
+```
+5. Scroll down to where you see `%sudo ALL=(ALL:ALL) ALL` and comment it out with `#`. Enter the following underneath it:
+```
+%sudo ALL=(ALL:ALL) NOPASSWD:ALL
+```
+6. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+7. Reboot:
+```
+sudo reboot
+```
+8. Repeat Steps 4-7 on your primary Pi.
+9. On the primary Pi, enter:
+```
+export GS_INSTALL=primary && curl -sSL https://gravity.vmstan.com | bash
+```
+10. On the secondary Pi, enter:
+```
+export GS_INSTALL=secondary && curl -sSL https://gravity.vmstan.com | bash
+```
+11. Do not use the Advanced Installation Options, just proceed with the Standard Installation Options and enter what it asks you.
+### Configuration (Gravity Sync)
+1. Check if there are any differences between the two Pi's in Pi-Hole by entering:
+```
+./gravity-sync/gravity-sync.sh compare
+```
+2. Pull settings from primary Pi to secondary Pi:
+```
+./gravity-sync/gravity-sync.sh pull
+```
+3. You should now see adlists and whitelists synchronised between the two Pi's.
+4. Next is to automate this syncing between the two Pi's on a schedule with crontask:
+```
+./gravity-sync/gravity-sync.sh automate
+```
+5. Set sync frequency to 15 mins. Now, you can check the crontask by entering:
+```
+crontab -e
+```
+6. Choose the nano editor, and now you should see the crontask.
+### Installation (keepalived)
+
+### Sources
+* https://www.youtube.com/watch?v=IFVYe3riDRA
+* https://github.com/vmstan/gravity-sync
 <br>
 
 ***
