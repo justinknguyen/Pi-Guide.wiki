@@ -11,6 +11,8 @@
 * [Potential Programs](#Potential-Programs)<br>
   * [RetroPie](#RetroPie)<br>
 
+[Guide for Raspberry Pi 4](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4)
+
 ***
 # Getting Started
 The following model was purchased from CanaKit: https://www.canakit.com/raspberry-pi-zero-2-w.html
