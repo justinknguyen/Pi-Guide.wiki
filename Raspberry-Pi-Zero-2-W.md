@@ -327,16 +327,16 @@ export GS_INSTALL=secondary && curl -sSL https://gravity.vmstan.com | bash
 ```
 11. Do not use the Advanced Installation Options, just proceed with the Standard Installation Options and enter what it asks you.
 ### Configuration (Gravity Sync)
-1. Check if there are any differences between the two Pi's in Pi-Hole by entering:
+1. Check if there are any differences between the two Pi's in Pi-Hole by entering in the second Pi:
 ```
 ./gravity-sync/gravity-sync.sh compare
 ```
-2. Pull settings from primary Pi to secondary Pi:
+2. Pull settings from primary Pi to secondary Pi by entering in the second Pi:
 ```
 ./gravity-sync/gravity-sync.sh pull
 ```
 3. You should now see adlists and whitelists synchronised between the two Pi's.
-4. Next is to automate this syncing between the two Pi's on a schedule with crontask:
+4. Next is to automate this syncing between the two Pi's on a schedule with crontask by entering in the second Pi:
 ```
 ./gravity-sync/gravity-sync.sh automate
 ```
