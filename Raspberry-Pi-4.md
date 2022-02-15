@@ -252,7 +252,7 @@ docker-compose up -d
 You can now access the WebUI by typing `[PIIPADDRESS]:8123` into your search bar. Follow the second link under Sources to learn how to use Home Assistant.
 ### Backing up Home Assistant
 1. Stop the Home Assistant service by logging into Portainer.
-2. Create a .tar file of the Home Assistant folder (mine is located at `/home/pi/homeassistant`:
+2. Create a .tar file of the Home Assistant folder (mine is located at `/home/pi/homeassistant`):
 ```
 sudo tar -cf ha-backup.tar homeassistant/
 ```
