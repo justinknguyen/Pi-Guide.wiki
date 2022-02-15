@@ -293,7 +293,7 @@ Type "rdp" into your windows search bar and open "Remote Desktop Connection". On
 ## Pi-Hole
 Network-wide ad-blocking with recursive DNS and full IPv4/IPv6 support. The Pi 4 acts as the master server, while the Pi Zero 2 W acts as the slave server (i.e., when the master is down, internet traffic will be redirected to the slave). <br><br>
 **Disclaimer**<br>
-To install and setup Pi-Hole follow the guide outlined under Raspberry Pi 4 here, [Pi-Hole Guide](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4#Pi-Hole). <br>
+To install and setup Pi-Hole follow the guide outlined under Raspberry Pi 4 here, [Pi 4: Pi-Hole](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4#Pi-Hole). <br>
 The following guide will show how to setup a second Pi as a slave server and sync between the two Pi's.
 ### Installation
 <br>
