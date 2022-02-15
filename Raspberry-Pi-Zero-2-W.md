@@ -344,12 +344,218 @@ export GS_INSTALL=secondary && curl -sSL https://gravity.vmstan.com | bash
 ```
 crontab -e
 ```
-6. Choose the nano editor, and now you should see the crontask.
+6. Choose the nano editor, then you should see the crontask.
 ### Installation (keepalived)
+1. Update:
+```
+sudo apt update
+```
+2. Install keepalived on both Pi's:
+```
+sudo apt install keepalived
+```
+3. Install libipset13 on both Pi's:
+```
+sudo apt install libipset13
+```
+4. Enable keepalived on both Pi's:
+```
+sudo systemctl enable keepalived.service
+```
+5. We will now create the pihole-FTL service check script. Run the following commands on both Pi's:
+```
+sudo mkdir /etc/scripts
+sudo nano /etc/scripts/chk_ftl
+```
+6. Copy and paste the following in:
+```
+#!/bin/sh
+
+STATUS=$(ps ax | grep -v grep | grep pihole-FTL)
+
+if [ "$STATUS" != "" ]
+then
+    exit 0
+else
+    exit 1
+fi
+```
+7. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+8. Enter on both Pi's:
+```
+sudo chmod 755 /etc/scripts/chk_ftl
+```
+9. Now we will add the keepalived configuration on the primary Pi-hole machine, the Master/Active server. Change the settings according to your setup.
+```
+sudo nano /etc/keepalived/keepalived.conf
+```
+10. Copy and paste the following in (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
+```
+global_defs {
+router_id pihole-dns-01
+script_user root
+enable_script_security
+}
+ 
+vrrp_script chk_ftl {
+script "/etc/scripts/chk_ftl"
+interval 1
+weight -10
+}
+ 
+vrrp_instance PIHOLE {
+state MASTER
+interface eth0
+virtual_router_id 55
+priority 150
+advert_int 1
+unicast_src_ip [PRIMARYPIIPADDRESS]
+unicast_peer {
+[SECONDARYPIIPADDRESS]
+}
+ 
+authentication {
+auth_type PASS
+auth_pass xxXXxxXX
+}
+ 
+virtual_ipaddress {
+192.168.1.20/24
+}
+ 
+track_script {
+chk_ftl
+}
+ 
+}
+```
+Explanation of the options:
+* router_id: should be an unique name, for instance your Pi-hole hostname
+* state: describes which server is the Master/Active and which is the Backup/Standby server.
+* interface: change this according to your network interface (e.g. eth0, ens3 etc)
+* virtual_router_id: this can be any number between 0 and 255. Must be the same on the Master and Backup configs.
+* priority: the master server should have a higher priority than the backup server.
+* unicast_src_ip: should be the IP address of the (source) server.
+* unicast_peer: should be the IP address of the other (peer) server.
+* auth_pass: create your own (max 8 character) password. Must be the same on the Master and Backup configs.
+* virtual_ipaddress: this will be the High Availability IP address.
+11. If you have IPv6 enabled on Pi-Hole, enter the following after everything (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
+```
+vrrp_instance PIHOLEv6 {
+state MASTER
+interface eth0
+virtual_router_id 65
+priority 150
+advert_int 1
+unicast_src_ip [PRIMARYPIIPv6ADDRESS]
+unicast_peer {
+[SECONDARYPIIPv6ADDRESS]
+}
+ 
+authentication {
+auth_type PASS
+auth_pass xxXXxxXX
+}
+ 
+virtual_ipaddress {
+[LANIPv6PREFIX]::20/64
+}
+ 
+track_script {
+chk_ftl
+}
+ 
+}
+```
+12. Now we will add the keepalived configuration on the secondary Pi-hole machine, the Backup/Standby server.
+```
+sudo nano /etc/keepalived/keepalived.conf
+```
+13. Copy and paste the following in (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
+```
+global_defs {
+router_id pihole-dns-02
+script_user root
+enable_script_security
+}
+ 
+vrrp_script chk_ftl {
+script "/etc/scripts/chk_ftl"
+interval 1
+weight -10
+}
+ 
+vrrp_instance PIHOLE {
+state BACKUP
+interface wlan0
+virtual_router_id 55
+priority 145
+advert_int 1
+unicast_src_ip [SECONDARYPIIPADDRESS]
+unicast_peer {
+[PRIMARYPIIPADDRESS]
+}
+ 
+authentication {
+auth_type PASS
+auth_pass xxXXxxXX
+}
+ 
+virtual_ipaddress {
+192.168.1.20/24
+}
+ 
+track_script {
+chk_ftl
+}
+ 
+}
+```
+14. If you have IPv6 enabled on Pi-Hole, enter the following after everything (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
+```
+vrrp_instance PIHOLEv6 {
+state BACKUP
+interface wlan0
+virtual_router_id 65
+priority 145
+advert_int 1
+unicast_src_ip [SECONDARYPIIPv6ADDRESS]
+unicast_peer {
+[PRIMARYPIIPv6ADDRESS]
+}
+ 
+authentication {
+auth_type PASS
+auth_pass xxXXxxXX
+}
+ 
+virtual_ipaddress {
+[LANIPv6PREFIX]::20/64
+}
+ 
+track_script {
+chk_ftl
+}
+ 
+}
+```
+15. Restart keepalived on both Pi's:
+```
+sudo systemctl restart keepalived.service
+```
+### Configuration (keepalived)
+Head into your router settings and replace the DNS servers for Pi-Hole with the virtual IP address you configured with keepalived.
+### Testing (keepalived)
+1. Check the status of keepalived on both Pi's:
+```
+sudo systemctl status keepalived.service
+```
 
 ### Sources
 * https://www.youtube.com/watch?v=IFVYe3riDRA
 * https://github.com/vmstan/gravity-sync
+* https://www.youtube.com/watch?v=hPfk0qd4xEY&t=675s
+* https://www.reddit.com/r/pihole/comments/d5056q/tutorial_v2_how_to_run_2_pihole_servers_in_ha/?sort=new
 <br>
 
 ***
