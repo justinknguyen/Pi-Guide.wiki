@@ -393,7 +393,7 @@ docker run -d --name prometheus -p 9090:9090 -v /home/pi/Prometheus/prometheus.y
 docker run -d --name=grafana -p 3000:3000 grafana/grafana
 ```
 ### Configuration
-1. Login to Grafana by typing `[PIIPADDRESS]:3000` into your search bar. Click on "Add your first data source" then select "Prometheus".
+1. Login to Grafana by typing `[PIIPADDRESS]:3000` into your search bar. The default username and password is `admin`. Click on "Add your first data source" then select "Prometheus".
 2. In the "URL" box, type in `http://[PIIPADDRESS]:9090` then click "Save & Test".
 3. Google "Node Exporter Grafana Dashboards" and choose one (e.g., https://grafana.com/grafana/dashboards/11074).
 4. Copy the ID (in this case, 11074).
