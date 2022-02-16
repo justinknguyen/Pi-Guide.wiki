@@ -30,7 +30,7 @@ The MicroSD card is not accessible after assembling, so it should be done after 
 ## Setting up the Raspberry Pi Zero 2 W
 ### Setup with Monitor (Recommended)
 Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. In the Imager, choose "Raspberry Pi OS (64-bit)". <br>
-<ins>Note:</ins> If you want to install [RetroPie](https://retropie.org.uk/), then you'll need to install "Raspberry Pi OS (Legacy)". RetroPie doesn't work on Bullseye (newest version), only on Buster for now. <br><br>
+
 Once imaged onto the MicroSD card, insert it in the Pi and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under Preferences>Raspberry Pi Configuration>Interfaces. <br><br>
 **Recommendations**<br>
 You should set a static IP address for the Pi in your router settings so it doesn’t change. Having the IP address static is essential to keep all your programs working. <br><br>
@@ -601,7 +601,7 @@ These programs are interesting, but I have no use for them right now.
 ## RetroPie
 An emulator that includes a vast library of retro gaming consoles.
 
-<ins>Note:</ins> If you want to install [RetroPie](https://retropie.org.uk/), then you'll need to install "Raspberry Pi OS (Legacy)". RetroPie doesn't work on Bullseye (newest version), only on Buster for now.
+<ins>Note:</ins> If you want to install [RetroPie](https://retropie.org.uk/), then you'll need to install "Raspberry Pi OS (Legacy)" in the Imager. RetroPie doesn't work on Bullseye (newest version), only on Buster for now.
 ### Sources
 * https://retropie.org.uk/docs/Manual-Installation/
 * https://raspberrypi.stackexchange.com/questions/102028/how-do-i-set-my-gpu-split
