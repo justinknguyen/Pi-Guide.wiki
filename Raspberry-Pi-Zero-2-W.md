@@ -47,6 +47,8 @@ You can download the required files for SSH and Internet here:
 <br><br>
 <!-- -->
 Once you enable SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we’ll manage the Raspberry Pi from now on instead of using the Pi desktop.
+
+You could also let the Imager enable SSH and Internet for you by entering the Advanced options page.
 <br><br>
 
 ### Change Password
