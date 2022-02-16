@@ -289,11 +289,13 @@ sudo tar -cf ha-backup.tar homeassistant/
 ```
 3. Download WinSCP from https://winscp.net/eng/download.php. This is to easily transfer files between your computer and the Pi.
 4. Transfer the `ha-backup.tar` file to your computer using WinSCP.
-5. On your new Pi install, use WinSCP to transfer the .tar file from your computer to the Pi `/home/pi` directory, then unpack the .tar with (ensure Home Assistant is not running on the new Pi):
+<!-- -->
+To restore from a backup:
+1. On your new Pi install, use WinSCP to transfer the .tar file from your computer to the Pi `/home/pi` directory, then unpack the .tar with (ensure Home Assistant is not running on the new Pi):
 ```
 sudo tar -xvf ha-backup.tar
 ```
-6. Extracting the .tar should automatically overwrite the Home Assistant config folder. Now, start Home Assistant back up.
+2. Extracting the .tar should automatically overwrite the Home Assistant config folder. Now, start Home Assistant back up.
 
 ### Sources
 * https://www.home-assistant.io/installation/raspberrypi/
