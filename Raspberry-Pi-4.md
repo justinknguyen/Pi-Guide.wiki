@@ -658,6 +658,12 @@ interface eth0
 	static routers=[IP Address of the router]
 	static domain_name_servers=[IP Address of the router] [LAN IPv6 Address of the router]
 ```
+7. Restart services:
+```
+sudo service pihole-FTL restart 
+sudo systemctl restart dhcpcd 
+sudo service unbound restart
+```
 ### Sources
 * https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
 * https://docs.pi-hole.net/guides/dns/unbound/
