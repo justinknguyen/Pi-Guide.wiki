@@ -29,7 +29,7 @@ The MicroSD card is not accessible after assembling, so it should be done after 
 
 ## Setting up the Raspberry Pi Zero 2 W
 ### Setup with Monitor (Recommended)
-Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. In the Imager, choose "Raspberry Pi OS (32-bit)". <br>
+Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. In the Imager, choose "Raspberry Pi OS (64-bit)". <br>
 
 Once imaged onto the MicroSD card, insert it in the Pi and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under `Preferences > Raspberry Pi Configuration > Interfaces`. <br><br>
 **Recommendations**<br>
