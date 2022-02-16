@@ -264,11 +264,11 @@ What the lines above say is:
 sudo reboot
 ``` 
 ### Testing
-Run a "fork bomb" on your shell:
+_Optional:_run a "fork bomb" on your shell:
 ```
 :(){ :|:& };:
 ```
-Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog. The Pi should be back up and running after a few minutes.
+Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog. The Pi should be back up and running after a few minutes. If you notice your Pi is a little slow try rebooting it again with `sudo reboot`.
 ### Sources
 * https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
 * https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
