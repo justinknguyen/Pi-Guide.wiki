@@ -67,6 +67,24 @@ The default username is `pi` and the password is `raspberry`. <br>
 Once you SSH in, type the following to change your password:
 `passwd`
 
+### Optional: Change Hostname
+1. SSH into Pi, and open the following file by entering:
+```
+sudo nano /etc/hosts
+```
+2. At the bottom, change `raspberrypi` to whatever name you want for the Pi.
+3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+4. Next, open another file by entering:
+```
+sudo nano /etc/hostname
+```
+5. Change `raspberrypi` to whatever name you want for the Pi.
+6. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+7. Reboot:
+```
+sudo reboot
+```
+
 ***
 
 # Installed Programs
