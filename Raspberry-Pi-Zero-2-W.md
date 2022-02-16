@@ -333,7 +333,7 @@ This install guide will begin by setting up syncing between the two Pi's. Adding
 ```
 sudo apt update && apt install sqlite3 sudo git rsync ssh
 ```
-4. Ensure passwordless sudo on both Pi's. On secondary Pi, enter:
+4. Ensure passwordless sudo. On secondary Pi, enter:
 ```
 sudo EDITOR=nano visudo
 ```
@@ -346,7 +346,7 @@ sudo EDITOR=nano visudo
 ```
 sudo reboot
 ```
-8. Repeat Steps 4-7 on your primary Pi.
+8. Repeat Steps 3-7 on your primary Pi.
 9. On the primary Pi, enter:
 ```
 export GS_INSTALL=primary && curl -sSL https://gravity.vmstan.com | bash
