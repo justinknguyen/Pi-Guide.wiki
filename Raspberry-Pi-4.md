@@ -45,7 +45,9 @@ If you rather use your computer to install Raspberry Pi OS directly, or have you
 
 Once imaged onto the MicroSD card, insert it in the Pi and then connect your mouse, keyboard, and HDMI cable (connect to the port closest to the power port) to continue setup using a monitor and the Pi desktop. Once done, enable SSH under `Preferences > Raspberry Pi Configuration > Interfaces`. <br><br>
 **Recommendations**<br>
-It’s best to connect the Pi by ethernet as the WiFi card is a little slow. You should also set a static IP address for the Pi in your router settings so it doesn’t change. Having the IP address static is essential to keep all your programs working. <br><br>
+It’s best to connect the Pi by ethernet as the WiFi card is a little slow. If you do so, I recommend to disable WiFi on the Pi by following the guides on this website https://pimylifeup.com/raspberry-pi-disable-wifi/.
+
+You should also set a static IP address for the Pi in your router settings so it doesn’t change. Having the IP address static is essential to keep all your programs working. <br><br>
 **Troubleshooting** <br>
 In rare cases, connecting to the monitor won't display anything. If so, try [Setup Headless](#Setup-Headless) or follow this website https://windowsreport.com/raspberry-pi-hdmi-not-working/ by uncommenting the following lines in `boot/config.txt` of the MicroSD card:
 * hdmi_force_hotplug=1
