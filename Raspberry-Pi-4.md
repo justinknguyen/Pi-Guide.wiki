@@ -275,7 +275,7 @@ services:
     network_mode: host
 ```
 3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
-4. Install Home Assistant
+4. Install Home Assistant:
 ```
 docker-compose up -d
 ```
