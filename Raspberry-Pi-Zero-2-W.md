@@ -451,7 +451,7 @@ auth_pass xxXXxxXX
 }
  
 virtual_ipaddress {
-192.168.1.20/24
+[LANIPv4PREFIX].20/24
 }
  
 track_script {
@@ -533,7 +533,7 @@ auth_pass xxXXxxXX
 }
  
 virtual_ipaddress {
-192.168.1.20/24
+[LANIPv4PREFIX].20/24
 }
  
 track_script {
