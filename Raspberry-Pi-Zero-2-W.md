@@ -83,6 +83,7 @@ The following programs should be installed and configured in the order listed. P
 ## Room Assistant
 Using BluetoothLowEnergy (BLE) to detect the distance away from the Pi using a BLE compatible device. This can be used to detect room presence and integrate with Home Assistant to setup smart home automations.
 ### Installation
+You may want to disable Pi-Hole temporarily before proceeding.
 1. Install NodeJS using the following commands:
 ```
 curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
