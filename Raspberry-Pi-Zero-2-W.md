@@ -28,7 +28,6 @@ The MicroSD card is not accessible after assembling, so it should be done after 
 <br><br>
 
 ## Setting up the Raspberry Pi Zero 2 W
-It's come to my attention that there is an "Advanced options" page within the Imager where you can set the hostname, enable SSH, set the username and password, and configure WiFi.
 ### Setup with Monitor (Recommended)
 Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. In the Imager, choose "Raspberry Pi OS (32-bit)". <br>
 
