@@ -611,9 +611,17 @@ Unsure if this is needed, but I've also set a delay for when Pi-Hole starts up a
 ```
 sudo nano /etc/pihole/pihole-FTL.conf
 ```
-Then copy and pasting the following in:
+Then copy and paste the following in:
 ```
 DELAY_STARTUP=5
+```
+Another delay was added inside the keepalived config file:
+```
+sudo nano /etc/keepalived/keepalived.conf
+```
+Then copy and paste the following in under `enable_script_security` at the top:
+```
+vrrp_startup_delay 5.5
 ```
 ### Sources
 * https://www.youtube.com/watch?v=IFVYe3riDRA
