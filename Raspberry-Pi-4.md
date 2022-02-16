@@ -699,14 +699,20 @@ sudo curl -L https://install.pivpn.io | bash
 ```
 sudo pivpn add
 ```
+
 **To connect to the VPN from your Windows computer** <br>
 Install WireGuard on your computer from https://www.wireguard.com/install/. Next, enter the following into your SSH terminal. Remember to replace the section below with the profile name you created:
 ```
 sudo nano /home/pi/configs/[PROFILENAME].conf
 ```
 Copy everything in this config file and make the same .conf file on your Windows computer by pasting everything in it. Now open WireGuard and open this .conf that you just created. You can now connect to the VPN. <br><br>
+
 **To connect to the VPN from your phone** <br>
-Install the WireGuard app. Next, enter the following into your SSH terminal `pivpn -qr PROFILENAME` and scan the QR code with your phone. You can now connect to the VPN.
+Install the WireGuard app. Next, enter the following into your SSH terminal:
+```
+pivpn -qr PROFILENAME
+``` 
+Then scan the QR code with your phone. You can now connect to the VPN.
 ### Testing
 Once activating the VPN, you should have internet access. If you are on a public WiFi network, go to https://www.dnsleaktest.com/ and take note of the IP address. Next, activate the VPN and run the test again. You should now see your home network's public IP address. <br><br>
 I recommend setting up a dynamicDNS for your router so your public IP address doesn't change.
