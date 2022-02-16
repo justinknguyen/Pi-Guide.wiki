@@ -264,7 +264,7 @@ What the lines above say is:
 sudo reboot
 ``` 
 ### Testing
-_Optional:_run a "fork bomb" on your shell:
+_Optional:_ run a "fork bomb" on your shell:
 ```
 :(){ :|:& };:
 ```
