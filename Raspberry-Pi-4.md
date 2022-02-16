@@ -165,7 +165,14 @@ sudo adduser pi ssl-cert
 ```
 <ins>Note:</ins> replace "pi" with the name of your login username if you changed it.
 ### Testing
-Type "rdp" into your windows search bar and open "Remote Desktop Connection". Once opened, you can enter the IP address of the Pi to login and view the desktop.
+Type "rdp" into your windows search bar and open "Remote Desktop Connection". Once opened, you can enter the IP address of the Pi to login and view the desktop. If you get a blue screen and cannot connect to the RDP, just create a second user by:
+1. Entering:
+```
+sudo adduser <username>
+```
+2. Choose and confirm password
+3. Hit enter for defaults
+4. Try RDP again with that login
 ### Sources
 * https://linuxize.com/post/how-to-install-xrdp-on-raspberry-pi/
 * https://stackoverflow.com/questions/70146297/raspberry-pi-remote-desktop-connection-problem-giving-up
