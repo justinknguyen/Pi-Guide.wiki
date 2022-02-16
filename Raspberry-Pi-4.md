@@ -191,7 +191,7 @@ curl -sSL https://get.docker.com | sh
 ```
 3. Add a Non-Root User to the Docker Group:
 ```
-sudo usermod -aG docker $pi
+sudo usermod -aG docker pi
 ```
 Check it running with:
 ```
