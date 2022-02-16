@@ -605,7 +605,7 @@ sudo crontab -e
 ```
 2. Copy and paste the following in at the bottom:
 ```
-@reboot sleep 60 sudo systemctl restart keepalived.service
+@reboot sleep 60 && sudo systemctl restart keepalived.service
 ```
 3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 <!-- -->
