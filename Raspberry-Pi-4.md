@@ -66,6 +66,7 @@ If you setup the Pi with a monitor, you would have been presented with the optio
 The default username is `pi` and the password is `raspberry`. <br>
 Once you SSH in, type the following to change your password:
 `passwd`
+<br><br>
 
 ### Optional: Change Hostname
 1. SSH into Pi, and open the following file by entering:
