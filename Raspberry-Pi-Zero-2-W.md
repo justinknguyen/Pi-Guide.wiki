@@ -94,7 +94,7 @@ sudo apt-get update && sudo apt-get install build-essential libavahi-compat-libd
 ```
 3. Install Room Assistant:
 ```
-sudo npm i --global --unsafe-perm room-assistant
+sudo npm i --global --unsafe-perm --verbose --foreground-scripts room-assistant
 ```
 4. _Optional:_ If you want to run Bluetooth related integrations, you should also grant some additional permissions by executing the commands below:
 ```
