@@ -37,8 +37,6 @@ A good YouTube video for building and setting it up: https://www.youtube.com/wat
 The provided case fan outputs too much noise running at 100% constantly. <br>
 Installing a 30 Ohm resistor in series between the power pin of the Pi and the case fan lowers the noise output to a quiet level while providing enough cooling. I then wrapped the resistor with electrical tape. Make sure the wires are tucked away from the fan.
 
-![image](https://user-images.githubusercontent.com/20637584/154197150-38212374-0087-4165-8503-a683ab09904c.png)
-
 ## Setting up the Raspberry Pi 4
 ### Setup with Monitor (Recommended)
 The above YouTube link shows how to setup the Pi 4, however, this assumes you bought from CanaKit. CanaKit pre-installs "Noobs" on the provided MicroSD card; it provides a GUI to install the Raspberry Pi OS without an additional computer. You still require a monitor to setup the Pi. <br><br>
