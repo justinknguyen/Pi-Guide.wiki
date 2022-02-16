@@ -193,9 +193,13 @@ curl -sSL https://get.docker.com | sh
 ```
 sudo usermod -aG docker pi
 ```
+Then add permissions to the current user:
+```
+sudo usermod -aG docker ${USER}
+```
 Check it running with:
 ```
-groups $pi
+groups ${USER}
 ```
 4. Reboot:
 ```
