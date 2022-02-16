@@ -125,7 +125,7 @@ sudo reboot
 ### Testing
 Run a "fork bomb" on your shell:
 ```
-sudo bash -c ':(){ :|:& };:'
+:(){ :|:& };:
 ```
 Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog.
 ### Sources
