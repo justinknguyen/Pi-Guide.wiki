@@ -132,7 +132,7 @@ bluetoothClassic:
   addresses:
     - <bluetooth-mac-of-device-to-track>
 ```
-4. To save the file, press `Ctrl+X` then `Y` then `Enter`.
+4. To save the file, press `Ctrl+X` then `Y` then `Enter`. You can now follow the steps outlined under [How to Setup Room Assistant (on Pi Zero 2 W) with Home Assistant (on Pi 4)](#How-to-Setup-Room-Assistant-(on-Pi-Zero-2-W)-with-Home-Assistant-(on-Pi-4))
 5. Go to your room-assistant directory by executing:
 ```
 cd ~/room-assistant
