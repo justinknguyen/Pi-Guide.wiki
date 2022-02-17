@@ -24,7 +24,7 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 * Mini HDMI Adapter
 ## Building the Raspberry Pi Zero 2 W
 A good YouTube video for building and setting it up: https://www.youtube.com/watch?v=NjQtP0NVcJ4 <br><br>
-The MicroSD card is not accessible after assembling, so it should be done after setting it up. If you try connecting the included Micro HDMI adapter with the Flirc case on, you'll notice it won't fit. Simply shave down the outer trim of the adapter until it fits.
+If you try connecting the included Micro HDMI adapter with the Flirc case on, you'll notice it won't fit. Simply shave down the outer trim of the adapter until it fits.
 
 ## Setting up the Raspberry Pi Zero 2 W
 ### Setup with Monitor
