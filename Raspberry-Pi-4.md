@@ -305,6 +305,7 @@ sudo tar -cf ha-backup.tar homeassistant/
 ```
 3. Download WinSCP from https://winscp.net/eng/download.php. This is to easily transfer files between your computer and the Pi.
 4. Transfer the `ha-backup.tar` file to your computer using WinSCP.
+5. You can start up Home Assistant again with Portainer.
 <!-- -->
 To restore from a backup:
 1. On your new Pi install, use WinSCP to transfer the .tar file from your computer to the Pi `/home/pi` directory, then unpack the .tar with (ensure Home Assistant is not running on the new Pi):
