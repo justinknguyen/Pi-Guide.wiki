@@ -209,29 +209,29 @@ curl -sSL https://get.docker.com | sh
 ```
 sudo usermod -aG docker pi
 ```
-Then add permissions to the current user:
+4. Then add permissions to the current user:
 ```
 sudo usermod -aG docker ${USER}
 ```
-Check it running with:
+5. Check it running with:
 ```
 groups ${USER}
 ```
-4. Reboot:
+6. Reboot:
 ```
 sudo reboot
 ```
-5. Install Docker-Compose:
+7. Install Docker-Compose:
 ```
 sudo apt-get install libffi-dev libssl-dev
 sudo apt install python3-dev
 sudo apt-get install -y python3 python3-pip
 ```
-Once python3 and pip3 are installed, run:
+8. Once python3 and pip3 are installed, run:
 ```
 sudo pip3 install docker-compose
 ```
-6. Enable the Docker system service to start your containers on boot:
+9. Enable the Docker system service to start your containers on boot:
 ```
 sudo systemctl enable docker
 ```
