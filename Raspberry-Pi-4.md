@@ -637,9 +637,9 @@ dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
 
 ### Getting IPv6 to Work with Unbound
 IPv6 is tricky to get working with Unbound, with an Asus router at least. If your IPv6 is breaking Pi-Hole and Unbound, then perform the following:
-1. Edit file `sudo nano /etc/resolvconf.conf` and comment out the last line which should read:
+1. Edit file `resolvconf.conf` and comment out the last line which should read, `unbound_conf=/etc/unbound/unbound.conf.d/resolvconf_resolvers.conf`.
 ```
-unbound_conf=/etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
+sudo nano /etc/resolvconf.conf
 ```
 2. Delete the unwanted unbound configuration file:
 ```
