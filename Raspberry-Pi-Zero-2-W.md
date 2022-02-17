@@ -346,7 +346,7 @@ This install guide will begin by setting up syncing between the two Pi's. Adding
 2. Disable DHCP in Pi-Hole settings.
 3. SSH into second Pi and enter:
 ```
-sudo apt update && apt install sqlite3 sudo git rsync ssh
+sudo apt update && sudo apt install sqlite3 sudo git rsync ssh
 ```
 4. Ensure passwordless sudo. On secondary Pi, enter:
 ```
