@@ -517,7 +517,7 @@ wget https://www.internic.net/domain/named.root -qO- | sudo tee /var/lib/unbound
 ```
 sudo nano /etc/unbound/unbound.conf.d/pi-hole.conf
 ```
-2. Paste the following in (IMPORTANT: if you have IPv6 for your network change line below to `do-ip6: yes`):
+2. Paste the following in (IMPORTANT: if you have IPv6 for your network change line below to `do-ip6: yes`. Also, if you’re configuring this for a second Pi, you should change the port to `5353` to avoid conflict.):
 ```
 server:
     # If no logfile is specified, syslog is used
