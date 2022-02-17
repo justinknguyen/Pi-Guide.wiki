@@ -137,7 +137,7 @@ bluetoothClassic:
 ```
 cd ~/room-assistant
 ```
-6. Run Room Assistant:
+6. Run Room Assistant and check the logs to see if everything is running correctly, then exit by pressing `Ctrl+X`.
 ```
 room-assistant
 ```
