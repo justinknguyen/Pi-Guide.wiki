@@ -322,9 +322,13 @@ If you get a blue screen and cannot connect to the RDP, just create a second use
 ```
 sudo adduser <username>
 ```
-2. Choose and confirm password
-3. Hit enter for defaults
-4. Try RDP again with that login
+2. Choose and confirm password.
+3. Hit enter for defaults.
+4. Try RDP again with that login.
+5. Add user to ssl-cert group:
+```
+sudo adduser <username> ssl-cert
+```
 ### Sources
 * https://linuxize.com/post/how-to-install-xrdp-on-raspberry-pi/
 * https://stackoverflow.com/questions/70146297/raspberry-pi-remote-desktop-connection-problem-giving-up
