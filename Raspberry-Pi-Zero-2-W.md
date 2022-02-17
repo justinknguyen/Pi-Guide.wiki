@@ -62,6 +62,7 @@ Once you SSH in, type the following to change your password:
 <br><br>
 
 ### Optional: Change Hostname
+This could’ve been set in the Advanced options page of the Imager. The steps to change the hostname after the fact is listed below.
 1. SSH into Pi, and open the following file by entering:
 ```
 sudo nano /etc/hosts
