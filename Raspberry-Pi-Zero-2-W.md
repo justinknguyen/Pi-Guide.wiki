@@ -224,6 +224,10 @@ sudo nano /etc/mosquitto/mosquitto.conf
 listener 1883
 allow_anonymous true
 ```
+4. Reboot:
+```
+sudo reboot
+```
 ### Testing
 1. On the Pi 4, enter the following:
 ```
