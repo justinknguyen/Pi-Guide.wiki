@@ -143,7 +143,7 @@ Running this code will render your Raspberry Pi inaccessible until it’s reset 
 <br>
 
 ## XRDP 
-Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice. You may skip this install if you installed Raspberry Pi OS Lite as this may not work correctly.
+Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ### Pre-install
 1. Enter:
 ```
