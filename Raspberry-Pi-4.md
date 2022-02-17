@@ -654,13 +654,13 @@ If the above steps still do not work, the following can be performed on an Asus 
 ```
 nano /jffs/scripts/dnsmasq.postconf 
 ```
-2. Paste the following in. Make sure you enter your IPv6 address within the square brackets below. You can get rid of <br>
-`,[second IPv6]` if you don't have a second Pi.
+2. Paste the following in. Make sure you enter your IPv6 address within the square brackets below. You can get rid of
+`,[IPv6 address of second Pi]` if you don't have a second Pi.
 ```
 #!/bin/sh
 CONFIG=$1
 source /usr/sbin/helper.sh
-pc_replace "dhcp-option=lan,option6:23,[::]" "dhcp-option=lan,option6:23,[IPv6 address of pihole],[second IPv6]" $CONFIG
+pc_replace "dhcp-option=lan,option6:23,[::]" "dhcp-option=lan,option6:23,[IPv6 address of first Pi],[IPv6 address of second Pi]" $CONFIG
 ```
 3. Enter:
 ```
