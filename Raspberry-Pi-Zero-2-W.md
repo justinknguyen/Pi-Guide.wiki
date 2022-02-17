@@ -638,6 +638,12 @@ Then copy and paste the following in under `enable_script_security` at the top:
 ```
 vrrp_startup_delay 5.5
 ```
+Finally, restart services:
+```
+sudo service pihole-FTL restart 
+sudo systemctl restart dhcpcd 
+sudo service unbound restart
+```
 ### Sources
 * https://www.youtube.com/watch?v=IFVYe3riDRA
 * https://github.com/vmstan/gravity-sync
