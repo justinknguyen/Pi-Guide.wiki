@@ -658,7 +658,8 @@ These programs are interesting, but I have no use for them right now.
 ## RetroPie
 An emulator that includes a vast library of retro gaming consoles.
 
-<ins>Note:</ins> If you want to install [RetroPie](https://retropie.org.uk/), then you'll need to install "Raspberry Pi OS (Legacy)" in the Imager. RetroPie doesn't work on Bullseye (newest version), only on Buster for now.
+**Disclaimer**
+If you want to install [RetroPie](https://retropie.org.uk/), then you'll need to install "Raspberry Pi OS (Legacy)" in the Imager. RetroPie doesn't work on Bullseye (newest version), only on Buster for now.
 ### Sources
 * https://retropie.org.uk/docs/Manual-Installation/
 * https://raspberrypi.stackexchange.com/questions/102028/how-do-i-set-my-gpu-split
