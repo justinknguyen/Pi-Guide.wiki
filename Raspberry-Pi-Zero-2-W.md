@@ -27,7 +27,7 @@ A good YouTube video for building and setting it up: https://www.youtube.com/wat
 The MicroSD card is not accessible after assembling, so it should be done after setting it up. If you try connecting the included Micro HDMI adapter with the Flirc case on, you'll notice it won't fit. Simply shave down the outer trim of the adapter until it fits.
 
 ## Setting up the Raspberry Pi Zero 2 W
-### Setup with Monitor (Recommended)
+### Setup with Monitor
 Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. In the Imager, choose "Raspberry Pi OS (64-bit)". <br>
 
 Once imaged onto the MicroSD card, insert it in the Pi and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under `Preferences > Raspberry Pi Configuration > Interfaces`. <br><br>
@@ -39,16 +39,16 @@ In rare cases, connecting to the monitor won't display anything. If so, try [Set
 * hdmi_drive=2 
 <br><br>
 
-### Setup Headless
-If you want to setup the Pi headless (via SSH terminal instead of a monitor and Pi desktop), you need to enable SSH and Internet prior to inserting the MicroSD card into the Pi. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br><br>
+### Setup Headless (Recommended)
+In the Raspberry Pi Imager, choose "Raspberry Pi OS Lite (64-bit)". Then in the Advanced options page, enable SSH and Internet.
+
+You could also manually enable SSH and Internet prior to inserting the MicroSD card into the Pi. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br><br>
 You can download the required files for SSH and Internet here:
 * [ssh](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/ssh) <br>
 * [wpa_supplicant.conf](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/wpa_supplicant.conf) 
 <br><br>
 <!-- -->
 Once you enable SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we’ll manage the Raspberry Pi from now on instead of using the Pi desktop.
-
-You could also let the Imager enable SSH and Internet for you by entering the Advanced options page.
 <br><br>
 
 ### Change Password
