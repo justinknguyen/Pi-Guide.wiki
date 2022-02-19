@@ -650,7 +650,8 @@ sudo service unbound restart
 
 
 ***
-I sometimes experience a problem where the second Pi gets queries even when I stop the keepalived service on it. I found that removing the IPv6 vrrp part from the keepalived config file, then testing for any more queries. If you see no more queries, then add it back and see if it happens again. Not too sure what the problem is.
+I sometimes experience a problem where the second Pi gets queries even if I stop the keepalived service on it. Try removing the IPv6 vrrp part from the keepalived config file, then test for any more queries. If you see no more queries, then add it back and see if it happens again. Not too sure what the problem is.
+
 ### Sources
 * https://www.youtube.com/watch?v=IFVYe3riDRA
 * https://github.com/vmstan/gravity-sync
