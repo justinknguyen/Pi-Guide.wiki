@@ -536,7 +536,7 @@ vrrp_instance PIHOLE {
 state BACKUP
 interface wlan0
 virtual_router_id 55
-priority 145
+priority 100
 advert_int 1
 unicast_src_ip [SECONDARYPIIPADDRESS]
 unicast_peer {
@@ -564,7 +564,7 @@ vrrp_instance PIHOLEv6 {
 state BACKUP
 interface wlan0
 virtual_router_id 65
-priority 145
+priority 100
 advert_int 1
 unicast_src_ip [SECONDARYPIIPv6ADDRESS]
 unicast_peer {
