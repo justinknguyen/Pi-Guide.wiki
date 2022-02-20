@@ -629,25 +629,25 @@ Unsure if this is needed, but I've also set a delay for when Pi-Hole starts up a
 ```
 sudo nano /etc/pihole/pihole-FTL.conf
 ```
-Then copy and paste the following in:
+1. Then copy and paste the following in:
 ```
 DELAY_STARTUP=5
 ```
-Another delay was added inside the keepalived config file:
+2. Another delay was added inside the keepalived config file:
 ```
 sudo nano /etc/keepalived/keepalived.conf
 ```
-Then copy and paste the following in under `enable_script_security` at the top:
+3. Then copy and paste the following in under `enable_script_security` at the top:
 ```
 vrrp_startup_delay 5.5
 ```
-Finally, restart services:
+4. Finally, restart services:
 ```
 sudo service pihole-FTL restart 
 sudo systemctl restart dhcpcd 
 sudo service unbound restart
 ```
-**Important Note**
+**Important Note** <br>
 I sometimes experience a problem where the second Pi gets queries even if the keepalived service is stopped. Try removing the IPv6 vrrp part from the keepalived config file, then test for any more queries. If you see no more queries, then add it back and see if it happens again. Not too sure what the problem is. 
 
 ### Sources
