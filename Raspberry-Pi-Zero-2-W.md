@@ -646,6 +646,7 @@ vrrp_startup_delay 5.5
 sudo service pihole-FTL restart 
 sudo systemctl restart dhcpcd 
 sudo service unbound restart
+sudo systemctl restart keepalived.service
 ```
 **Important Note** <br>
 I sometimes experience a problem where the second Pi gets queries even if the keepalived service is stopped. Try removing the IPv6 vrrp part from the keepalived config file, then test for any more queries. If you see no more queries, then add it back and see if it happens again. Not too sure what the problem is. 
