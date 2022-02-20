@@ -28,7 +28,7 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 * CanaKit Premium Black Case (High Gloss), Set of 3 Aluminum Heat Sinks
 * CanaKit Fan
 * Micro HDMI to HDMI Cable (6-foot cable)
-* SanDisk 32GB Class 10 MicroSD Card 
+* 32 GB Samsung EVO+ MicroSD Card
 * USB Card Reader Dongle
 
 ## Building the Raspberry Pi 4
