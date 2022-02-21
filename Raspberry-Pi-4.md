@@ -490,7 +490,7 @@ RATE_LIMIT=0/0
 ```
 This will uncap the Rate Limit, however, it's better to simply raise the limit. I have mine at 2000/600. To find a limit tailored to you, login to Pi-Hole and hover over the highest bar under “Client activity over last 24 hours”. Take note of the highest number then add +25% to it. This number will be your first number, and 600 should be your second number representing 10 mins. <br><br>
 If you have an Asus router and you suspect IPv6 is breaking Pi-Hole, perform the second half of the steps outlined here, [Getting IPv6 to Work with Unbound](#Getting-IPv6-to-Work-with-Unbound). <br><br>
-If your ad-blocking does not work in the future, try updating Pi-Hole with `pihole -up`.
+If your ad-blocking does not work in the future, try updating Pi-Hole with `pihole -up` or changing Interface settings to "Permit all origins".
 ### Sources
 * https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
 * https://github.com/anudeepND/whitelist
@@ -649,7 +649,8 @@ sudo rm /etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
 ```
 sudo service unbound restart
 ```
-If the above steps still do not work, the following can be performed on an Asus router:
+**This MAY Help**
+If the above steps still do not work, the below can be performed on an Asus router, however, if you have keepalived installed, this will cause a problem where the second Pi will continue to get DNS queries.
 1. SSH into your router (for an Asus router, enable SSH and SSH Port Forwarding by going to "Administration" then "System". Set "Enable JFFS custom scripts and configs" also.) and enter:
 ```
 nano /jffs/scripts/dnsmasq.postconf 
