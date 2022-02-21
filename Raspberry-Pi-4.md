@@ -443,8 +443,10 @@ pihole -a -p [NEWPASSWORD]
 **Router Settings**<br>
 Using an Asus router,
 1. Under "WAN" and "WAN DNS Setting", ensure "Connect to DNS Server automatically" is set to `Yes`.
-2. For IPv4: under "LAN" and "DHCP Server", enter the IPv4 address you took note of earlier under "DNS Server 1", then hit "Apply".
-3. For IPv6: under "IPv6", enter the IPv6 address you took note of earlier under "IPv6 DNS Server 1", then hit "Apply".
+2. For IPv4: 
+Under "LAN" and "DHCP Server", enter the IPv4 address you took note of earlier under "DNS Server 1" and disable "Router advertisement", then hit "Apply".
+3. For IPv6: 
+Under "IPv6", enter the IPv6 address you took note of earlier under "IPv6 DNS Server 1" and disable "Router advertisement", then hit "Apply".
 <!-- -->
 <br>
 
