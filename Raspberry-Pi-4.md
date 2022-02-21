@@ -652,7 +652,7 @@ sudo rm /etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
 sudo service unbound restart
 ```
 **This MAY Help** <br>
-If the above steps still do not work, the below can be performed on an Asus router, however, if you have keepalived installed, this will cause a problem where the second Pi will continue to get DNS queries.
+If the above steps still do not work, the below can be performed on an Asus router, however, if you have keepalived installed, you will want to put in the IPv6 vrrp address instead of your two Pi’s addresses.
 1. SSH into your router (for an Asus router, enable SSH and SSH Port Forwarding by going to "Administration" then "System". Set "Enable JFFS custom scripts and configs" also.) and enter:
 ```
 nano /jffs/scripts/dnsmasq.postconf 
