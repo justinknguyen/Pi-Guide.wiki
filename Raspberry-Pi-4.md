@@ -736,6 +736,8 @@ Then scan the QR code with your phone. You can now connect to the VPN.
 ### Testing
 Once activating the VPN, you should have internet access. If you are on a public WiFi network, go to https://www.dnsleaktest.com/ and take note of the IP address. Next, activate the VPN and run the test again. You should now see your home network's public IP address. <br><br>
 I recommend setting up a dynamicDNS for your router so your public IP address doesn't change.
+### Troubleshooting
+If you are able to connect to network but unable to access devices on the LAN, you need to disable "Block untunneled traffic" within Wireguard client settings.
 ### Sources
 * https://www.pivpn.io/
 * https://pimylifeup.com/raspberry-pi-wireguard/
