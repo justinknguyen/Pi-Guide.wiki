@@ -186,7 +186,19 @@ Head to [Mosquitto](#Mosquitto) and complete the steps. After completing, login 
   * What you created while setting up Mosquitto.
 <!-- -->
 Within your Room Assistant config file (Step 3 of Configuration), replace `homeassistant.local` with the IP address of Pi 4. <br><br>
-Finally, follow this YouTube video to learn how to setup simple cards and automations in Home Assistant with Room Assistant: https://www.youtube.com/watch?v=x5ublCxDDWE&t=379s.  
+Finally, follow this YouTube video to learn how to setup simple cards and automations in Home Assistant with Room Assistant: https://www.youtube.com/watch?v=x5ublCxDDWE&t=379s.
+### Troubleshooting
+Sometimes Room Assistant bluetooth communication stops working (perhaps due to updating/reinstalling NodeJS). Run the following command to fix it:
+```
+sudo setcap cap_net_raw+eip $(eval readlink -f `which node`)
+```
+you may also rerun the following commands:
+```
+sudo setcap cap_net_raw+eip $(eval readlink -f `which node`)
+sudo setcap cap_net_raw+eip $(eval readlink -f `which hcitool`)
+sudo setcap cap_net_admin+eip $(eval readlink -f `which hciconfig`)
+```
+Restart the Pi once finished.
 ### Sources
 * https://www.room-assistant.io/guide/quickstart-pi.html#configuring-room-assistant
 * https://www.room-assistant.io/integrations/bluetooth-low-energy.html#settings
