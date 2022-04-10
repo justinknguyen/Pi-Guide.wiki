@@ -479,7 +479,27 @@ sudo python3 whitelist/scripts/whitelist.py
 An important whitelist you need to add manually within the WebUI is `codeload.github.com`. This is to prevent future program installs from being blocked.
 ### Testing
 Go to any site you know with ads and check if they're blocked. Make sure you turn off any ad-blocking extensions you may have. A site I recommend is https://www.speedtest.net/. <br><br>
-If you have IPv6 enabled, you can test if IPv6 is working by going to https://test-ipv6.com/, then making sure ad-block works.
+If you have IPv6 enabled, you can test if IPv6 is working by going to https://test-ipv6.com/, then making sure ad-block works.<br><br>
+
+**Multiple Upstream DNS Servers**<br>
+If you wish to use multiple DNS servers but have the second one only as backup incase the primary server is unresponsive, follow the steps below:
+1. Select the two upstream providers you want in Pi-Hole's settings.
+2. Create a file and enter `strict-order` in it here:
+```
+sudo nano /etc/dnsmasq.d/99-custom.conf
+```
+3. /etc/resolv.conf should still only be:
+```
+nameserver 127.0.0.1
+```
+4. Ensure that the primary DNS server you want to use is listed first under:
+```
+sudo nano /etc/dnsmasq.d/01-pihole.conf
+```
+5. Restart the DNS:
+```
+pihole restartdns
+```
 ### Troubleshooting
 If you're getting "Rate Limit" errors in Pi-Hole, perform the following:
 1. Enter:
