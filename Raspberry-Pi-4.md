@@ -485,9 +485,9 @@ If you wish to use multiple DNS servers but have the second one only as backup i
 ```
 sudo nano /etc/dnsmasq.d/99-custom.conf
 ```
-3. /etc/resolv.conf should still only be:
+3. /etc/resolv.conf should still only be `nameserver 127.0.0.1`:
 ```
-nameserver 127.0.0.1
+sudo nano /etc/resolv.conf
 ```
 4. Ensure that the primary DNS server you want to use is listed first under:
 ```
