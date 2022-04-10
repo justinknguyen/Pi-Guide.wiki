@@ -517,6 +517,7 @@ If your ad-blocking does not work in the future, try updating Pi-Hole with `piho
 * https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
 * https://github.com/anudeepND/whitelist
 * https://firebog.net/
+* https://discourse.pi-hole.net/t/using-redundant-upstream-dns-servers-w-cloudflared-lost-connection-to-api/18197
 <br>
 
 ## Unbound 
