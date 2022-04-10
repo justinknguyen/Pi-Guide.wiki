@@ -476,8 +476,7 @@ sudo apt install python3
 git clone https://github.com/anudeepND/whitelist.git
 sudo python3 whitelist/scripts/whitelist.py
 ```
-An important whitelist you need to add manually within the WebUI is `codeload.github.com`. This is to prevent future program installs from being blocked.
-
+An important whitelist you need to add manually within the WebUI is `codeload.github.com`. This is to prevent future program installs from being blocked.<br><br>
 
 **Multiple Upstream DNS Servers**<br>
 If you wish to use multiple DNS servers but have the second one only as backup incase the primary server is unresponsive, follow the steps below:
