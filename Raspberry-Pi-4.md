@@ -497,6 +497,7 @@ sudo nano /etc/dnsmasq.d/01-pihole.conf
 ```
 pihole restartdns
 ```
+Doing this results in odd behaviour if you were to restart the Pi. Upon restarting, Pi-Hole will create a new config file named `01-pihole.conf.save` and DNS will not start. To fix this, delete everything within the original `01-pihole.conf` file and it will work from now on. Restarting the Pi should no longer create more config files.
 ### Testing
 Go to any site you know with ads and check if they're blocked. Make sure you turn off any ad-blocking extensions you may have. A site I recommend is https://www.speedtest.net/. <br><br>
 If you have IPv6 enabled, you can test if IPv6 is working by going to https://test-ipv6.com/, then making sure ad-block works.
