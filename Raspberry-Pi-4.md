@@ -497,7 +497,10 @@ sudo nano /etc/dnsmasq.d/01-pihole.conf
 ```
 pihole restartdns
 ```
-Doing this results in odd behaviour if you were to restart the Pi (possibly). Upon restarting, Pi-Hole will create a new config file named `01-pihole.conf.save` and DNS will not start. This happened on my Pi 4, but did not on my Pi Zero 2 W. To fix this, delete everything within the original `01-pihole.conf` file and it will work from now on. Restarting the Pi should no longer create more config files. 
+Doing this results in odd behaviour if you were to restart the Pi or update Pi-Hole using `pihole -up` (possibly). <br>
+Upon restarting, Pi-Hole will create a new config file named `01-pihole.conf.save` and DNS will not start. This happened on my Pi 4, but did not on my Pi Zero 2 W. <br>
+To fix this, delete everything within the original `01-pihole.conf` file and it will work from now on. Restarting the Pi should no longer create more config files. <br>
+However, upon attempting to update Pi-Hole, update fails as it repopulates `01-pihole.conf` again. Delete the contents again and attempt to update.
 ### Testing
 Go to any site you know with ads and check if they're blocked. Make sure you turn off any ad-blocking extensions you may have. A site I recommend is https://www.speedtest.net/. <br><br>
 If you have IPv6 enabled, you can test if IPv6 is working by going to https://test-ipv6.com/, then making sure ad-block works.
@@ -516,8 +519,6 @@ This will uncap the Rate Limit, however, it's better to simply raise the limit. 
 If you have an Asus router and you suspect IPv6 is breaking Pi-Hole, perform the second half of the steps outlined here, [Getting IPv6 to Work with Unbound](#Getting-IPv6-to-Work-with-Unbound). <br><br>
 **------------------------------------------------------------ <br>
 If your ad-blocking does not work in the future, try updating Pi-Hole with `pihole -up` or changing Interface settings to "Permit all origins". <br><br>
-**------------------------------------------------------------ <br>
-If
 ### Sources
 * https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
 * https://github.com/anudeepND/whitelist
