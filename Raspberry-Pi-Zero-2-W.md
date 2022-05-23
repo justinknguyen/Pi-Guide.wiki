@@ -27,7 +27,16 @@ A good YouTube video for building and setting it up: https://www.youtube.com/wat
 If you try connecting the included Micro HDMI adapter with the Flirc case on, you'll notice it won't fit. Simply shave down the outer trim of the adapter until it fits.
 
 ## Setting up the Raspberry Pi Zero 2 W
-### Setup with Monitor
+### Option 1: Setup Headless (Recommended)
+If you want to setup the Pi headless (via SSH terminal instead of a monitor and Pi desktop), in the Raspberry Pi Imager, choose "Raspberry Pi OS Lite (64-bit)". Then in the Advanced options page, enable SSH and Internet.
+
+You could also manually enable SSH and Internet. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br><br>
+You can download the required files for SSH and Internet here:
+* [ssh](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/ssh) <br>
+* [wpa_supplicant.conf](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/wpa_supplicant.conf) 
+<br><br>
+
+### Option 2: Setup with Monitor
 Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. In the Imager, choose "Raspberry Pi OS (64-bit)". <br>
 
 Once imaged onto the MicroSD card, insert it in the Pi and then connect your mouse, keyboard, and HDMI cable to continue setup using a monitor and the Pi desktop. Once done, enable SSH under `Preferences > Raspberry Pi Configuration > Interfaces`. <br><br>
@@ -37,15 +46,6 @@ You should set a static IP address for the Pi in your router settings so it does
 In rare cases, connecting to the monitor won't display anything. If so, try [Setup Headless](#Setup-Headless) or follow this website https://windowsreport.com/raspberry-pi-hdmi-not-working/ by uncommenting the following lines in `boot/config.txt` of the MicroSD card:
 * hdmi_force_hotplug=1
 * hdmi_drive=2 
-<br><br>
-
-### Setup Headless (Recommended)
-If you want to setup the Pi headless (via SSH terminal instead of a monitor and Pi desktop), in the Raspberry Pi Imager, choose "Raspberry Pi OS Lite (64-bit)". Then in the Advanced options page, enable SSH and Internet.
-
-You could also manually enable SSH and Internet. This website provides a good guide on how to enable SSH and Internet headless https://pimylifeup.com/headless-raspberry-pi-setup/. <br><br>
-You can download the required files for SSH and Internet here:
-* [ssh](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/ssh) <br>
-* [wpa_supplicant.conf](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/wpa_supplicant.conf) 
 <br><br>
 <!-- -->
 **Recommendations**<br>
