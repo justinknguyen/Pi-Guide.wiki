@@ -166,27 +166,7 @@ You can now access the WebUI by typing `[PIIPADDRESS]:9000` into your search bar
 Using BluetoothLowEnergy (BLE) to detect the distance away from the Pi using a BLE compatible device. This can be used to detect room presence and integrate with Home Assistant to setup smart home automations.
 ### Installation
 You may want to disable Pi-Hole temporarily before proceeding.
-1. Install NodeJS using the following commands:
-```
-curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
-sudo apt-get install -y nodejs
-```
-2. We need to install some other dependencies as well, do so by running:
-```
-sudo apt-get update && sudo apt-get install build-essential libavahi-compat-libdnssd-dev libsystemd-dev bluetooth libbluetooth-dev libudev-dev libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev
-```
-3. Install Room Assistant:
-```
-sudo npm i --global --unsafe-perm --verbose --foreground-scripts room-assistant
-```
-4. _Optional:_ If you want to run Bluetooth related integrations, you should also grant some additional permissions by executing the commands below:
-```
-sudo setcap cap_net_raw+eip $(eval readlink -f `which node`)
-sudo setcap cap_net_raw+eip $(eval readlink -f `which hcitool`)
-sudo setcap cap_net_admin+eip $(eval readlink -f `which hciconfig`)
-```
-### Configuration
-1. Create a config folder for Room Assistant with:
+1. Create a new folder to store your room-assistant files in with:
 ```
 mkdir -p ~/room-assistant/config
 ```
@@ -210,47 +190,32 @@ bluetoothClassic:
     - <bluetooth-mac-of-device-to-track>
 ```
 4. To save the file, press `Ctrl+X` then `Y` then `Enter`. You can now follow the steps outlined under [How to Setup Room Assistant (on Pi Zero 2 W) with Home Assistant (on Pi 4)](#How-to-Setup-Room-Assistant-on-Pi-Zero-2-W-with-Home-Assistant-on-Pi-4).
-5. Go to your room-assistant directory by executing:
+5. Create the docker-compose file with:
+```
+nano ~/room-assistant/docker-compose.yml
+```
+6. Paste the following in and save: 
+```
+version: '3'
+services:
+  room-assistant:
+    image: mkerix/room-assistant
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - /var/run/dbus:/var/run/dbus
+      - /home/pi/room-assistant/config:/room-assistant/config
+```
+7. cd into the room-assistant directory:
 ```
 cd ~/room-assistant
 ```
-6. Run Room Assistant and check the logs to see if everything is running correctly, then exit by pressing `Ctrl+X`.
+8. Install Room Assistant:
 ```
-room-assistant
+docker-compose up
 ```
-7. Make sure it always runs by creating a file using:
-```
-sudo nano /etc/systemd/system/room-assistant.service
-```
-8. Paste the following in:
-```
-[Unit]
-Description=room-assistant service
-
-[Service]
-Type=notify
-ExecStart=/usr/bin/room-assistant
-WorkingDirectory=/home/pi/room-assistant
-TimeoutStartSec=120
-TimeoutStopSec=30
-Restart=always
-RestartSec=10
-WatchdogSec=60
-User=pi
-
-[Install]
-WantedBy=multi-user.target
-```
-9. To save the file, press `Ctrl+X` then `Y` then `Enter`.
-10. Enable and start your service by executing the commands below:
-```
-sudo systemctl enable room-assistant.service
-sudo systemctl start room-assistant.service
-```
-11. Check status of Room Assistant:
-```
-sudo systemctl status room-assistant
-```
+9. Check Portainer if Room Assistant is running correctly.
 ### How to Setup Room Assistant (on Pi Zero 2 W) with Home Assistant (on Pi 4)
 Head to [Mosquitto](#Mosquitto) and complete the steps. After completing, login to the WebUI of Home Assistant and head over to Configuration>Devices & Services. Next, add the "MQTT" integration and set the following fields to:
 * Broker: [PIIPADDRESS]
@@ -276,6 +241,7 @@ sudo setcap cap_net_admin+eip $(eval readlink -f `which hciconfig`)
 ```
 Restart the Pi once finished.
 ### Sources
+* https://www.room-assistant.io/guide/quickstart-docker.html
 * https://www.room-assistant.io/guide/quickstart-pi.html#configuring-room-assistant
 * https://www.room-assistant.io/integrations/bluetooth-low-energy.html#settings
 * https://www.youtube.com/watch?v=x5ublCxDDWE&t=379s
