@@ -3,10 +3,11 @@
   * [Building the Raspberry Pi Zero 2 W](#Building-the-Raspberry-Pi-Zero-2-W) <br>
   * [Setting up the Raspberry Pi Zero 2 W](#Setting-up-the-Raspberry-Pi-Zero-2-W) <br>
 * [Installed Programs](#Installed-Programs)<br>
+  * [Docker](#Docker)<br>
+  * [Portainer](#Portainer)<br>
   * [Room Assistant](#Room-Assistant)<br>
   * [Mosquitto](#Mosquitto)<br>
   * [Watchdog](#Watchdog)<br>
-  * [XRDP](#XRDP)<br>
   * [Pi-Hole, Gravity Sync, and keepalived](#Pi-Hole-Gravity-Sync-and-keepalived)<br>
 * [Potential Programs](#Potential-Programs)<br>
   * [RetroPie](#RetroPie)<br>
@@ -84,6 +85,81 @@ sudo reboot
 
 # Installed Programs
 The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything. Again, when you SSH into the Pi, the default username is `pi` and the password is `raspberry`.
+<br>
+
+## Docker 
+Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can also be easier as there is a less chance of it conflicting with other programs.
+### Installation
+1. Update and Upgrade:
+```
+sudo apt-get update && sudo apt-get upgrade
+```
+2. Install Docker:
+```
+curl -sSL https://get.docker.com | sh
+```
+3. Add a Non-Root User to the Docker Group:
+```
+sudo usermod -aG docker pi
+```
+4. Then add permissions to the current user:
+```
+sudo usermod -aG docker ${USER}
+```
+5. Check it running with:
+```
+groups ${USER}
+```
+6. Reboot:
+```
+sudo reboot
+```
+7. Install Docker-Compose:
+```
+sudo apt-get install libffi-dev libssl-dev
+sudo apt install python3-dev
+sudo apt-get install -y python3 python3-pip
+```
+8. Once python3 and pip3 are installed, run:
+```
+sudo pip3 install docker-compose
+```
+9. Enable the Docker system service to start your containers on boot:
+```
+sudo systemctl enable docker
+```
+### Testing
+Test by running the Hello World container:
+```
+docker run hello-world
+```
+### Sources
+* https://dev.to/elalemanyo/how-to-install-docker-and-docker-compose-on-raspberry-pi-1mo
+<br>
+
+## Portainer 
+Provides GUI for docker containers to easily manage.
+### Installation
+1. Update and Upgrade:
+```
+sudo apt update
+sudo apt upgrade
+```
+2. Install Portainer
+```
+sudo docker pull portainer/portainer-ce:latest
+```
+3. Run Portainer
+```
+sudo docker run -d -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:latest
+```
+A few of the big things we do here is first define the ports we want Portainer to have access to. In our case, this will be port 9000. 
+We assign this docker container the name “portainer” so we can quickly identify it if we ever needed.
+Additionally, we also tell the Docker manager that we want it to restart this Docker if it is ever unintentionally offline.
+### Testing
+You can now access the WebUI by typing `[PIIPADDRESS]:9000` into your search bar. Follow the link under Sources to learn how to use Portainer.
+### Sources
+* https://pimylifeup.com/raspberry-pi-portainer/
 <br>
 
 ## Room Assistant
@@ -294,57 +370,6 @@ Running this code will render your Raspberry Pi inaccessible until it’s reset 
 ### Sources
 * https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
 * https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
-<br>
-
-## XRDP
-Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
-### Pre-install
-1. Enter:
-```
-sudo raspi-config
-```
-2. Go to (1) System Options -> S5 Boot/Auto Login -> select "B3 Desktop GUI - requiring user to login".
-3. Exit back to the terminal and run the following commands:
-```
-sudo apt update
-sudo apt-get install raspberrypi-ui-mods xinit xserver-xorg
-```
-4. Reboot:
-```
-sudo reboot
-```
-### Installation
-1. Install XRDP:
-```
-sudo apt install xrdp
-```
-2. When the installation process is complete, the XRDP service will automatically start. You can verify that XRDP is running by typing:
-```
-systemctl show -p SubState --value xrdp
-```
-3. By default XRDP uses the `/etc/ssl/private/ssl-cert-snakeoil.key` file which is readable only by users that are members of the “ssl-cert” group. You’ll need to add the user that runs the XRDP server to the ssl-cert group by entering:
-```
-sudo adduser pi ssl-cert
-```
-<ins>Note:</ins> replace "pi" with the name of your login username if you changed it.
-### Testing
-Type "rdp" into your Windows search bar and open "Remote Desktop Connection". Once opened, you can enter the IP address of the Pi to login and view the desktop. 
-### Troubleshooting
-If you get a blue screen and cannot connect to the RDP, just create a second user by:
-1. Entering:
-```
-sudo adduser <username>
-```
-2. Choose and confirm password.
-3. Hit enter for defaults.
-4. Try RDP again with that login.
-5. Add user to ssl-cert group:
-```
-sudo adduser <username> ssl-cert
-```
-### Sources
-* https://linuxize.com/post/how-to-install-xrdp-on-raspberry-pi/
-* https://stackoverflow.com/questions/70146297/raspberry-pi-remote-desktop-connection-problem-giving-up
 <br>
 
 ## Pi-Hole, Gravity Sync, and keepalived
