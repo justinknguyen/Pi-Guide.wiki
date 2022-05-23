@@ -386,7 +386,7 @@ gravity-sync compare
 gravity-sync pull
 ```
 3. You should now see adlists and whitelists synchronised between the two Pi's.
-4. Next is to automate this syncing between the two Pi's on a schedule with crontask by entering in the second Pi:
+4. Next is to automate this syncing between the two Pi's on a schedule:
 ```
 gravity-sync auto
 ```
