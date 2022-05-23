@@ -370,30 +370,30 @@ sudo reboot
 ```
 export GS_INSTALL=primary && curl -sSL https://gravity.vmstan.com | bash
 ```
-10. On the secondary Pi, enter:
+10. You will receive prompts to enter an IP Address and host name, you can press enter and skip the prompts.
+11. On the secondary Pi, enter:
 ```
 export GS_INSTALL=secondary && curl -sSL https://gravity.vmstan.com | bash
 ```
-11. Do not use the Advanced Installation Options, just proceed with the Standard Installation Options and enter what it asks you.
+12. Enter the primary Pi's IP Address, and the host name (most likely "pi").
 ### Configuration (Gravity Sync)
 1. Check if there are any differences between the two Pi's in Pi-Hole by entering in the second Pi:
 ```
-./gravity-sync/gravity-sync.sh compare
+gravity-sync compare
 ```
 2. Pull settings from primary Pi to secondary Pi by entering in the second Pi:
 ```
-./gravity-sync/gravity-sync.sh pull
+gravity-sync pull
 ```
 3. You should now see adlists and whitelists synchronised between the two Pi's.
 4. Next is to automate this syncing between the two Pi's on a schedule with crontask by entering in the second Pi:
 ```
-./gravity-sync/gravity-sync.sh automate
+gravity-sync auto
 ```
-5. Set sync frequency to 15 mins. Now, you can check the crontask by entering:
+5. Optional: set sync frequency to 15 mins.
 ```
-crontab -e
+gravity-sync auto quad
 ```
-6. Choose the nano editor, then you should see the crontask.
 ### Installation (keepalived)
 keepalived is to have a High Availability setup between two Pi's, meaning, one Pi will act as the master server and the other will act as the slave server. When the master server shuts down, internet traffic will be redirected to the slave server until the master server comes back online.
 1. Update:
