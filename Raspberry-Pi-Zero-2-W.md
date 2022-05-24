@@ -608,7 +608,14 @@ ping [VIRTUALIPADDRESS]
 ```
 ping [VIRTUALIPADDRESS] -t
 ```
-5. Now, `sudo reboot` the primary Pi and you can see the time jump up randomly; the virtual IP address switched to our secondary Pi. Once the primary Pi boots back up, we can see the time lower and become consistent. If your virtual IP address does not switch back to the primary Pi, follow the Troubleshooting steps below.
+5. Now, `sudo reboot` the primary Pi and you can see the time jump up randomly; the virtual IP address switched to our secondary Pi. Once the primary Pi boots back up, we can see the time lower and become consistent. If your virtual IP address does not switch back to the primary Pi, follow the Troubleshooting steps below. 
+6. Instead of rebooting to test, you could also stop and start the service on either Pi's:
+```
+sudo systemctl stop keepalived.service
+```
+```
+sudo systemctl start keepalived.service
+```
 ### Troubleshooting
 In my case, the virtual IP address does not switch back to the primary Pi after a reboot without restarting keepalived with `sudo systemctl restart keepalived.service`. So, all we have to do is make a crontask to automate this restart when the Pi boots back up.
 1. Enter on both Pi's (try without `sudo` also as files are different between the two for somereason):
