@@ -366,16 +366,11 @@ sudo EDITOR=nano visudo
 sudo reboot
 ```
 8. Repeat Steps 3-7 on your primary Pi.
-9. On the primary Pi, enter:
+9. On both Pi's, enter:
 ```
-export GS_INSTALL=primary && curl -sSL https://gravity.vmstan.com | bash
+curl -sSL https://gravity.vmstan.com | bash
 ```
-10. You will receive prompts to enter an IP Address and host name, you can just enter it's own IP Address and host name (most likely "pi"), however, it will say the connection can't be established... that's fine.
-11. On the secondary Pi, enter:
-```
-export GS_INSTALL=secondary && curl -sSL https://gravity.vmstan.com | bash
-```
-12. Enter the primary Pi's IP Address, and the host name (most likely "pi"). Connection should work this time.
+10. You will receive prompts to enter an IP Address and host name. On the primary Pi, enter the secondary Pi's IP Address and host name (pi), if it says the authenticity of the host can't be established, enter `yes` in the following prompt. On the secondary Pi, enter the primary Pi's IP Address and host name (pi).
 ### Configuration (Gravity Sync)
 1. Check if there are any differences between the two Pi's in Pi-Hole by entering in the second Pi:
 ```
