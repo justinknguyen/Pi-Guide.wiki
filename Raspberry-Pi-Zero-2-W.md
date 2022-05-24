@@ -37,6 +37,9 @@ You can download the required files for SSH and Internet here:
 * [wpa_supplicant.conf](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/wpa_supplicant.conf) 
 <br><br>
 
+**Recommendations**<br>
+You should set a static IP address for the Pi in your router settings so it doesn’t change. Having the IP address static is essential to keep all your programs working. <br><br>
+
 ### Option 2: Setup with Monitor
 Use your computer to install Raspberry Pi OS directly, download the Raspberry Pi Imager from https://www.raspberrypi.com/software/. In the Imager, choose "Raspberry Pi OS (64-bit)". <br>
 
@@ -49,8 +52,6 @@ In rare cases, connecting to the monitor won't display anything. If so, try [Set
 * hdmi_drive=2 
 <br><br>
 <!-- -->
-**Recommendations**<br>
-You should set a static IP address for the Pi in your router settings so it doesn’t change. Having the IP address static is essential to keep all your programs working. <br><br>
 
 Once you enable SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we’ll manage the Raspberry Pi from now on instead of using the Pi desktop.
 <br><br>
