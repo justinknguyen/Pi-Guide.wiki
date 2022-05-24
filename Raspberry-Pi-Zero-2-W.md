@@ -56,7 +56,7 @@ In rare cases, connecting to the monitor won't display anything. If so, try [Set
 Once you enable SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we’ll manage the Raspberry Pi from now on instead of using the Pi desktop.
 ***********
 
-### Change Password
+### Optional: Change Password
 If you setup the Pi with a monitor or headless with the Advanced options, you would have been presented with the option to change your password. If you setup the Pi headless manually, you will need to SSH into the Pi using PuTTY with the Pi's IP address. The IP address of the Pi can be found under your router settings. <br><br>
 The default username is `pi` and the password is `raspberry`. <br>
 Once you SSH in, type the following to change your password:
