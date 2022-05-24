@@ -52,7 +52,9 @@ In rare cases, connecting to the monitor won't display anything. If so, try [Set
 <br><br>
 <!-- -->
 
+/***********
 Once you enable SSH through either of the above methods, download a terminal to SSH into the Pi, such as PuTTY https://www.putty.org/. This is how we’ll manage the Raspberry Pi from now on instead of using the Pi desktop.
+/***********
 <br><br>
 
 ### Change Password
