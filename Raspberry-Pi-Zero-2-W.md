@@ -35,7 +35,6 @@ You could also manually enable SSH and Internet. This website provides a good gu
 You can download the required files for SSH and Internet here:
 * [ssh](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/ssh) <br>
 * [wpa_supplicant.conf](https://github.com/justinknguyen/PiGuide/blob/349dbb43f6d59b7d5426713397d484182c751744/wpa_supplicant.conf) 
-<br><br>
 
 **Recommendations**<br>
 You should set a static IP address for the Pi in your router settings so it doesn’t change. Having the IP address static is essential to keep all your programs working. <br><br>
