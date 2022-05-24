@@ -655,7 +655,8 @@ sudo service unbound restart
 sudo systemctl restart keepalived.service
 ```
 **Important Note** <br>
-I sometimes experience a problem where the second Pi gets queries even if the keepalived service is stopped. Try removing the IPv6 vrrp part from the keepalived config file, then test for any more queries. If you see no more queries, then add it back and see if it happens again. If it happens again, then it’s definitely an IPv6 problem and the reason is because of the file in our router when setting up Unbound [here](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4#getting-ipv6-to-work-with-unbound). The fix would be to keep the file but instead of the IP addresses of the Pi's, enter the IPv6 vrrp address when we setup keepalived. You should also disable router advertisement for IPv6 in router settings (this will render IPv6 unusable) then renable it after applying the IPv6 vrrp in the router file and seeing if everything seems ok.
+I sometimes experience a problem where the second Pi gets queries even if the keepalived service is stopped. Try removing the IPv6 vrrp block from the keepalived config file, then test for any more queries. If you see no more queries, then add it back and see if it happens again. <br><br> 
+If it happens again, then it’s definitely an IPv6 problem and the reason is because of the file in our router when setting up Unbound [here](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4#getting-ipv6-to-work-with-unbound). The fix would be to keep the file but instead of the IP addresses of the Pi's, enter the IPv6 vrrp address when we setup keepalived. You should also disable router advertisement for IPv6 in router settings (this will render IPv6 unusable) then renable it after applying the IPv6 vrrp in the router file and seeing if everything seems ok.
 
 ### Sources
 * https://www.youtube.com/watch?v=IFVYe3riDRA
