@@ -229,6 +229,27 @@ Head to [Mosquitto](#Mosquitto) and complete the steps. After completing, login 
 <!-- -->
 Within your Room Assistant config file (Step 3 of Configuration), replace `homeassistant.local` with the IP address of Pi 4. <br><br>
 Finally, follow this YouTube video to learn how to setup simple cards and automations in Home Assistant with Room Assistant: https://www.youtube.com/watch?v=x5ublCxDDWE&t=379s.
+### Optional: Install Beta Version
+1. Edit `docker-compose.yml` to:
+```
+sudo nano ~/room-assistant/docker-compose.yml
+```
+```
+version: '3'
+services:
+  room-assistant:
+    image: mkerix/room-assistant:beta
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - /var/run/dbus:/var/run/dbus
+      - /home/pi/room-assistant/config:/room-assistant/config
+```
+2. cd to where the `docker-compose.yml` is and enter:
+```
+docker-compose stop && docker-compose up
+```
 ### Troubleshooting
 Sometimes Room Assistant bluetooth communication stops working (perhaps due to updating/reinstalling NodeJS). Run the following command to fix it:
 ```
