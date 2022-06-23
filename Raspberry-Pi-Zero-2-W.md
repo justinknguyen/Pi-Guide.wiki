@@ -688,6 +688,23 @@ If it happens again, then it’s definitely an IPv6 problem and the reason is be
 <br>
 
 ## Hyperion
+Used to sync smart lights to picture on display.
+
+### Installation
+1. First we import the public key from Hyperion:
+```
+wget -qO- https://apt.hyperion-project.org/hyperion.pub.key | sudo gpg --dearmor -o /usr/share/keyrings/hyperion.pub.gpg
+```
+2. After that we enter Hyperion-Project as source of Hyperion:
+```
+echo "deb [signed-by=/usr/share/keyrings/hyperion.pub.gpg] https://apt.hyperion-project.org/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hyperion.list
+```
+3. Last, we update the package list and install Hyperion:
+```
+sudo apt-get update && sudo apt-get install hyperion
+```
+
+### Configuration
 
 ***
 
