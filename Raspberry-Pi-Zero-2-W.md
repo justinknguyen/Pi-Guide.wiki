@@ -9,6 +9,7 @@
   * [Mosquitto](#Mosquitto)<br>
   * [Watchdog](#Watchdog)<br>
   * [Pi-Hole, Gravity Sync, and keepalived](#Pi-Hole-Gravity-Sync-and-keepalived)<br>
+  * [Hyperion](#Hyperion)<br>
 * [Potential Programs](#Potential-Programs)<br>
   * [RetroPie](#RetroPie)<br>
 
@@ -685,6 +686,8 @@ If it happens again, then it’s definitely an IPv6 problem and the reason is be
 * https://www.youtube.com/watch?v=hPfk0qd4xEY&t=675s
 * https://www.reddit.com/r/pihole/comments/d5056q/tutorial_v2_how_to_run_2_pihole_servers_in_ha/?sort=new
 <br>
+
+## Hyperion
 
 ***
 
