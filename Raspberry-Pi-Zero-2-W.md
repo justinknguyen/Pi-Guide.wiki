@@ -688,7 +688,7 @@ If it happens again, then it’s definitely an IPv6 problem and the reason is be
 <br>
 
 ## Hyperion
-Used to sync smart lights to picture on display.
+Used to sync smart lights to picture on display. Far cheaper alternative to the Hue Sync Box (~$300).
 
 ### Installation
 1. First we import the public key from Hyperion:
@@ -709,7 +709,9 @@ sudo apt-get update && sudo apt-get install hyperion
 * [HDMI Splitter, 1-in-2-out, 4k 60Hz Simultaneous Output](https://www.amazon.ca/gp/product/B0891L7XDH/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&th=1)
 * 3 HDMI Cables
 
-One HDMI cable will go from the input device (e.g., PS5) to the input of the HDMI splitter. This is so it can output it's video display to both the monitor/tv and the raspberry pi. The second HDMI cable will be connected from one of the outputs of the splitter to the monitor/tv. The last HDMI cable will be connected to the USB Capture Card, and the USB Capture Card will then be connected to the raspberry pi. <br><br>
+Total cost: ~$50 <br><br>
+
+One HDMI cable will go from the input device (e.g., PS5) to the input of the HDMI splitter (so it can output it's video display to both the monitor/tv and the raspberry pi). The second HDMI cable will be connected from one of the outputs of the splitter to the monitor/tv. The last HDMI cable will be connected from the last output of the splitter to the USB Capture Card, and the USB Capture Card will then be connected to the raspberry pi. <br><br>
 
 ### Configuration
 Once, Hyperion is installed on the pi, you can access the Hyperion website using `[PIIPADDRESS]:8090`. 
