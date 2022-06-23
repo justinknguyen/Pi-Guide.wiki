@@ -710,7 +710,6 @@ sudo apt-get update && sudo apt-get install hyperion
 * 3 HDMI Cables
 
 Total cost: ~$50 <br><br>
-
 One HDMI cable will go from the input device (e.g., PS5) to the input of the HDMI splitter (so it can output it's video display to both the monitor/tv and the raspberry pi). The second HDMI cable will be connected from one of the outputs of the splitter to the monitor/tv. The last HDMI cable will be connected from the last output of the splitter to the USB Capture Card, and the USB Capture Card will then be connected to the raspberry pi. <br><br>
 
 ### Configuration
