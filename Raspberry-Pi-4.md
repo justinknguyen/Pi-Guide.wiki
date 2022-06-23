@@ -13,6 +13,7 @@
   * [Pi-Hole](#Pi-Hole)<br>
   * [Unbound](#Unbound)<br>
   * [PiVPN](#PiVPN)<br>
+  * [diyHue](#diyHue)<br>
 * [Potential Programs](#Potential-Programs)<br>
   * [NGINX](#NGINX)<br>
   * [CUPS](#CUPS)<br>
@@ -771,6 +772,10 @@ If on your phone, you need to manually edit the "Allowed IPs" to `0.0.0.0/1, 128
 * https://www.pivpn.io/
 * https://pimylifeup.com/raspberry-pi-wireguard/
 * https://blog.crankshafttech.com/2021/03/how-to-setup-pihole-pivpn-unbound.html?m=1 
+
+## diyHue
+
+
 ***
 
 # Potential Programs
