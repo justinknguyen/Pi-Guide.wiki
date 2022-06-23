@@ -800,6 +800,10 @@ docker run -d --name diyHue --restart=always --network=host -e MAC=XX:XX:XX:XX:X
 4. Once the diyHue bridge is setup in the app, go back to the webui and click on `Hue Bridge` tab, and enter the official Hue Bridge's IP Address, then pair it.
 5. Once paired, you can then click on the `Lights` tab and scan for lights. Once it's able to search for all of your lights connected to the official Hue Bridge, you can finally go back to the Hue App, and scan for lights to make your rooms/entertainment areas.
 ### Sources
+* https://diyhue.readthedocs.io/en/latest/getting_started.html#docker-install
+* https://diyhue.discourse.group/t/app-requires-update-of-hue-bridge-update-fails/233
+* https://hyperion-project.org/forum/index.php?thread/11231-new-1080p-grabber-possibly-causing-delay/
+* https://raspberrypi.stackexchange.com/questions/52090/how-do-i-change-pi-holes-url-path#:~:text=There%20are%20many%20ways%20that,port%20number%20such%20as%208080%20.
 
 ***
 
