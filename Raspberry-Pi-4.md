@@ -802,7 +802,6 @@ docker run -d --name diyHue --restart=always --network=host -e MAC=XX:XX:XX:XX:X
 ### Sources
 * https://diyhue.readthedocs.io/en/latest/getting_started.html#docker-install
 * https://diyhue.discourse.group/t/app-requires-update-of-hue-bridge-update-fails/233
-* https://hyperion-project.org/forum/index.php?thread/11231-new-1080p-grabber-possibly-causing-delay/
 * https://raspberrypi.stackexchange.com/questions/52090/how-do-i-change-pi-holes-url-path#:~:text=There%20are%20many%20ways%20that,port%20number%20such%20as%208080%20.
 
 ***
