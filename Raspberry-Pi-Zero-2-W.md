@@ -717,9 +717,12 @@ Once, Hyperion is installed on the pi, you can access the Hyperion website using
 1. Go to LED Instances > LED Output, and choose the controller type depending on your smart lights (e.g., philipshue), then proceed with the setup.
 2. Go to Capturing Hardware and activate the USB Capture option.
 3. To reduce the delay captured, I suggest changing device resolution to 720x480.
+
 ### Sources
-* https://hyperion-project.org/forum/index.php?thread/11231-new-1080p-grabber-possibly-causing-delay/
+* https://docs.hyperion-project.org/en/user/Installation.html#raspberry-pi
 * https://www.youtube.com/watch?v=JvcR2td1Cso
+* https://hyperion-project.org/forum/index.php?thread/11231-new-1080p-grabber-possibly-causing-delay/
+
 ***
 
 # Potential Programs
