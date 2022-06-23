@@ -716,6 +716,7 @@ One HDMI cable will go from the input device (e.g., PS5) to the input of the HDM
 Once, Hyperion is installed on the pi, you can access the Hyperion website using `[PIIPADDRESS]:8090`. 
 1. Go to LED Instances > LED Output, and choose the controller type depending on your smart lights (e.g., philipshue), then proceed with the setup.
 2. Go to Capturing Hardware and activate the USB Capture option.
+3. To reduce the delay captured, I suggest changing device resolution to 720x480.
 
 ***
 
