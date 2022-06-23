@@ -774,6 +774,25 @@ If on your phone, you need to manually edit the "Allowed IPs" to `0.0.0.0/1, 128
 * https://blog.crankshafttech.com/2021/03/how-to-setup-pihole-pivpn-unbound.html?m=1 
 
 ## diyHue
+Turn the Raspberry Pi into another Hue Bridge for multiple entertainment areas/hue sync instances.
+### Pre-Installation
+If you have Pi-Hole installed, you will need to change the port as diyHue will now need to use the default port (80).
+1. Go to:
+```
+sudo nano /etc/lighttpd/lighttpd.conf
+```
+2. Change the line that says `server.port = 80` to `server.port = 8080`.
+3. Restart the service:
+```
+sudo service lighttpd restart
+```
+4. You can test and access Pi-Hole's webui using `[PIIPADDRESS]:8080`.
+### Installation
+1. Enter the below and replace the X's with the Pi's MAC address:
+```
+docker run -d --name diyHue --restart=always --network=host -e MAC=XX:XX:XX:XX:XX:XX -v /mnt/hue-emulator/config:/opt/hue-emulator/config diyhue/core:latest
+```
+### Configuration
 
 
 ***
