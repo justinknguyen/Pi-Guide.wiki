@@ -3,6 +3,7 @@
   * [Building the Raspberry Pi 4](#Building-the-Raspberry-Pi-4)<br>
   * [Setting up the Raspberry Pi 4](#Setting-up-the-Raspberry-Pi-4)<br>
 * [Installed Programs](#Installed-Programs)<br>
+  * [Unattended-Upgrades](#Unattended-Upgrades)<br>
   * [Watchdog](#Watchdog)<br>
   * [XRDP](#XRDP)<br>
   * [Docker](#Docker)<br>
@@ -103,6 +104,23 @@ sudo reboot
 # Installed Programs
 The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything. Again, when you SSH into the Pi, the default username is `pi` and the password is `raspberry`.
 <br>
+
+## Unattended-Upgrades
+Automatically update and upgrade Raspberry Pi.
+### Installation
+1. Enter:
+```
+sudo apt-get update
+sudo apt-get install unattended-upgrades
+```
+2. Test with a dry run:
+```
+sudo unattended-upgrade -d -v --dry-run
+```
+3. Enable by selecting `Yes`:
+```
+sudo dpkg-reconfigure --priority=low unattended-upgrades
+```
 
 ## Watchdog 
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
