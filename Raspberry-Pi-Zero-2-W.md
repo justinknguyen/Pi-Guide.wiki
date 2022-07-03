@@ -3,6 +3,7 @@
   * [Building the Raspberry Pi Zero 2 W](#Building-the-Raspberry-Pi-Zero-2-W) <br>
   * [Setting up the Raspberry Pi Zero 2 W](#Setting-up-the-Raspberry-Pi-Zero-2-W) <br>
 * [Installed Programs](#Installed-Programs)<br>
+  * [Unattended-Upgrades](#Unattended-Upgrades)<br>
   * [Docker](#Docker)<br>
   * [Portainer](#Portainer)<br>
   * [Room Assistant](#Room-Assistant)<br>
@@ -88,6 +89,23 @@ sudo reboot
 # Installed Programs
 The following programs should be installed and configured in the order listed. PuTTY will be used to SSH into the Pi and install everything. Again, when you SSH into the Pi, the default username is `pi` and the password is `raspberry`.
 <br>
+
+## Unattended-Upgrades
+Automatically update and upgrade Raspberry Pi.
+### Installation
+1. Enter:
+```
+sudo apt-get update
+sudo apt-get install unattended-upgrades
+```
+2. Test with a dry run:
+```
+sudo unattended-upgrade -d -v --dry-run
+```
+3. Enable by selecting `Yes`:
+```
+sudo dpkg-reconfigure --priority=low unattended-upgrades
+```
 
 ## Docker 
 Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can also be easier as there is a less chance of it conflicting with other programs.
