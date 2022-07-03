@@ -4,11 +4,11 @@
   * [Setting up the Raspberry Pi Zero 2 W](#Setting-up-the-Raspberry-Pi-Zero-2-W) <br>
 * [Installed Programs](#Installed-Programs)<br>
   * [Unattended-Upgrades](#Unattended-Upgrades)<br>
+  * [Watchdog](#Watchdog)<br>
   * [Docker](#Docker)<br>
   * [Portainer](#Portainer)<br>
   * [Room Assistant](#Room-Assistant)<br>
   * [Mosquitto](#Mosquitto)<br>
-  * [Watchdog](#Watchdog)<br>
   * [Pi-Hole, Gravity Sync, and keepalived](#Pi-Hole-Gravity-Sync-and-keepalived)<br>
   * [Hyperion](#Hyperion)<br>
 * [Potential Programs](#Potential-Programs)<br>
@@ -106,6 +106,49 @@ sudo unattended-upgrade -d -v --dry-run
 ```
 sudo dpkg-reconfigure --priority=low unattended-upgrades
 ```
+### Sources
+* https://www.seancarney.ca/2021/02/06/secure-your-raspberry-pi-by-enabling-automatic-software-updates/
+<br>
+
+## Watchdog 
+Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
+### Configuration
+1. Check if you have `/dev/watchdog` by entering:
+```
+ls -al /dev/watchdog*
+```
+You should see something similar below:
+```
+pi@pi4:~ $ ls -al /dev/watchdog*
+crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
+crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
+```
+2. Enter: 
+```
+sudo nano /etc/systemd/system.conf
+```
+Then uncomment and set the following lines to:
+```
+RuntimeWatchdogSec=10
+ShutdownWatchdogSec=10min
+```
+What the lines above say is:
+* Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
+* On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
+3. Reboot:
+```
+sudo reboot
+``` 
+### Testing
+_Optional:_ run a "fork bomb" on your shell:
+```
+:(){ :|:& };:
+```
+Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog. The Pi should be back up and running after a few minutes. If you notice your Pi is a little slow try rebooting it again with `sudo reboot`.
+### Sources
+* https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
+* https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
+<br>
 
 ## Docker 
 Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can also be easier as there is a less chance of it conflicting with other programs.
@@ -337,46 +380,6 @@ mosquitto_pub -h [PIIPADDRESS] -t "mqtt/pimylifeup" -m "Hello world"
 ### Sources
 * https://pimylifeup.com/raspberry-pi-mosquitto-mqtt-server/
 * http://www.steves-internet-guide.com/mqtt-username-password-example/
-<br>
-
-## Watchdog 
-Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
-### Configuration
-1. Check if you have `/dev/watchdog` by entering:
-```
-ls -al /dev/watchdog*
-```
-You should see something similar below:
-```
-pi@pi4:~ $ ls -al /dev/watchdog*
-crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
-crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
-```
-2. Enter: 
-```
-sudo nano /etc/systemd/system.conf
-```
-Then uncomment and set the following lines to:
-```
-RuntimeWatchdogSec=10
-ShutdownWatchdogSec=10min
-```
-What the lines above say is:
-* Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
-* On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
-3. Reboot:
-```
-sudo reboot
-``` 
-### Testing
-_Optional:_ run a "fork bomb" on your shell:
-```
-:(){ :|:& };:
-```
-Running this code will render your Raspberry Pi inaccessible until it’s reset by the watchdog. The Pi should be back up and running after a few minutes. If you notice your Pi is a little slow try rebooting it again with `sudo reboot`.
-### Sources
-* https://raspberrypi.stackexchange.com/questions/99584/rpi-freezes-every-now-and-then-how-to-fix-it-with-a-watchdog
-* https://diode.io/raspberry%20pi/running-forever-with-the-raspberry-pi-hardware-watchdog-20202/
 <br>
 
 ## Pi-Hole, Gravity Sync, and keepalived
