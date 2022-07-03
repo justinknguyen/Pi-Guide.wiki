@@ -121,6 +121,9 @@ sudo unattended-upgrade -d -v --dry-run
 ```
 sudo dpkg-reconfigure --priority=low unattended-upgrades
 ```
+### Sources
+* https://www.seancarney.ca/2021/02/06/secure-your-raspberry-pi-by-enabling-automatic-software-updates/
+<br>
 
 ## Watchdog 
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
