@@ -523,7 +523,7 @@ pihole restartdns
 - Upon restarting, 
   - Pi-Hole will create a new config file named `01-pihole.conf.save` and DNS will not start. This happened on my Pi 4, but did not on my Pi Zero 2 W.
   - To fix this, delete everything within the original `01-pihole.conf` file and it will work from now on. Restarting the Pi should no longer create more config files.
-- Upon attempting to update Pi-Hole, 
+- Upon updating, 
   - update fails as it repopulates `01-pihole.conf` again. This happened on my Pi 4, but did not on my Pi Zero 2 W. <br>
   - To fix this, delete the contents again and attempt to update. (Note: successful update will rearrange/repopulate `01-pihole.conf` once again.)
 ### Testing
