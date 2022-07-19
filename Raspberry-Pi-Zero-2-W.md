@@ -7,7 +7,7 @@
   * [Watchdog](#Watchdog)<br>
   * [Docker](#Docker)<br>
   * [Portainer](#Portainer)<br>
-  * [Room Assistant](#Room-Assistant)<br>
+  * [Room Assistant (Retired)](#Room-Assistant)<br>
   * [Mosquitto](#Mosquitto)<br>
   * [Pi-Hole, Gravity Sync, and keepalived](#Pi-Hole-Gravity-Sync-and-keepalived)<br>
   * [Hyperion](#Hyperion)<br>
