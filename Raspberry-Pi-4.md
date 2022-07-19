@@ -9,8 +9,8 @@
   * [Docker](#Docker)<br>
   * [Portainer](#Portainer)<br>
   * [Home Assistant](#Home-Assistant)<br>
-  * [Rclone](#Rclone)<br>
-  * [Grafana](#Grafana)<br>
+  * [Rclone (Retired)](#Rclone)<br>
+  * [Grafana (Retired)](#Grafana)<br>
   * [Pi-Hole](#Pi-Hole)<br>
   * [Unbound](#Unbound)<br>
   * [PiVPN](#PiVPN)<br>
