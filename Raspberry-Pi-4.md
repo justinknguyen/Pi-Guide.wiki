@@ -15,8 +15,8 @@
   * [Unbound](#Unbound)<br>
   * [PiVPN](#PiVPN)<br>
   * [diyHue](#diyHue)<br>
-* [Potential Programs](#Potential-Programs)<br>
   * [NGINX](#NGINX)<br>
+* [Potential Programs](#Potential-Programs)<br>
   * [CUPS](#CUPS)<br>
 
 [Guide for Raspberry Pi Zero 2 W](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-Zero-2-W)
