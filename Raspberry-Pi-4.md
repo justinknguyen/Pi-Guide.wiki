@@ -862,7 +862,7 @@ To start editing the website, go to:
 sudo nano /var/www/html/index.html
 ```
 ### Testing
-1. Visit `http://PIIPADDRESS:81`
+1. Visit `http://[PIIPADDRESS]:81`
 ### Sources
 * https://pimylifeup.com/raspberry-pi-nginx/
 * https://stackoverflow.com/questions/10829402/how-to-start-nginx-via-different-portother-than-80
