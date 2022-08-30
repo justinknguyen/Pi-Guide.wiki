@@ -864,6 +864,23 @@ sudo nano /var/www/html/index.html
 Main Config: `/etc/nginx/nginx.conf`<br>
 Site Config: `/etc/nginx/sites-available/default` <br>
 After editing, make sure to run `nginx -t` to verify the config works. Finally, run `/etc/init.d/nginx reload` to put the config into action.
+### DDoS Protection
+1. Edit the main config:
+```
+sudo nano /etc/nginx/nginx.conf
+```
+2. Inside of http{}, enter the following at the bottom:
+```
+        limit_req_zone $binary_remote_addr zone=global:10m rate=1r/m;
+        limit_conn_zone $binary_remote_addr zone=addr:10m;
+        server {
+           location / {
+               limit_req zone=global burst=10 nodelay;
+               limit_conn addr 1;
+               limit_rate 100k;
+           }
+        }
+```
 ### Testing
 1. Visit `http://[PIIPADDRESS]:81`
 ### Sources
