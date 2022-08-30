@@ -861,6 +861,9 @@ To start editing the website, go to:
 ```
 sudo nano /var/www/html/index.html
 ```
+Main Config: `/etc/nginx/nginx.conf`<br>
+Site Config: `/etc/nginx/sites-available/default` <br>
+After editing, make sure to run `nginx -t` to verify the config works. Finally, run `/etc/init.d/nginx reload` to put the config into action.
 ### Testing
 1. Visit `http://[PIIPADDRESS]:81`
 ### Sources
