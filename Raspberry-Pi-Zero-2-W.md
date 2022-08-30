@@ -760,4 +760,5 @@ If you want to install [RetroPie](https://retropie.org.uk/), then you'll need to
 
 ***
 
-[Guide for Raspberry Pi 4](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4)
+[Guide for Raspberry Pi 4](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4) <br>
+[Back to the top](#Table-of-Contents)
