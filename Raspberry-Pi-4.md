@@ -827,15 +827,45 @@ docker run -d --name diyHue --restart=always --network=host -e MAC=XX:XX:XX:XX:X
 * https://diyhue.discourse.group/t/app-requires-update-of-hue-bridge-update-fails/233
 * https://raspberrypi.stackexchange.com/questions/52090/how-do-i-change-pi-holes-url-path#:~:text=There%20are%20many%20ways%20that,port%20number%20such%20as%208080%20.
 
+## NGINX
+Create your own website hosted on your Pi.
+### Installation
+1. Update and upgrade:
+```
+sudo apt update
+sudo apt upgrade
+```
+2. Remove apache2:
+```
+sudo apt remove apache2
+```
+3. Install NGINX:
+```
+sudo apt install nginx
+```
+4. Edit the default configuration so NGINX listens to a different port (default is 80) to avoid conflicts:
+```
+sudo nano /etc/nginx/sites-enabled/default
+```
+5. Edit the first two lines from 80 to 81 as shown below:
+```
+listen 81 default_server;
+listen [::]:81 default_server;
+```
+6. Start the service:
+```
+sudo systemctl start nginx
+```
+### Testing
+1. Visit `http://PIIPADDRESS:81`
+### Sources
+* https://pimylifeup.com/raspberry-pi-nginx/
+* https://stackoverflow.com/questions/10829402/how-to-start-nginx-via-different-portother-than-80
+
 ***
 
 # Potential Programs
 These programs are interesting, but I have no use for them right now.
-## NGINX
-Create your own website hosted on your Pi.
-### Sources
-* https://pimylifeup.com/raspberry-pi-nginx/
-
 ## CUPS
 Turn any wired printer into wireless.
 ### Sources
