@@ -16,6 +16,7 @@
   * [PiVPN](#PiVPN)<br>
   * [diyHue](#diyHue)<br>
   * [NGINX](#NGINX)<br>
+  * [Netatalk](#Netatalk)<br>
 * [Potential Programs](#Potential-Programs)<br>
   * [CUPS](#CUPS)<br>
 
@@ -887,6 +888,41 @@ sudo nano /etc/nginx/nginx.conf
 * https://pimylifeup.com/raspberry-pi-nginx/
 * https://stackoverflow.com/questions/10829402/how-to-start-nginx-via-different-portother-than-80
 * https://medium.com/l0rd/how-to-host-a-nginx-website-with-raspberry-pi-ddos-protected-1a166e36cce
+
+## Netatalk
+Transfer files between your computer and Raspberry Pi.
+### Installation
+1. Install Netatalk:
+```
+sudo apt-get install netatalk
+```
+2. Edit the config file by deleting the preceding semicolons `;` and replacing `/xxxx` with `/home`:
+```
+sudo nano /etc/netatalk/afp.conf
+```
+```
+[Homes]
+basedir regex = /home
+```
+3. You can add a custom directory by adding similar lines as below:
+```
+[HTML]
+path = /var/www/html/
+```
+4. Restart the service:
+```
+sudo systemctl restart netatalk
+```
+### Testing
+1. For Mac's, open Finder and click on Network. There you should see your Raspberry Pi listed, connect to your pi with the same credentials you use to SSH in.
+### Troubleshooting
+If the directory you are trying to write to is protected, enter the following command:
+```
+sudo chmod -R 777 [YOUR PATH HERE]
+```
+### Sources
+* https://gallaugher.com/makersnack-set-up-your-raspberry-pi-so-that-you-can-use-it-with-the-mac-finders-file-system/
+* https://forums.raspberrypi.com/viewtopic.php?t=155067
 
 ***
 
