@@ -914,7 +914,7 @@ path = /var/www/html/
 sudo systemctl restart netatalk
 ```
 ### Testing
-1. For Mac's, open Finder and click on Network. There you should see your Raspberry Pi listed, connect to your pi with the same credentials you use to SSH in.
+For Mac's, open Finder and click on Network. There you should see your Raspberry Pi listed, connect to your pi with the same credentials you use to SSH in.
 ### Troubleshooting
 If the directory you are trying to write to is protected, enter the following command:
 ```
