@@ -877,6 +877,7 @@ listen [::]:81 default_server;
 * https://medium.com/l0rd/how-to-host-a-nginx-website-with-raspberry-pi-ddos-protected-1a166e36cce
 * https://developpaper.com/compiling-sass-and-scss-with-nginx/
 * https://varhowto.com/how-to-enable-https-for-nginx-websites-on-raspbian-raspberry-pi-certbot-python-certbot-nginx-automatic-raspbian/
+* https://www.nginx.com/blog/using-free-ssltls-certificates-from-lets-encrypt-with-nginx/
 
 ## Netatalk
 Transfer files between your computer and Raspberry Pi.
