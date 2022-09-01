@@ -863,7 +863,7 @@ listen 81 default_server;
 listen [::]:81 default_server;
 ```
 ### Testing
-1. Visit `http://[PIIPADDRESS]:81`
+1. Visit `http://[PIIPADDRESS]`
 ### Sources
 * https://pimylifeup.com/raspberry-pi-nginx/
 * https://stackoverflow.com/questions/10829402/how-to-start-nginx-via-different-portother-than-80
