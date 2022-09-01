@@ -888,6 +888,7 @@ sudo nano /etc/nginx/nginx.conf
 * https://pimylifeup.com/raspberry-pi-nginx/
 * https://stackoverflow.com/questions/10829402/how-to-start-nginx-via-different-portother-than-80
 * https://medium.com/l0rd/how-to-host-a-nginx-website-with-raspberry-pi-ddos-protected-1a166e36cce
+* https://developpaper.com/compiling-sass-and-scss-with-nginx/
 
 ## Netatalk
 Transfer files between your computer and Raspberry Pi.
