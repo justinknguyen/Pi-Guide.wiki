@@ -821,9 +821,16 @@ To start editing the website, go to:
 ```
 sudo nano /var/www/html/index.html
 ```
-Main Config: `/etc/nginx/nginx.conf`<br>
-Site Config: `/etc/nginx/sites-available/default` <br>
-After editing, make sure to run `nginx -t` to verify the config works. Finally, run `/etc/init.d/nginx reload` to put the config into action.
+Main Config: 
+```
+sudo nano /etc/nginx/nginx.conf
+```
+Site Config: 
+```
+sudo nano /etc/nginx/sites-available/default
+```
+After editing, make sure to run `sudo nginx -t` to verify the config works. <br>
+Finally, run `sudo /etc/init.d/nginx reload` to put the config into action.
 ### DDoS Protection
 1. Edit the main config:
 ```
