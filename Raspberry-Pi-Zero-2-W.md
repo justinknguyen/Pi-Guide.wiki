@@ -739,6 +739,7 @@ Once, Hyperion is installed on the pi, you can access the Hyperion website using
 1. Go to LED Instances > LED Output, and choose the controller type depending on your smart lights (e.g., philipshue), then proceed with the setup.
 2. Go to Capturing Hardware and activate the USB Capture option.
 3. To reduce the delay captured, I suggest changing device resolution to 640x480 and FPS to 30.
+<br><br>
 If you want to make it so it turns off when it detects rainbow bars, use the following settings under `Capturing Hardware`,
 * Signal detection - checked
 * Red signal threshold - 0
