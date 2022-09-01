@@ -14,7 +14,6 @@
   * [Pi-Hole](#Pi-Hole)<br>
   * [Unbound](#Unbound)<br>
   * [PiVPN](#PiVPN)<br>
-  * [diyHue](#diyHue)<br>
   * [NGINX](#NGINX)<br>
   * [Netatalk](#Netatalk)<br>
 * [Potential Programs](#Potential-Programs)<br>
@@ -813,15 +812,6 @@ sudo apt remove apache2
 ```
 sudo apt install nginx
 ```
-4. Edit the default configuration so NGINX listens to a different port (default is 80) to avoid conflicts:
-```
-sudo nano /etc/nginx/sites-enabled/default
-```
-5. Edit the first two lines from 80 to 81 as shown below:
-```
-listen 81 default_server;
-listen [::]:81 default_server;
-```
 6. Start the service:
 ```
 sudo systemctl start nginx
@@ -850,6 +840,22 @@ sudo nano /etc/nginx/nginx.conf
                limit_rate 100k;
            }
         }
+```
+### Enable HTTPS
+DISCLAIMER: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80.
+1. Enter:
+```
+```
+### Troubleshooting
+If you can't install NGINX, it's likely because you have something installed that is currently using port 80 on the Pi. Follow the below steps to change NGINX's port, however, doing so will render you unable to enable HTTPS on the website.
+1. Edit the default configuration so NGINX listens to a different port (default is 80) to avoid conflicts:
+```
+sudo nano /etc/nginx/sites-enabled/default
+```
+2. Edit the first two lines from 80 to 81 as shown below:
+```
+listen 81 default_server;
+listen [::]:81 default_server;
 ```
 ### Testing
 1. Visit `http://[PIIPADDRESS]:81`
