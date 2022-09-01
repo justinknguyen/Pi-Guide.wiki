@@ -845,6 +845,11 @@ sudo nano /etc/nginx/nginx.conf
 DISCLAIMER: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80.
 1. Enter:
 ```
+sudo apt-get install certbot python3-certbot-nginx
+```
+2. Go through the following prompts:
+```
+sudo certbot --nginx
 ```
 ### Troubleshooting
 If you can't install NGINX, it's likely because you have something installed that is currently using port 80 on the Pi. Follow the below steps to change NGINX's port, however, doing so will render you unable to enable HTTPS on the website.
