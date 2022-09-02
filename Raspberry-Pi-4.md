@@ -858,7 +858,7 @@ sudo nano /etc/nginx/sites-available/default
 ```
 server_name example.com www.example.com
 ```
-2. Enter:
+2. Install certbot:
 ```
 sudo apt-get install certbot python3-certbot-nginx
 ```
@@ -869,6 +869,13 @@ sudo certbot certonly --nginx --dry-run -d example.com -d www.example.com
 4. If there are no errors, proceed:
 ```
 sudo certbot --nginx -d example.com -d www.example.com
+```
+5. Create crontab to schedule renewable of certificates (do `sudo crontab -e` in addition to below):
+```
+crontab -e
+```
+```
+0 12 * * * /usr/bin/certbot renew --quiet
 ```
 ### Troubleshooting
 If you can't install NGINX, it's likely because you have something installed that is currently using port 80 on the Pi. Follow the below steps to change NGINX's port, however, doing so will render you unable to enable HTTPS on the website.
