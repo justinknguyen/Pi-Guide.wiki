@@ -849,15 +849,26 @@ sudo nano /etc/nginx/nginx.conf
         }
 ```
 ### Enable HTTPS
-DISCLAIMER: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80. <br>
-BIG DISCLAIMER: Make sure the Host Record on your domain provider points to the A/AAAA address, not a URL Frame or any other. Also, it seems like you can only have one Host Record that points to an A/AAAA address.
-1. Enter:
+_DISCLAIMER_: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80. <br>
+_BIG DISCLAIMER_: Make sure the Host Record on your domain provider points to the A/AAAA address (public IP address), not a URL Frame or any other. Also, it seems like you can only have one Host Record that points to an A/AAAA address, meaning, if you want https://example.com and https://www.example.com, set the Host Name in the Host Record as `*` to indicate the wildcard.
+1. Ensure `server_name` is set:
+```
+sudo nano /etc/nginx/sites-available/default
+```
+```
+server_name example.com www.example.com
+```
+2. Enter:
 ```
 sudo apt-get install certbot python3-certbot-nginx
 ```
-2. Go through the following prompts:
+3. Do a dry run to make sure it works before proceeding:
 ```
-sudo certbot --nginx
+sudo certbot certonly --nginx --dry-run -d example.com -d www.example.com
+```
+4. If there are no errors, proceed:
+```
+sudo certbot --nginx -d example.com -d www.example.com
 ```
 ### Troubleshooting
 If you can't install NGINX, it's likely because you have something installed that is currently using port 80 on the Pi. Follow the below steps to change NGINX's port, however, doing so will render you unable to enable HTTPS on the website.
