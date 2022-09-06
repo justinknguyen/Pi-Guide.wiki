@@ -850,7 +850,7 @@ sudo nano /etc/nginx/nginx.conf
 ```
 ### Enable HTTPS
 _DISCLAIMER_: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80. <br>
-_BIG DISCLAIMER_: Make sure the Host Record on your domain provider points to the A/AAAA address (public IP address), not a URL Frame or any other. Also, it seems like you can only have one Host Record that points to an A/AAAA address, meaning, if you want https://example.com and https://www.example.com, set the Host Name in the Host Record as `*` to indicate the wildcard. Then after setting up certs, you can add `www` and `@` Host Records as URL Frames (may break, I'm not sure).
+_BIG DISCLAIMER_: Make sure the Host Record on your domain provider points to the A/AAAA address (public IP address), not a URL Frame or any other. One Host Record will have the host name `@` with an A/AAAA address for https://example.com, and the other with `www` with an A/AAAA address for https://www.example.com.
 1. Ensure `server_name` is set:
 ```
 sudo nano /etc/nginx/sites-available/default
