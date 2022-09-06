@@ -829,8 +829,14 @@ Site Config:
 ```
 sudo nano /etc/nginx/sites-available/default
 ```
-After editing, make sure to run `sudo nginx -t` to verify the config works. <br>
-Finally, run `sudo /etc/init.d/nginx reload` to put the config into action.
+After editing, make sure to run the below to verify the config works.
+```
+sudo nginx -t
+``` 
+Finally, run the below to put the config into action.
+```
+sudo /etc/init.d/nginx reload
+```
 ### DDoS Protection
 1. Edit the main config:
 ```
@@ -857,6 +863,12 @@ sudo nano /etc/nginx/sites-available/default
 ```
 ```
 server_name example.com www.example.com
+```
+```
+sudo nginx -t
+``` 
+```
+sudo /etc/init.d/nginx reload
 ```
 2. Install certbot:
 ```
