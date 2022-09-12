@@ -890,6 +890,25 @@ crontab -e
 ```
 0 12 * * * /usr/bin/certbot renew --quiet
 ```
+### Blocking IP's
+If you notice a suspicious IP traffic, perform the following to block access from that IP.
+1. Open the site config:
+```
+sudo nano /etc/nginx/sites-available/default
+```
+2. Enter the following under `location`:
+```
+        location / {
+                deny [IP ADDRESS];
+        }
+```
+3. Confirm config and reload:
+```
+sudo nginx -t
+```
+```
+sudo /etc/init.d/nginx reload
+```
 ### Troubleshooting
 If you can't install NGINX, it's likely because you have something installed that is currently using port 80 on the Pi. Follow the below steps to change NGINX's port, however, doing so will render you unable to enable HTTPS on the website.
 1. Edit the default configuration so NGINX listens to a different port (default is 80) to avoid conflicts:
