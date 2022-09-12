@@ -15,6 +15,7 @@
   * [Unbound](#Unbound)<br>
   * [PiVPN](#PiVPN)<br>
   * [NGINX](#NGINX)<br>
+  * [GoAccess](#GoAccess)<br>
   * [Netatalk](#Netatalk)<br>
 * [Potential Programs](#Potential-Programs)<br>
   * [CUPS](#CUPS)<br>
@@ -909,6 +910,26 @@ listen [::]:81 default_server;
 * https://developpaper.com/compiling-sass-and-scss-with-nginx/
 * https://varhowto.com/how-to-enable-https-for-nginx-websites-on-raspbian-raspberry-pi-certbot-python-certbot-nginx-automatic-raspbian/
 * https://www.nginx.com/blog/using-free-ssltls-certificates-from-lets-encrypt-with-nginx/
+
+## GoAccess
+View NGINX access log in a UI/dashboard
+### Installation
+1. Install GoAccess:
+```
+sudo apt-get install goaccess
+```
+### Usage
+* To output to a terminal and generate an interactive report:
+```
+goaccess /var/log/nginx/access.log
+```
+* To generate an HTML report:
+```
+goaccess /var/log/nginx/access.log -a > report.html
+```
+
+### Sources
+* https://hub.docker.com/r/allinurl/goaccess
 
 ## Netatalk
 Transfer files between your computer and Raspberry Pi.
