@@ -1,4 +1,4 @@
-Welcome to the PiGuide wiki!
+Welcome to the Pi-Guide wiki!
 
 To get started, choose one of the following guides specific to your model:
 * [[Guide for Raspberry Pi 4|Raspberry Pi 4]] <br>
