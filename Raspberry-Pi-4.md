@@ -845,15 +845,23 @@ sudo nano /etc/nginx/nginx.conf
 ```
 2. Inside of http{}, enter the following at the bottom:
 ```
-        limit_req_zone $binary_remote_addr zone=global:10m rate=10r/m;
+        limit_req_zone $binary_remote_addr zone=global:10m rate=1r/m;
         limit_conn_zone $binary_remote_addr zone=addr:10m;
         server {
            location / {
                limit_req zone=global burst=10 nodelay;
-               limit_conn addr 10;
+               limit_conn addr 1;
                limit_rate 100k;
            }
         }
+```
+After editing, make sure to run the below to verify the config works.
+```
+sudo nginx -t
+``` 
+Finally, run the below to put the config into action.
+```
+sudo /etc/init.d/nginx reload
 ```
 ### Enable HTTPS
 _DISCLAIMER_: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80. <br>
