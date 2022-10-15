@@ -288,6 +288,16 @@ We assign this docker container the name “portainer” so we can quickly ident
 Additionally, we also tell the Docker manager that we want it to restart this Docker if it is ever unintentionally offline.
 ### Testing
 You can now access the WebUI by typing `[PIIPADDRESS]:9000` into your search bar. Follow the link under Sources to learn how to use Portainer.
+### Updating
+1. Stop Portainer
+```
+docker stop portainer
+```
+2. Remove Portainer
+```
+docker rm portainer
+```
+3. Repeat steps 2-3 under `Installation`.
 ### Sources
 * https://pimylifeup.com/raspberry-pi-portainer/
 <br>
