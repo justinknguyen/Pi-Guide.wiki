@@ -530,6 +530,7 @@ pihole restartdns
 ### Testing
 Go to any site you know with ads and check if they're blocked. Make sure you turn off any ad-blocking extensions you may have. A site I recommend is https://www.speedtest.net/. <br><br>
 If you have IPv6 enabled, you can test if IPv6 is working by going to https://test-ipv6.com/, then making sure ad-block works.
+
 ### Troubleshooting
 If you're getting "Rate Limit" errors in Pi-Hole, perform the following:
 1. Enter:
@@ -545,6 +546,10 @@ This will uncap the Rate Limit, however, it's better to simply raise the limit. 
 If you have an Asus router and you suspect IPv6 is breaking Pi-Hole, perform the second half of the steps outlined here, [Getting IPv6 to Work with Unbound](#Getting-IPv6-to-Work-with-Unbound). <br><br>
 **------------------------------------------------------------ <br>
 If your ad-blocking does not work in the future, try updating Pi-Hole with `pihole -up` or changing Interface settings to "Permit all origins". <br><br>
+**------------------------------------------------------------ <br>
+If you changed your port for Pi-Hole, you will have to change it again if you update Pi-Hole with `pihole -up`. Follow the steps outlined in the following link. <br>
+https://github.com/justinknguyen/Pi-Guide/wiki/Raspberry-Pi-Zero-2-W#diyHue <br><br>
+
 ### Sources
 * https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
 * https://github.com/anudeepND/whitelist
