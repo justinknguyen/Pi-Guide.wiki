@@ -547,7 +547,7 @@ If you have an Asus router and you suspect IPv6 is breaking Pi-Hole, perform the
 **------------------------------------------------------------ <br>
 If your ad-blocking does not work in the future, try updating Pi-Hole with `pihole -up` or changing Interface settings to "Permit all origins". <br><br>
 **------------------------------------------------------------ <br>
-If you changed your port for Pi-Hole, you will have to change it again if you update Pi-Hole with `pihole -up`. Follow the steps outlined in the following link. <br>
+If you changed your port for Pi-Hole, you will have to change it again if you update Pi-Hole with `pihole -up`. Follow the steps outlined at the top in the following link. <br>
 https://github.com/justinknguyen/Pi-Guide/wiki/Raspberry-Pi-Zero-2-W#diyHue <br><br>
 
 ### Sources
