@@ -526,7 +526,7 @@ pihole restartdns
   - To fix this, delete everything within the original `01-pihole.conf` file and it will work from now on. Restarting the Pi should no longer create more config files.
 - Upon updating, 
   - update fails as it repopulates `01-pihole.conf` again. This happened on my Pi 4, but did not on my Pi Zero 2 W. <br>
-  - To fix this, delete the contents again and attempt to update. (Note: successful update will rearrange/repopulate `01-pihole.conf` once again.)
+  - To fix this, delete the contents again and attempt to update. (Note: successful update may rearrange/repopulate `01-pihole.conf` once again.)
 ### Testing
 Go to any site you know with ads and check if they're blocked. Make sure you turn off any ad-blocking extensions you may have. A site I recommend is https://www.speedtest.net/. <br><br>
 If you have IPv6 enabled, you can test if IPv6 is working by going to https://test-ipv6.com/, then making sure ad-block works.
