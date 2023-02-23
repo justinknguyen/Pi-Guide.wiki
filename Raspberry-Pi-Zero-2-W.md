@@ -728,7 +728,7 @@ sudo apt-get update && sudo apt-get install hyperion
 
 ### Parts List
 * [USB 2.0 1080p 30Hz Capture Card](https://www.amazon.ca/gp/product/B08F6ZD2RK/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
-* [HDMI Splitter, 1-in-2-out, 4k 60Hz Simultaneous Output](https://www.amazon.ca/gp/product/B0891L7XDH/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&th=1)
+* [HDMI Splitter, 1-in-2-out, 4k 60Hz Simultaneous Output](https://a.co/d/fNABOwW)
 * 3 HDMI Cables
 
 Total cost: ~$50 <br><br>
