@@ -38,7 +38,8 @@ The following model was purchased from CanaKit: https://www.canakit.com/raspberr
 A good YouTube video for building and setting it up: https://www.youtube.com/watch?v=7rcNjgVgc-I <br>
 ### Modifying the Case Fan
 The provided case fan outputs too much noise running at 100% constantly. <br>
-Installing a 30 Ohm resistor in series between the power pin of the Pi and the case fan lowers the noise output to a quiet level while providing enough cooling. I then wrapped the resistor with electrical tape. Make sure the wires are tucked away from the fan.
+
+Installing a 30 Ohm resistor in series between the power pin of the Pi and the case fan lowers the noise, while providing adequate cooling. Wrap the resistor with electrical tape. Make sure the wires are tucked away from the fan.
 <br><br>
 
 ## Setting up the Raspberry Pi 4
