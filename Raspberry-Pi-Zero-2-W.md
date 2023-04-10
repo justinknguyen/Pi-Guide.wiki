@@ -721,7 +721,7 @@ wget -qO- https://apt.hyperion-project.org/hyperion.pub.key | sudo gpg --dearmor
 ```
 echo "deb [signed-by=/usr/share/keyrings/hyperion.pub.gpg] https://apt.hyperion-project.org/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hyperion.list
 ```
-3. Last, we update the package list and install Hyperion:
+3. Lastly, we update the package list and install Hyperion:
 ```
 sudo apt-get update && sudo apt-get install hyperion
 ```
@@ -732,7 +732,7 @@ sudo apt-get update && sudo apt-get install hyperion
 * 3 HDMI Cables
 
 Total cost: ~$50 <br><br>
-One HDMI cable will go from the input device (e.g., PS5) to the input of the HDMI splitter (so it can output it's video display to both the monitor/tv and the raspberry pi). The second HDMI cable will be connected from one of the outputs of the splitter to the monitor/tv. The last HDMI cable will be connected from the last output of the splitter to the USB Capture Card, and the USB Capture Card will then be connected to the raspberry pi. <br><br>
+One HDMI cable will go from the input device (e.g., PS5 or PC) to the input port of the HDMI splitter. This is so it can output it’s video feed to both the monitor/tv and the Raspberry Pi simultaneously (that’s why we need two output ports on the splitter). The second HDMI cable will be connected from one of the output ports of the splitter to the monitor/tv. The third HDMI cable will be connected from the other output port of the splitter to the USB Capture Card, and the USB Capture Card will then be connected to the Raspberry Pi. <br><br>
 
 ### Configuration
 Once, Hyperion is installed on the pi, you can access the Hyperion website using `[PIIPADDRESS]:8090`. 
