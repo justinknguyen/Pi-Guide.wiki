@@ -1016,6 +1016,10 @@ If the directory you are trying to write to is protected, enter the following co
 ```
 sudo chmod -R 777 [YOUR PATH HERE]
 ```
+If it doesn't seem like Netatalk is working, just restart the service:
+```
+sudo systemctl restart netatalk
+```
 ### Sources
 * https://gallaugher.com/makersnack-set-up-your-raspberry-pi-so-that-you-can-use-it-with-the-mac-finders-file-system/
 * https://forums.raspberrypi.com/viewtopic.php?t=155067
