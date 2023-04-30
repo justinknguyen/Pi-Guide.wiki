@@ -85,21 +85,21 @@ Once you SSH in, type the following to change your password:
 ### Optional: Change Hostname
 This could’ve been set in the Advanced options page of the Imager. The steps to change the hostname after the fact is listed below.
 1. SSH into Pi, and open the following file by entering:
-```
-sudo nano /etc/hosts
-```
+    ```
+    sudo nano /etc/hosts
+    ```
 2. At the bottom, change `raspberrypi` to whatever name you want for the Pi.
 3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 4. Next, open another file by entering:
-```
-sudo nano /etc/hostname
-```
+    ```
+    sudo nano /etc/hostname
+    ```
 5. Change `raspberrypi` to whatever name you want for the Pi.
 6. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 7. Reboot:
-```
-sudo reboot
-```
+    ```
+    sudo reboot
+    ```
 
 ***
 
@@ -111,18 +111,18 @@ The following programs should be installed and configured in the order listed. O
 Automatically update and upgrade Raspberry Pi.
 ### Installation
 1. Enter:
-```
-sudo apt-get update
-sudo apt-get install unattended-upgrades
-```
+    ```
+    sudo apt-get update
+    sudo apt-get install unattended-upgrades
+    ```
 2. Test with a dry run:
-```
-sudo unattended-upgrade -d -v --dry-run
-```
+    ```
+    sudo unattended-upgrade -d -v --dry-run
+    ```
 3. Enable by selecting `Yes`:
-```
-sudo dpkg-reconfigure --priority=low unattended-upgrades
-```
+    ```
+    sudo dpkg-reconfigure --priority=low unattended-upgrades
+    ```
 ### Sources
 * https://www.seancarney.ca/2021/02/06/secure-your-raspberry-pi-by-enabling-automatic-software-updates/
 <br>
@@ -131,31 +131,31 @@ sudo dpkg-reconfigure --priority=low unattended-upgrades
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
 ### Configuration
 1. Check if you have `/dev/watchdog` by entering:
-```
-ls -al /dev/watchdog*
-```
-You should see something similar below:
-```
-pi@pi4:~ $ ls -al /dev/watchdog*
-crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
-crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
-```
+    ```
+    ls -al /dev/watchdog*
+    ```
+    You should see something similar below:
+    ```
+    pi@pi4:~ $ ls -al /dev/watchdog*
+    crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
+    crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
+    ```
 2. Enter: 
-```
-sudo nano /etc/systemd/system.conf
-```
-Then uncomment and set the following lines to:
-```
-RuntimeWatchdogSec=10
-ShutdownWatchdogSec=10min
-```
+    ```
+    sudo nano /etc/systemd/system.conf
+    ```
+    Then uncomment and set the following lines to:
+    ```
+    RuntimeWatchdogSec=10
+    ShutdownWatchdogSec=10min
+    ```
 What the lines above say is:
 * Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
 * On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
 3. Reboot:
-```
-sudo reboot
-``` 
+    ```
+    sudo reboot
+    ``` 
 ### Testing
 _Optional:_ run a "fork bomb" on your shell:
 ```
@@ -171,48 +171,48 @@ Running this code will render your Raspberry Pi inaccessible until it’s reset 
 Remote desktop. Everything can be done via SSH terminal, but the option to remote desktop in is nice.
 ### Pre-install
 1. Enter:
-```
-sudo raspi-config
-```
+    ```
+    sudo raspi-config
+    ```
 2. Go to (1) System Options -> S5 Boot/Auto Login -> select "B3 Desktop GUI - requiring user to login".
 3. Exit back to the terminal and run the following commands:
-```
-sudo apt update
-sudo apt-get install raspberrypi-ui-mods xinit xserver-xorg
-```
+    ```
+    sudo apt update
+    sudo apt-get install raspberrypi-ui-mods xinit xserver-xorg
+    ```
 4. Reboot:
-```
-sudo reboot
-```
+    ```
+    sudo reboot
+    ```
 ### Installation
 1. Install XRDP:
-```
-sudo apt install xrdp
-```
+    ```
+    sudo apt install xrdp
+    ```
 2. When the installation process is complete, the XRDP service will automatically start. You can verify that XRDP is running by typing:
-```
-systemctl show -p SubState --value xrdp
-```
+    ```
+    systemctl show -p SubState --value xrdp
+    ```
 3. By default XRDP uses the `/etc/ssl/private/ssl-cert-snakeoil.key` file which is readable only by users that are members of the “ssl-cert” group. You’ll need to add the user that runs the XRDP server to the ssl-cert group by entering:
-```
-sudo adduser pi ssl-cert
-```
+    ```
+    sudo adduser pi ssl-cert
+    ```
 <ins>Note:</ins> replace "pi" with the name of your login username if you changed it.
 ### Testing
 Type "rdp" into your Windows search bar and open "Remote Desktop Connection". Once opened, you can enter the IP address of the Pi to login and view the desktop. 
 ### Troubleshooting
 If you get a blue screen and cannot connect to the RDP, just create a second user by:
 1. Entering:
-```
-sudo adduser <username>
-```
+    ```
+    sudo adduser <username>
+    ```
 2. Choose and confirm password.
 3. Hit enter for defaults.
 4. Try RDP again with that login.
 5. Add user to ssl-cert group:
-```
-sudo adduser <username> ssl-cert
-```
+    ```
+    sudo adduser <username> ssl-cert
+    ```
 ### Sources
 * https://linuxize.com/post/how-to-install-xrdp-on-raspberry-pi/
 * https://stackoverflow.com/questions/70146297/raspberry-pi-remote-desktop-connection-problem-giving-up
@@ -222,43 +222,43 @@ sudo adduser <username> ssl-cert
 Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can also be easier as there is a less chance of it conflicting with other programs.
 ### Installation
 1. Update and Upgrade:
-```
-sudo apt-get update && sudo apt-get upgrade
-```
+    ```
+    sudo apt-get update && sudo apt-get upgrade
+    ```
 2. Install Docker:
-```
-curl -sSL https://get.docker.com | sh
-```
+    ```
+    curl -sSL https://get.docker.com | sh
+    ```
 3. Add a Non-Root User to the Docker Group:
-```
-sudo usermod -aG docker pi
-```
+    ```
+    sudo usermod -aG docker pi
+    ```
 4. Then add permissions to the current user:
-```
-sudo usermod -aG docker ${USER}
-```
+    ```
+    sudo usermod -aG docker ${USER}
+    ```
 5. Check it running with:
-```
-groups ${USER}
-```
+    ```
+    groups ${USER}
+    ```
 6. Reboot:
-```
-sudo reboot
-```
+    ```
+    sudo reboot
+    ```
 7. Install Docker-Compose:
-```
-sudo apt-get install libffi-dev libssl-dev
-sudo apt install python3-dev
-sudo apt-get install -y python3 python3-pip
-```
+    ```
+    sudo apt-get install libffi-dev libssl-dev
+    sudo apt install python3-dev
+    sudo apt-get install -y python3 python3-pip
+    ```
 8. Once python3 and pip3 are installed, run:
-```
-sudo pip3 install docker-compose
-```
+    ```
+    sudo pip3 install docker-compose
+    ```
 9. Enable the Docker system service to start your containers on boot:
-```
-sudo systemctl enable docker
-```
+    ```
+    sudo systemctl enable docker
+    ```
 ### Testing
 Test by running the Hello World container:
 ```
@@ -272,18 +272,18 @@ docker run hello-world
 Provides GUI for docker containers to easily manage.
 ### Installation
 1. Update and Upgrade:
-```
-sudo apt update
-sudo apt upgrade
-```
+    ```
+    sudo apt update
+    sudo apt upgrade
+    ```
 2. Install Portainer
-```
-sudo docker pull portainer/portainer-ce:latest
-```
+    ```
+    sudo docker pull portainer/portainer-ce:latest
+    ```
 3. Run Portainer
-```
-sudo docker run -d -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:latest
-```
+    ```
+    sudo docker run -d -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:latest
+    ```
 A few of the big things we do here is first define the ports we want Portainer to have access to. In our case, this will be port 9000. 
 We assign this docker container the name “portainer” so we can quickly identify it if we ever needed.
 Additionally, we also tell the Docker manager that we want it to restart this Docker if it is ever unintentionally offline.
@@ -291,13 +291,13 @@ Additionally, we also tell the Docker manager that we want it to restart this Do
 You can now access the WebUI by typing `[PIIPADDRESS]:9000` into your search bar. Follow the link under Sources to learn how to use Portainer.
 ### Updating
 1. Stop Portainer
-```
-docker stop portainer
-```
+    ```
+    docker stop portainer
+    ```
 2. Remove Portainer
-```
-docker rm portainer
-```
+    ```
+    docker rm portainer
+    ```
 3. Repeat steps 2-3 under `Installation`.
 ### Sources
 * https://pimylifeup.com/raspberry-pi-portainer/
@@ -307,45 +307,45 @@ docker rm portainer
 Can connect anything "smart" into one single app for a unified Smart Home. Main benefit is being able to integrate into Apple HomeKit. 
 ### Installation
 1. Create a `docker-compose.yml` file by typing:
-```
-sudo nano docker-compose.yml
-```
+    ```
+    sudo nano docker-compose.yml
+    ```
 2. Inside the nano editor, copy and paste the following:
-```
-version: '3'
-services:
-  homeassistant:
-    container_name: homeassistant
-    image: "ghcr.io/home-assistant/home-assistant:stable"
-    volumes:
-      - /home/pi/homeassistant:/config
-      - /etc/localtime:/etc/localtime:ro
-    restart: unless-stopped
-    privileged: true
-    network_mode: host
-```
+    ```
+    version: '3'
+    services:
+    homeassistant:
+        container_name: homeassistant
+        image: "ghcr.io/home-assistant/home-assistant:stable"
+        volumes:
+        - /home/pi/homeassistant:/config
+        - /etc/localtime:/etc/localtime:ro
+        restart: unless-stopped
+        privileged: true
+        network_mode: host
+    ```
 3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 4. Install Home Assistant:
-```
-docker-compose up -d
-```
+    ```
+    docker-compose up -d
+    ```
 ### Testing
 You can now access the WebUI by typing `[PIIPADDRESS]:8123` into your search bar. Follow the second link under Sources to learn how to use Home Assistant.
 ### Backing up Home Assistant
 1. Stop the Home Assistant service by logging into Portainer.
 2. Create a .tar file of the Home Assistant folder (mine is located at `/home/pi/homeassistant`):
-```
-sudo tar -cf ha-backup.tar homeassistant/
-```
+    ```
+    sudo tar -cf ha-backup.tar homeassistant/
+    ```
 3. Download WinSCP from https://winscp.net/eng/download.php. This is to easily transfer files between your computer and the Pi.
 4. Transfer the `ha-backup.tar` file to your computer using WinSCP.
 5. You can start up Home Assistant again with Portainer.
 <!-- -->
 To restore from a backup:
 1. On your new Pi install, use WinSCP to transfer the .tar file from your computer to the Pi `/home/pi` directory, then unpack the .tar with (ensure Home Assistant is not running on the new Pi):
-```
-sudo tar -xvf ha-backup.tar
-```
+    ```
+    sudo tar -xvf ha-backup.tar
+    ```
 2. Extracting the .tar should automatically overwrite the Home Assistant config folder. Now, start Home Assistant back up.
 
 ### Sources
@@ -358,19 +358,19 @@ sudo tar -xvf ha-backup.tar
 Rclone is to backup anything to any cloud service.
 ### Installation
 1. Update and Upgrade:
-```
-sudo apt update
-sudo apt upgrade
-```
+    ```
+    sudo apt update
+    sudo apt upgrade
+    ```
 2. Install Rclone:
-```
-sudo apt install rclone
-```
+    ```
+    sudo apt install rclone
+    ```
 ### Configuration
 1. Setup Google Drive as remote:
-```
-rclone config
-```
+    ```
+    rclone config
+    ```
 2. Type in `n` for New remote.
 3. Type in a name for the remote (e.g., gdrive).
 4. Type in `13` for Google Drive.
@@ -381,17 +381,17 @@ rclone config
 9. Copy the link given and paste in your web browser. Then paste this verification code back into your terminal.
 10. Verify that the configuration is correct and Quit.
 11. Backup a folder:
-```
-rclone copy [FOLDERDIRECTORY] "gdrive:backups"
-```
+    ```
+    rclone copy [FOLDERDIRECTORY] "gdrive:backups"
+    ```
 12. _Optional:_ Automate backups everyday at midnight:
-```
-crontab -e
-```
+    ```
+    crontab -e
+    ```
 13. Add the following line:
-```
-0 0 * * * rclone copy [FOLDERDIRECTORY] "gdrive:backups"
-```
+    ```
+    0 0 * * * rclone copy [FOLDERDIRECTORY] "gdrive:backups"
+    ```
 ### Sources
 * https://gist.githubusercontent.com/sissbruecker/c9263e237f5972e25d9d84b71dd89292/raw/031ef6a4b81cc02f20527a69a46a420ac5afcb16/setup-rclone-gdrive-backup.sh
 <br>
@@ -502,35 +502,35 @@ Once added, either enter `pihole -g` into PuTTY or within the WebUI, go to "Tool
 
 **Adding Whitelists**<br>
 1. Install python3:
-```
-sudo apt install python3
-```
+    ```
+    sudo apt install python3
+    ```
 2. Install whitelist:
-```
-git clone https://github.com/anudeepND/whitelist.git
-sudo python3 whitelist/scripts/whitelist.py
-```
+    ```
+    git clone https://github.com/anudeepND/whitelist.git
+    sudo python3 whitelist/scripts/whitelist.py
+    ```
 An important whitelist you need to add manually within the WebUI is `codeload.github.com`. This is to prevent future program installs from being blocked.<br><br>
 
 **Multiple Upstream DNS Servers**<br>
 If you wish to use multiple DNS servers but have the second one only as backup incase the primary server is unresponsive, follow the steps below:
 1. Select the two upstream providers you want in Pi-Hole's settings.
 2. Create a file and enter `strict-order` in it here:
-```
-sudo nano /etc/dnsmasq.d/99-custom.conf
-```
+    ```
+    sudo nano /etc/dnsmasq.d/99-custom.conf
+    ```
 3. /etc/resolv.conf should still only be `nameserver 127.0.0.1`:
-```
-sudo nano /etc/resolv.conf
-```
+    ```
+    sudo nano /etc/resolv.conf
+    ```
 4. Ensure that the primary DNS server you want to use is listed first under:
-```
-sudo nano /etc/dnsmasq.d/01-pihole.conf
-```
+    ```
+    sudo nano /etc/dnsmasq.d/01-pihole.conf
+    ```
 5. Restart the DNS:
-```
-pihole restartdns
-```
+    ```
+    pihole restartdns
+    ```
 - Doing this results in odd behaviour if you were to restart the Pi or update Pi-Hole using `pihole -up` (possibly). <br>
 - Upon restarting, 
   - Pi-Hole will create a new config file named `01-pihole.conf.save` and DNS will not start. This happened on my Pi 4, but did not on my Pi Zero 2 W.
@@ -545,13 +545,13 @@ If you have IPv6 enabled, you can test if IPv6 is working by going to https://te
 ### Troubleshooting
 If you're getting "Rate Limit" errors in Pi-Hole, perform the following:
 1. Enter:
-```
-sudo nano /etc/pihole/pihole-FTL.conf
-```
+    ```
+    sudo nano /etc/pihole/pihole-FTL.conf
+    ```
 2. Type the following line in:
-```
-RATE_LIMIT=0/0
-```
+    ```
+    RATE_LIMIT=0/0
+    ```
 This will uncap the Rate Limit, however, it's better to simply raise the limit. I have mine at 2000/600. To find a limit tailored to you, login to Pi-Hole and hover over the highest bar under “Client activity over last 24 hours”. Take note of the highest number then add +25% to it. This number will be your first number, and 600 should be your second number representing 10 mins. <br><br>
 **------------------------------------------------------------ <br>
 If you have an Asus router and you suspect IPv6 is breaking Pi-Hole, perform the second half of the steps outlined here, [Getting IPv6 to Work with Unbound](#Getting-IPv6-to-Work-with-Unbound). <br><br>
@@ -572,191 +572,190 @@ https://github.com/justinknguyen/Pi-Guide/wiki/Raspberry-Pi-Zero-2-W#diyHue <br>
 Recursive DNS for Pi-Hole. Tends to resolve faster than iterative queries and also provides privacy by getting rid of the third party, such as Google, Cloudflare, OpenDNS, etc.
 ### Installation
 1. Update:
-```
-sudo apt update
-```
+    ```
+    sudo apt update
+    ```
 2. Install Unbound:
-```
-sudo apt install unbound
-```
+    ```
+    sudo apt install unbound
+    ```
 3. Download the current root hints file:
-```
-wget https://www.internic.net/domain/named.root -qO- | sudo tee /var/lib/unbound/root.hints
-```
+    ```
+    wget https://www.internic.net/domain/named.root -qO- | sudo tee /var/lib/unbound/root.hints
+    ```
 ### Configuration
 1. Create the unbound config file:
-```
-sudo nano /etc/unbound/unbound.conf.d/pi-hole.conf
-```
+    ```
+    sudo nano /etc/unbound/unbound.conf.d/pi-hole.conf
+    ```
 2. Paste the following in (IMPORTANT: if you have IPv6 for your network change line below to `do-ip6: yes`. Also, if you’re configuring this for a second Pi, you should change the port to `5353` to avoid conflict.):
-```
-server:
-    # If no logfile is specified, syslog is used
-    # logfile: "/var/log/unbound/unbound.log"
-    verbosity: 0
+    ```
+    server:
+        # If no logfile is specified, syslog is used
+        # logfile: "/var/log/unbound/unbound.log"
+        verbosity: 0
 
-    interface: 127.0.0.1
-    port: 5335
-    do-ip4: yes
-    do-udp: yes
-    do-tcp: yes
+        interface: 127.0.0.1
+        port: 5335
+        do-ip4: yes
+        do-udp: yes
+        do-tcp: yes
 
-    # May be set to yes if you have IPv6 connectivity
-    do-ip6: no
+        # May be set to yes if you have IPv6 connectivity
+        do-ip6: no
 
-    # You want to leave this to no unless you have *native* IPv6. With 6to4 and
-    # Terredo tunnels your web browser should favor IPv4 for the same reasons
-    prefer-ip6: no
+        # You want to leave this to no unless you have *native* IPv6. With 6to4 and
+        # Terredo tunnels your web browser should favor IPv4 for the same reasons
+        prefer-ip6: no
 
-    # Use this only when you downloaded the list of primary root servers!
-    # If you use the default dns-root-data package, unbound will find it automatically
-    #root-hints: "/var/lib/unbound/root.hints"
+        # Use this only when you downloaded the list of primary root servers!
+        # If you use the default dns-root-data package, unbound will find it automatically
+        #root-hints: "/var/lib/unbound/root.hints"
 
-    # Trust glue only if it is within the server's authority
-    harden-glue: yes
+        # Trust glue only if it is within the server's authority
+        harden-glue: yes
 
-    # Require DNSSEC data for trust-anchored zones, if such data is absent, the zone becomes BOGUS
-    harden-dnssec-stripped: yes
+        # Require DNSSEC data for trust-anchored zones, if such data is absent, the zone becomes BOGUS
+        harden-dnssec-stripped: yes
 
-    # Don't use Capitalization randomization as it known to cause DNSSEC issues sometimes
-    # see https://discourse.pi-hole.net/t/unbound-stubby-or-dnscrypt-proxy/9378 for further details
-    use-caps-for-id: no
+        # Don't use Capitalization randomization as it known to cause DNSSEC issues sometimes
+        # see https://discourse.pi-hole.net/t/unbound-stubby-or-dnscrypt-proxy/9378 for further details
+        use-caps-for-id: no
 
-    # Reduce EDNS reassembly buffer size.
-    # IP fragmentation is unreliable on the Internet today, and can cause
-    # transmission failures when large DNS messages are sent via UDP. Even
-    # when fragmentation does work, it may not be secure; it is theoretically
-    # possible to spoof parts of a fragmented DNS message, without easy
-    # detection at the receiving end. Recently, there was an excellent study
-    # >>> Defragmenting DNS - Determining the optimal maximum UDP response size for DNS <<<
-    # by Axel Koolhaas, and Tjeerd Slokker (https://indico.dns-oarc.net/event/36/contributions/776/)
-    # in collaboration with NLnet Labs explored DNS using real world data from the
-    # the RIPE Atlas probes and the researchers suggested different values for
-    # IPv4 and IPv6 and in different scenarios. They advise that servers should
-    # be configured to limit DNS messages sent over UDP to a size that will not
-    # trigger fragmentation on typical network links. DNS servers can switch
-    # from UDP to TCP when a DNS response is too big to fit in this limited
-    # buffer size. This value has also been suggested in DNS Flag Day 2020.
-    edns-buffer-size: 1232
+        # Reduce EDNS reassembly buffer size.
+        # IP fragmentation is unreliable on the Internet today, and can cause
+        # transmission failures when large DNS messages are sent via UDP. Even
+        # when fragmentation does work, it may not be secure; it is theoretically
+        # possible to spoof parts of a fragmented DNS message, without easy
+        # detection at the receiving end. Recently, there was an excellent study
+        # >>> Defragmenting DNS - Determining the optimal maximum UDP response size for DNS <<<
+        # by Axel Koolhaas, and Tjeerd Slokker (https://indico.dns-oarc.net/event/36/contributions/776/)
+        # in collaboration with NLnet Labs explored DNS using real world data from the
+        # the RIPE Atlas probes and the researchers suggested different values for
+        # IPv4 and IPv6 and in different scenarios. They advise that servers should
+        # be configured to limit DNS messages sent over UDP to a size that will not
+        # trigger fragmentation on typical network links. DNS servers can switch
+        # from UDP to TCP when a DNS response is too big to fit in this limited
+        # buffer size. This value has also been suggested in DNS Flag Day 2020.
+        edns-buffer-size: 1232
 
-    # Perform prefetching of close to expired message cache entries
-    # This only applies to domains that have been frequently queried
-    prefetch: yes
+        # Perform prefetching of close to expired message cache entries
+        # This only applies to domains that have been frequently queried
+        prefetch: yes
 
-    # One thread should be sufficient, can be increased on beefy machines. In reality for most users running on small networks or on a single machine, it should be unnecessary to seek performance enhancement by increasing num-threads above 1.
-    num-threads: 1
+        # One thread should be sufficient, can be increased on beefy machines. In reality for most users running on small networks or on a single machine, it should be unnecessary to seek performance enhancement by increasing num-threads above 1.
+        num-threads: 1
 
-    # Ensure kernel buffer is large enough to not lose messages in traffic spikes
-    so-rcvbuf: 1m
+        # Ensure kernel buffer is large enough to not lose messages in traffic spikes
+        so-rcvbuf: 1m
 
-    # Ensure privacy of local IP ranges
-    private-address: 192.168.0.0/16
-    private-address: 169.254.0.0/16
-    private-address: 172.16.0.0/12
-    private-address: 10.0.0.0/8
-    private-address: fd00::/8
-    private-address: fe80::/10
-```
+        # Ensure privacy of local IP ranges
+        private-address: 192.168.0.0/16
+        private-address: 169.254.0.0/16
+        private-address: 172.16.0.0/12
+        private-address: 10.0.0.0/8
+        private-address: fd00::/8
+        private-address: fe80::/10
+    ```
 3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 4. Restart Unbound:
-```
-sudo service unbound restart
-```
+    ```
+    sudo service unbound restart
+    ```
 5. Go to the WebUI for Pi-Hole and head to "Settings" then "DNS", and uncheck whatever is checked under "Upstream DNS Servers".
 6. Under "Custom 1 (IPv4)" enter:
-```
-127.0.0.1#5335
-```
+    ```
+    127.0.0.1#5335
+    ```
 7. If you have IPv6, under "Custom 3 (IPv6)" enter:
-```
-::1#5335
-```
+    ```
+    ::1#5335
+    ```
 ### Testing
 1. Query the following:
-```
-dig pi-hole.net @127.0.0.1 -p 5335
-```
+    ```
+    dig pi-hole.net @127.0.0.1 -p 5335
+    ```
 2. You should see something similar below (look for `status: NOERROR`). If you have IPv6 enabled, it's likely this will fail and you'll get `SERVFAIL`. The solution to fix that is provided in the next section.
-```
+    ```
+    pi@pi4:~ $ dig pi-hole.net @127.0.0.1 -p 5335
 
-pi@pi4:~ $ dig pi-hole.net @127.0.0.1 -p 5335
+    ; <<>> DiG 9.16.22-Raspbian <<>> pi-hole.net @127.0.0.1 -p 5335
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25728
+    ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
 
-; <<>> DiG 9.16.22-Raspbian <<>> pi-hole.net @127.0.0.1 -p 5335
-;; global options: +cmd
-;; Got answer:
-;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25728
-;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags:; udp: 1232
+    ;; QUESTION SECTION:
+    ;pi-hole.net.                   IN      A
 
-;; OPT PSEUDOSECTION:
-; EDNS: version: 0, flags:; udp: 1232
-;; QUESTION SECTION:
-;pi-hole.net.                   IN      A
+    ;; ANSWER SECTION:
+    pi-hole.net.            300     IN      A       3.18.136.52
 
-;; ANSWER SECTION:
-pi-hole.net.            300     IN      A       3.18.136.52
-
-;; Query time: 59 msec
-;; SERVER: 127.0.0.1#5335(127.0.0.1)
-;; WHEN: Sat Feb 12 17:42:12 MST 2022
-;; MSG SIZE  rcvd: 56
-```
+    ;; Query time: 59 msec
+    ;; SERVER: 127.0.0.1#5335(127.0.0.1)
+    ;; WHEN: Sat Feb 12 17:42:12 MST 2022
+    ;; MSG SIZE  rcvd: 56
+    ```
 3. You can test DNSSEC validation using the commands below. The first command should give a status report of `SERVFAIL` and no IP address. The second should give `NOERROR` plus an IP address.
-```
-dig sigfail.verteiltesysteme.net @127.0.0.1 -p 5335
-dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
-```
+    ```
+    dig sigfail.verteiltesysteme.net @127.0.0.1 -p 5335
+    dig sigok.verteiltesysteme.net @127.0.0.1 -p 5335
+    ```
 
 ### Getting IPv6 to Work with Unbound
 IPv6 is tricky to get working with Unbound, with an Asus router at least. If your IPv6 is breaking Pi-Hole and Unbound, then perform the following:
 1. Edit file `resolvconf.conf` and comment out the last line which should read, `unbound_conf=/etc/unbound/unbound.conf.d/resolvconf_resolvers.conf`.
-```
-sudo nano /etc/resolvconf.conf
-```
+    ```
+    sudo nano /etc/resolvconf.conf
+    ```
 2. Delete the unwanted unbound configuration file:
-```
-sudo rm /etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
-```
+    ```
+    sudo rm /etc/unbound/unbound.conf.d/resolvconf_resolvers.conf
+    ```
 3. Restart unbound:
-```
-sudo service unbound restart
-```
+    ```
+    sudo service unbound restart
+    ```
 **This MAY Help** <br>
 If the above steps still do not work, the below can be performed on an Asus router, however, if you have keepalived installed, you will want to put in the IPv6 vrrp address instead of your two Pi’s addresses.
 1. SSH into your router (for an Asus router, enable SSH and SSH Port Forwarding by going to "Administration" then "System". Set "Enable JFFS custom scripts and configs" also.) and enter:
-```
-nano /jffs/scripts/dnsmasq.postconf 
-```
+    ```
+    nano /jffs/scripts/dnsmasq.postconf 
+    ```
 2. Paste the following in. Make sure you enter your IPv6 address within the square brackets below. You can get rid of
 `,[IPv6 address of second Pi]` if you don't have a second Pi.
-```
-#!/bin/sh
-CONFIG=$1
-source /usr/sbin/helper.sh
-pc_replace "dhcp-option=lan,option6:23,[::]" "dhcp-option=lan,option6:23,[IPv6 address of first Pi],[IPv6 address of second Pi]" $CONFIG
-```
+    ```
+    #!/bin/sh
+    CONFIG=$1
+    source /usr/sbin/helper.sh
+    pc_replace "dhcp-option=lan,option6:23,[::]" "dhcp-option=lan,option6:23,[IPv6 address of first Pi],[IPv6 address of second Pi]" $CONFIG
+    ```
 3. Enter:
-```
-chmod 755 /jffs/scripts/dnsmasq.postconf
-```
+    ```
+    chmod 755 /jffs/scripts/dnsmasq.postconf
+    ```
 4. Reboot the router.
 5. SSH into Pi and enter:
-```
-sudo nano /etc/dhcpcd.conf
-```
+    ```
+    sudo nano /etc/dhcpcd.conf
+    ```
 6. Scroll down to the bottom and you should set the lines similar to below.
-```
-interface eth0
-	static ip_address= [IPv4 Address of the Pihole]/24
-	static ip6_address= [IPv6 Address of the Pihole]/64
-	static routers=[IP Address of the router]
-	static domain_name_servers=[IP Address of the router] [LAN IPv6 Address of the router]
-```
+    ```
+    interface eth0
+        static ip_address= [IPv4 Address of the Pihole]/24
+        static ip6_address= [IPv6 Address of the Pihole]/64
+        static routers=[IP Address of the router]
+        static domain_name_servers=[IP Address of the router] [LAN IPv6 Address of the router]
+    ```
 7. Restart services:
-```
-sudo service pihole-FTL restart 
-sudo systemctl restart dhcpcd 
-sudo service unbound restart
-```
+    ```
+    sudo service pihole-FTL restart 
+    sudo systemctl restart dhcpcd 
+    sudo service unbound restart
+    ```
 ### Sources
 * https://www.youtube.com/watch?v=FnFtWsZ8IP0&t=851s
 * https://docs.pi-hole.net/guides/dns/unbound/
@@ -768,32 +767,32 @@ sudo service unbound restart
 Turn the Pi into a VPN server. When connected to any public network, being able to VPN to the Pi at home provides you with security/privacy and all access to your home network (i.e., essentially connected to your home WiFi network while away from home).
 ### Installation
 1. Update and Upgrade:
-```
-sudo apt update
-sudo apt full-upgrade
-```
+    ```
+    sudo apt update
+    sudo apt full-upgrade
+    ```
 2. Install curl:
-```
-sudo apt install curl -y
-```
+    ```
+    sudo apt install curl -y
+    ```
 3. Install PiVPN:
-```
-sudo curl -L https://install.pivpn.io | bash
-```
+    ```
+    sudo curl -L https://install.pivpn.io | bash
+    ```
 4. Go through the install wizard and make sure you select WireGuard. If you have Pi-Hole, make sure you select Yes when it asks to use Pi-Hole's DNS server for the VPN.
 
 ### Configuration
 1. In your router settings, port forward the port `51820` to your Pi's IP address.
 2. Create your WireGuard profile:
-```
-sudo pivpn add
-```
+    ```
+    sudo pivpn add
+    ```
 
 **To connect to the VPN from your Windows computer** <br>
 Install WireGuard on your computer from https://www.wireguard.com/install/. Next, enter the following into your SSH terminal. Remember to replace the section below with the profile name you created:
-```
-sudo nano /home/pi/configs/[PROFILENAME].conf
-```
+    ```
+    sudo nano /home/pi/configs/[PROFILENAME].conf
+    ```
 Copy everything in this config file and make the same .conf file on your Windows computer by pasting everything in it. Now open WireGuard and open this .conf that you just created. You can now connect to the VPN. <br><br>
 
 **To connect to the VPN from your phone** <br>
@@ -817,133 +816,133 @@ If on your phone, you need to manually edit the "Allowed IPs" to `0.0.0.0/1, 128
 Create your own website hosted on your Pi.
 ### Installation
 1. Update and upgrade:
-```
-sudo apt update
-sudo apt upgrade
-```
+    ```
+    sudo apt update
+    sudo apt upgrade
+    ```
 2. Remove apache2:
-```
-sudo apt remove apache2
-```
+    ```
+    sudo apt remove apache2
+    ```
 3. Install NGINX:
-```
-sudo apt install nginx
-```
-6. Start the service:
-```
-sudo systemctl start nginx
-```
+    ```
+    sudo apt install nginx
+    ```
+4. Start the service:
+    ```
+    sudo systemctl start nginx
+    ```
 ### Editing the Website
-To start editing the website, go to:
-```
-sudo nano /var/www/html/index.html
-```
-Main Config: 
-```
-sudo nano /etc/nginx/nginx.conf
-```
-Site Config: 
-```
-sudo nano /etc/nginx/sites-available/default
-```
-After editing, make sure to run the below to verify the config works.
-```
-sudo nginx -t
-``` 
-Finally, run the below to put the config into action.
-```
-sudo /etc/init.d/nginx reload
-```
+1. To start editing the website, go to:
+    ```
+    sudo nano /var/www/html/index.html
+    ```
+    - Main Config: 
+        ```
+        sudo nano /etc/nginx/nginx.conf
+        ```
+    - Site Config: 
+        ```
+        sudo nano /etc/nginx/sites-available/default
+        ```
+2. After editing, make sure to run the below to verify the config works.
+    ```
+    sudo nginx -t
+    ``` 
+3. Finally, run the below to put the config into action.
+    ```
+    sudo /etc/init.d/nginx reload
+    ```
 ### DDoS Protection
 1. Edit the main config:
-```
-sudo nano /etc/nginx/nginx.conf
-```
+    ```
+    sudo nano /etc/nginx/nginx.conf
+    ```
 2. Inside of http{}, enter the following at the bottom:
-```
-        limit_req_zone $binary_remote_addr zone=global:10m rate=1r/m;
-        limit_conn_zone $binary_remote_addr zone=addr:10m;
-        server {
-           location / {
-               limit_req zone=global burst=10 nodelay;
-               limit_conn addr 1;
-               limit_rate 100k;
-           }
-        }
-```
-After editing, make sure to run the below to verify the config works.
-```
-sudo nginx -t
-``` 
-Finally, run the below to put the config into action.
-```
-sudo /etc/init.d/nginx reload
-```
+    ```
+            limit_req_zone $binary_remote_addr zone=global:10m rate=1r/m;
+            limit_conn_zone $binary_remote_addr zone=addr:10m;
+            server {
+            location / {
+                limit_req zone=global burst=10 nodelay;
+                limit_conn addr 1;
+                limit_rate 100k;
+            }
+            }
+    ```
+3. After editing, make sure to run the below to verify the config works.
+    ```
+    sudo nginx -t
+    ``` 
+4. Finally, run the below to put the config into action.
+    ```
+    sudo /etc/init.d/nginx reload
+    ```
 ### Enable HTTPS
 _DISCLAIMER_: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80. <br>
 _BIG DISCLAIMER_: Make sure the Host Record on your domain provider points to the A/AAAA address (public IP address), not a URL Frame or any other. One Host Record will have the host name `@` with an A/AAAA address for https://example.com, and the other with `www` with an A/AAAA address for https://www.example.com.
 1. Ensure `server_name` is set:
-```
-sudo nano /etc/nginx/sites-available/default
-```
-```
-server_name example.com www.example.com
-```
-```
-sudo nginx -t
-``` 
-```
-sudo /etc/init.d/nginx reload
-```
+    ```
+    sudo nano /etc/nginx/sites-available/default
+    ```
+    ```
+    server_name example.com www.example.com
+    ```
+    ```
+    sudo nginx -t
+    ``` 
+    ```
+    sudo /etc/init.d/nginx reload
+    ```
 2. Install certbot:
-```
-sudo apt-get install certbot python3-certbot-nginx
-```
+    ```
+    sudo apt-get install certbot python3-certbot-nginx
+    ```
 3. Do a dry run to make sure it works before proceeding:
-```
-sudo certbot certonly --nginx --dry-run -d example.com -d www.example.com
-```
+    ```
+    sudo certbot certonly --nginx --dry-run -d example.com -d www.example.com
+    ```
 4. If there are no errors, proceed:
-```
-sudo certbot --nginx -d example.com -d www.example.com
-```
+    ```
+    sudo certbot --nginx -d example.com -d www.example.com
+    ```
 5. Create crontab to schedule renewable of certificates (do `sudo crontab -e` in addition to below):
-```
-crontab -e
-```
-```
-0 12 * * * /usr/bin/certbot renew --quiet
-```
+    ```
+    crontab -e
+    ```
+    ```
+    0 12 * * * /usr/bin/certbot renew --quiet
+    ```
 ### Blocking IP's
 If you notice a suspicious IP traffic, perform the following to block access from that IP.
 1. Open the site config:
-```
-sudo nano /etc/nginx/sites-available/default
-```
+    ```
+    sudo nano /etc/nginx/sites-available/default
+    ```
 2. Enter the following under `location`:
-```
-        location / {
-                deny [IP ADDRESS];
-        }
-```
+    ```
+            location / {
+                    deny [IP ADDRESS];
+            }
+    ```
 3. Confirm config and reload:
-```
-sudo nginx -t
-```
-```
-sudo /etc/init.d/nginx reload
-```
+    ```
+    sudo nginx -t
+    ```
+    ```
+    sudo /etc/init.d/nginx reload
+    ```
 ### Troubleshooting
 If you can't install NGINX, it's likely because you have something installed that is currently using port 80 on the Pi. Follow the below steps to change NGINX's port, however, doing so will render you unable to enable HTTPS on the website.
 1. Edit the default configuration so NGINX listens to a different port (default is 80) to avoid conflicts:
-```
-sudo nano /etc/nginx/sites-enabled/default
-```
+    ```
+    sudo nano /etc/nginx/sites-enabled/default
+    ```
 2. Edit the first two lines from 80 to 81 as shown below:
-```
-listen 81 default_server;
-listen [::]:81 default_server;
-```
+    ```
+    listen 81 default_server;
+    listen [::]:81 default_server;
+    ```
 ### Testing
 1. Visit `http://[PIIPADDRESS]`
 ### Sources
@@ -958,23 +957,23 @@ listen [::]:81 default_server;
 View NGINX access log in a UI/dashboard
 ### Installation
 1. Install GoAccess:
-```
-sudo apt-get install goaccess
-```
+    ```
+    sudo apt-get install goaccess
+    ```
 ### Configuration
 1. Open the config file for GoAccess:
-```
-sudo nano /etc/goaccess/goaccess.conf
-```
+    ```
+    sudo nano /etc/goaccess/goaccess.conf
+    ```
 2. Uncomment the following lines:
-```
-time-format %H:%M:%S
-date-format %d/%b/%Y
-```
+    ```
+    time-format %H:%M:%S
+    date-format %d/%b/%Y
+    ```
 3. Under the `Log Format Options` section, enter the following line:
-```
-log-format %h %^[%d:%t %^] "%m %U" %s %b "%R" "%u"
-```
+    ```
+    log-format %h %^[%d:%t %^] "%m %U" %s %b "%R" "%u"
+    ```
 ### Usage
 To output to a terminal and generate an interactive report:
 ```
@@ -989,26 +988,26 @@ goaccess /var/log/nginx/access.log
 Transfer files between your computer and Raspberry Pi.
 ### Installation
 1. Install Netatalk:
-```
-sudo apt-get install netatalk
-```
+    ```
+    sudo apt-get install netatalk
+    ```
 2. Edit the config file by deleting the preceding semicolons `;` and replacing `/xxxx` with `/home`:
-```
-sudo nano /etc/netatalk/afp.conf
-```
-```
-[Homes]
-basedir regex = /home
-```
+    ```
+    sudo nano /etc/netatalk/afp.conf
+    ```
+    ```
+    [Homes]
+    basedir regex = /home
+    ```
 3. You can add a custom directory by adding similar lines as below:
-```
-[HTML]
-path = /var/www/html/
-```
+    ```
+    [HTML]
+    path = /var/www/html/
+    ```
 4. Restart the service:
-```
-sudo systemctl restart netatalk
-```
+    ```
+    sudo systemctl restart netatalk
+    ```
 ### Testing
 For Mac's, open Finder and click on Network. There you should see your Raspberry Pi listed, connect to your pi with the same credentials you use to SSH in.
 ### Troubleshooting
