@@ -497,7 +497,8 @@ For "Advanced DNS settings", I enabled the first two check boxes and also enable
 <br>
 
 **Adding Adlists**<br>
-Click on "Group Management" then "Adlists" and add any adlist you want. I recommend adding the links in green here, https://firebog.net/. You can copy and paste multiple links at a time. <br><br>
+Click on "Group Management" then "Adlists" and add any adlist you want. I recommend adding the OSID adlist: https://dbl.oisd.nl/ <br>
+Another recommended list are the links in green here: https://firebog.net/. You can copy and paste multiple links at a time. <br><br>
 Once added, either enter `pihole -g` into PuTTY or within the WebUI, go to "Tools" then "Update Gravity". Finally, click on "Update".<br><br>
 
 **Adding Whitelists**<br>
