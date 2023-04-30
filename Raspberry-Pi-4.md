@@ -1133,9 +1133,12 @@ If you have any trouble, read the tutorial that this guide is based on. It provi
     ```
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
     ```
-12. Reboot your Pi:
+12. Reboot your Pi and then cd back to your `alt-server` folder:
     ```
     sudo reboot
+    ```
+    ```
+    cd alt-server
     ```
 13. Setup the toolchain:
     ```
