@@ -879,8 +879,10 @@ Create your own website hosted on your Pi.
     sudo /etc/init.d/nginx reload
     ```
 ### Enable HTTPS
-_DISCLAIMER_: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80. <br>
-_BIG DISCLAIMER_: Make sure the Host Record on your domain provider points to the A/AAAA address (public IP address), not a URL Frame or any other. One Host Record will have the host name `@` with an A/AAAA address for https://example.com, and the other with `www` with an A/AAAA address for https://www.example.com.
+_DISCLAIMER_: If you have another app that requires port 80 and can’t be changed, enabling HTTPS for the website will not work as both will need port 80. NGINX can be changed to another port, but then HTTPS will not work. So, you’ll need to uninstall the other app if you want to enable HTTPS.
+
+_DISCLAIMER_: Make sure the Host Record on your domain provider points to the A/AAAA address (public IP address), not a URL Frame or any other. <br>
+One Host Record will have the host name `@` with an A/AAAA address for https://example.com, and the other with `www` with an A/AAAA address for https://www.example.com.
 1. Ensure `server_name` is set:
     ```
     sudo nano /etc/nginx/sites-available/default
