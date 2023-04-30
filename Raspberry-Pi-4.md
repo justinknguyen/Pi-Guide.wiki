@@ -148,9 +148,9 @@ Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware 
     RuntimeWatchdogSec=10
     ShutdownWatchdogSec=10min
     ```
-    What the lines above say is:
-    * Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
-    * On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
+What the lines above say is:
+* Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
+* On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
 3. Reboot:
     ```
     sudo reboot
@@ -878,8 +878,18 @@ Create your own website hosted on your Pi.
     sudo /etc/init.d/nginx reload
     ```
 ### Enable HTTPS
-_DISCLAIMER_: If you have diyHue installed on the same Pi, enabling HTTPS for the website will not work as both will need port 80. <br>
-_BIG DISCLAIMER_: Make sure the Host Record on your domain provider points to the A/AAAA address (public IP address), not a URL Frame or any other. One Host Record will have the host name `@` with an A/AAAA address for https://example.com, and the other with `www` with an A/AAAA address for https://www.example.com.
+_DISCLAIMER 1_: If you have another app installed that uses port 80, try to see if you can change it's port to something else. If not, then HTTPS will not work as NGINX needs port 80.
+
+_DISCLAIMER 2_: Set up the `Host Record` on your domain provider as so:
+- Record 1 (allows users to reach your website with the address format: https://example.com):
+    - Hostname: @
+    - Address: your network's public IP address (https://whatismyipaddress.com/)
+    - Record Type: if you chose your public IPv4 address, choose A. If you chose your IPv6, choose AAAA.
+- Record 2 (allows users to reach your website with the address format: https://www.example.com):
+    - Hostname: www
+    - Address: your network's public IP address (https://whatismyipaddress.com/)
+    - Record Type: if you chose your public IPv4 address, choose A. If you chose your IPv6, choose AAAA.
+
 1. Ensure `server_name` is set:
     ```
     sudo nano /etc/nginx/sites-available/default
