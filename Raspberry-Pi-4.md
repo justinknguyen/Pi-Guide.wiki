@@ -400,49 +400,49 @@ Rclone is to backup anything to any cloud service.
 Monitor the Pi hardware. Most important information to me are CPU temp/load and storage.
 ### Installation
 1. Run everything as sudo:
-```
-sudo su
-```
+    ```
+    sudo su
+    ```
 2. Install Node Exporter:
-```
-docker run -d  --net="host"  --pid="host"  -v "/:/host:ro,rslave"  quay.io/prometheus/node-exporter:latest  --path.rootfs=/host
-```
+    ```
+    docker run -d  --net="host"  --pid="host"  -v "/:/host:ro,rslave"  quay.io/prometheus/node-exporter:latest  --path.rootfs=/host
+    ```
 3. You can test if Node Exporter is running by entering `[PIIPADDRESS]:9100` into your search bar.
 4. Make a directory for Prometheus:
-```
-mkdir Prometheus
-```
+    ```
+    mkdir Prometheus
+    ```
 5. cd into Prometheus:
-```
-cd Prometheus/
-```
+    ```
+    cd Prometheus/
+    ```
 6. Create a `prometheus.yml` file by entering:
-```
-nano prometheus.yml
-```
+    ```
+    nano prometheus.yml
+    ```
 7.  Copy and paste the following in then replace `PIIPADDRESS`:
-```
-global:
-  scrape_interval: 5s
-  external_labels:
-    monitor: 'node'
-scrape_configs:
-  - job_name: 'prometheus'
-    static_configs:
-      - targets: ['PIIPADDRESS:9090'] ## IP Address of the localhost. Match the port to your container port
-  - job_name: 'node-exporter'
-    static_configs:
-      - targets: ['PIIPADDRESS:9100'] ## IP Address of the localhost
-```
+    ```
+    global:
+    scrape_interval: 5s
+    external_labels:
+        monitor: 'node'
+    scrape_configs:
+    - job_name: 'prometheus'
+        static_configs:
+        - targets: ['PIIPADDRESS:9090'] ## IP Address of the localhost. Match the port to your container port
+    - job_name: 'node-exporter'
+        static_configs:
+        - targets: ['PIIPADDRESS:9100'] ## IP Address of the localhost
+    ```
 8. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 9. Install Prometheus:
-```
-docker run -d --name prometheus -p 9090:9090 -v /home/pi/Prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
-```
+    ```
+    docker run -d --name prometheus -p 9090:9090 -v /home/pi/Prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+    ```
 10. Install Grafana:
-```
-docker run -d --name=grafana -p 3000:3000 grafana/grafana
-```
+    ```
+    docker run -d --name=grafana -p 3000:3000 grafana/grafana
+    ```
 ### Configuration
 1. Login to Grafana by typing `[PIIPADDRESS]:3000` into your search bar. The default username and password is `admin`. Click on "Add your first data source" then select "Prometheus".
 2. In the "URL" box, type in `http://[PIIPADDRESS]:9090` then click "Save & Test".
