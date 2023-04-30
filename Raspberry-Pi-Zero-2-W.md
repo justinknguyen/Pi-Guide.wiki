@@ -12,8 +12,6 @@
   * [Pi-Hole, Gravity Sync, and keepalived](#Pi-Hole-Gravity-Sync-and-keepalived)<br>
   * [Hyperion](#Hyperion)<br>
   * [diyHue](#diyHue)<br>
-* [Potential Programs](#Potential-Programs)<br>
-  * [RetroPie](#RetroPie)<br>
 
 [Guide for Raspberry Pi 4](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4)
 
@@ -69,21 +67,21 @@ Once you SSH in, type the following to change your password:
 ### Optional: Change Hostname
 This could’ve been set in the Advanced options page of the Imager. The steps to change the hostname after the fact is listed below.
 1. SSH into Pi, and open the following file by entering:
-```
-sudo nano /etc/hosts
-```
+    ```
+    sudo nano /etc/hosts
+    ```
 2. At the bottom, change `raspberrypi` to whatever name you want for the Pi.
 3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 4. Next, open another file by entering:
-```
-sudo nano /etc/hostname
-```
+    ```
+    sudo nano /etc/hostname
+    ```
 5. Change `raspberrypi` to whatever name you want for the Pi.
 6. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 7. Reboot:
-```
-sudo reboot
-```
+    ```
+    sudo reboot
+    ```
 
 ***
 
@@ -95,18 +93,18 @@ The following programs should be installed and configured in the order listed. O
 Automatically update and upgrade Raspberry Pi.
 ### Installation
 1. Enter:
-```
-sudo apt-get update
-sudo apt-get install unattended-upgrades
-```
+    ```
+    sudo apt-get update
+    sudo apt-get install unattended-upgrades
+    ```
 2. Test with a dry run:
-```
-sudo unattended-upgrade -d -v --dry-run
-```
+    ```
+    sudo unattended-upgrade -d -v --dry-run
+    ```
 3. Enable by selecting `Yes`:
-```
-sudo dpkg-reconfigure --priority=low unattended-upgrades
-```
+    ```
+    sudo dpkg-reconfigure --priority=low unattended-upgrades
+    ```
 ### Sources
 * https://www.seancarney.ca/2021/02/06/secure-your-raspberry-pi-by-enabling-automatic-software-updates/
 <br>
@@ -115,31 +113,31 @@ sudo dpkg-reconfigure --priority=low unattended-upgrades
 Reboot the Pi when there is a hardware failure. The Raspberry Pi has a hardware watchdog built in that will power cycle it if the chip is not refreshed within a certain interval.
 ### Configuration
 1. Check if you have `/dev/watchdog` by entering:
-```
-ls -al /dev/watchdog*
-```
-You should see something similar below:
-```
-pi@pi4:~ $ ls -al /dev/watchdog*
-crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
-crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
-```
+    ```
+    ls -al /dev/watchdog*
+    ```
+    You should see something similar below:
+    ```
+    pi@pi4:~ $ ls -al /dev/watchdog*
+    crw------- 1 root root  10, 130 Feb  9 23:22 /dev/watchdog
+    crw------- 1 root root 250,   0 Feb  9 23:22 /dev/watchdog0
+    ```
 2. Enter: 
-```
-sudo nano /etc/systemd/system.conf
-```
-Then uncomment and set the following lines to:
-```
-RuntimeWatchdogSec=10
-ShutdownWatchdogSec=10min
-```
-What the lines above say is:
-* Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
-* On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
+    ```
+    sudo nano /etc/systemd/system.conf
+    ```
+    Then uncomment and set the following lines to:
+    ```
+    RuntimeWatchdogSec=10
+    ShutdownWatchdogSec=10min
+    ```
+    What the lines above say is:
+    * Refresh the hardware watchdog every 10 seconds. If for some reason the refresh fails (I believe after 3 intervals; i.e. 30s) power cycle the system.
+    * On shutdown, if the system takes more than 10 minutes to reboot, power cycle the system.
 3. Reboot:
-```
-sudo reboot
-``` 
+    ```
+    sudo reboot
+    ``` 
 ### Testing
 _Optional:_ run a "fork bomb" on your shell:
 ```
@@ -155,43 +153,43 @@ Running this code will render your Raspberry Pi inaccessible until it’s reset 
 Containerize certain programs for easy removal. Finding guides for docker container programs are harder than finding guides to normally install programs. The benefit for docker is being able to quickly and easily remove the entire program, which is much harder than normally installed programs. Installing docker containers can also be easier as there is a less chance of it conflicting with other programs.
 ### Installation
 1. Update and Upgrade:
-```
-sudo apt-get update && sudo apt-get upgrade
-```
+    ```
+    sudo apt-get update && sudo apt-get upgrade
+    ```
 2. Install Docker:
-```
-curl -sSL https://get.docker.com | sh
-```
+    ```
+    curl -sSL https://get.docker.com | sh
+    ```
 3. Add a Non-Root User to the Docker Group:
-```
-sudo usermod -aG docker pi
-```
+    ```
+    sudo usermod -aG docker pi
+    ```
 4. Then add permissions to the current user:
-```
-sudo usermod -aG docker ${USER}
-```
+    ```
+    sudo usermod -aG docker ${USER}
+    ```
 5. Check it running with:
-```
-groups ${USER}
-```
+    ```
+    groups ${USER}
+    ```
 6. Reboot:
-```
-sudo reboot
-```
+    ```
+    sudo reboot
+    ```
 7. Install Docker-Compose:
-```
-sudo apt-get install libffi-dev libssl-dev
-sudo apt install python3-dev
-sudo apt-get install -y python3 python3-pip
-```
+    ```
+    sudo apt-get install libffi-dev libssl-dev
+    sudo apt install python3-dev
+    sudo apt-get install -y python3 python3-pip
+    ```
 8. Once python3 and pip3 are installed, run:
-```
-sudo pip3 install docker-compose
-```
+    ```
+    sudo pip3 install docker-compose
+    ```
 9. Enable the Docker system service to start your containers on boot:
-```
-sudo systemctl enable docker
-```
+    ```
+    sudo systemctl enable docker
+    ```
 ### Testing
 Test by running the Hello World container:
 ```
@@ -205,18 +203,18 @@ docker run hello-world
 Provides GUI for docker containers to easily manage.
 ### Installation
 1. Update and Upgrade:
-```
-sudo apt update
-sudo apt upgrade
-```
+    ```
+    sudo apt update
+    sudo apt upgrade
+    ```
 2. Install Portainer
-```
-sudo docker pull portainer/portainer-ce:latest
-```
+    ```
+    sudo docker pull portainer/portainer-ce:latest
+    ```
 3. Run Portainer
-```
-sudo docker run -d -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:latest
-```
+    ```
+    sudo docker run -d -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:latest
+    ```
 A few of the big things we do here is first define the ports we want Portainer to have access to. In our case, this will be port 9000. 
 We assign this docker container the name “portainer” so we can quickly identify it if we ever needed.
 Additionally, we also tell the Docker manager that we want it to restart this Docker if it is ever unintentionally offline.
@@ -231,54 +229,54 @@ Using BluetoothLowEnergy (BLE) to detect the distance away from the Pi using a B
 ### Installation
 You may want to disable Pi-Hole temporarily before proceeding.
 1. Create a new folder to store your room-assistant files in with:
-```
-mkdir -p ~/room-assistant/config
-```
+    ```
+    mkdir -p ~/room-assistant/config
+    ```
 2. Create a new config file with:
-```
-nano ~/room-assistant/config/local.yml
-```
+    ```
+    nano ~/room-assistant/config/local.yml
+    ```
 3. Paste the following in with the proper replacements (click on the second link under Sources to learn how to use BLE and configure with your iPhone):
-```
-global:
-  integrations:
-    - homeAssistant
-    - bluetoothClassic
-homeAssistant:
-  mqttUrl: 'mqtt://homeassistant.local:1883'
-  mqttOptions:
-    username: youruser
-    password: yourpass
-bluetoothClassic:
-  addresses:
-    - <bluetooth-mac-of-device-to-track>
-```
+    ```
+    global:
+    integrations:
+        - homeAssistant
+        - bluetoothClassic
+    homeAssistant:
+    mqttUrl: 'mqtt://homeassistant.local:1883'
+    mqttOptions:
+        username: youruser
+        password: yourpass
+    bluetoothClassic:
+    addresses:
+        - <bluetooth-mac-of-device-to-track>
+    ```
 4. To save the file, press `Ctrl+X` then `Y` then `Enter`. You can now follow the steps outlined under [How to Setup Room Assistant (on Pi Zero 2 W) with Home Assistant (on Pi 4)](#How-to-Setup-Room-Assistant-on-Pi-Zero-2-W-with-Home-Assistant-on-Pi-4).
 5. Create the docker-compose file with:
-```
-nano ~/room-assistant/docker-compose.yml
-```
+    ```
+    nano ~/room-assistant/docker-compose.yml
+    ```
 6. Paste the following in and save: 
-```
-version: '3'
-services:
-  room-assistant:
-    image: mkerix/room-assistant
-    restart: unless-stopped
-    network_mode: host
-    privileged: true
-    volumes:
-      - /var/run/dbus:/var/run/dbus
-      - /home/pi/room-assistant/config:/room-assistant/config
-```
+    ```
+    version: '3'
+    services:
+    room-assistant:
+        image: mkerix/room-assistant
+        restart: unless-stopped
+        network_mode: host
+        privileged: true
+        volumes:
+        - /var/run/dbus:/var/run/dbus
+        - /home/pi/room-assistant/config:/room-assistant/config
+    ```
 7. cd into the room-assistant directory:
-```
-cd ~/room-assistant
-```
+    ```
+    cd ~/room-assistant
+    ```
 8. Install Room Assistant:
-```
-docker-compose up
-```
+    ```
+    docker-compose up
+    ```
 9. Check Portainer if Room Assistant is running correctly.
 ### How to Setup Room Assistant (on Pi Zero 2 W) with Home Assistant (on Pi 4)
 Head to [Mosquitto](#Mosquitto) and complete the steps. After completing, login to the WebUI of Home Assistant and head over to Configuration>Devices & Services. Next, add the "MQTT" integration and set the following fields to:
@@ -294,25 +292,25 @@ Within your Room Assistant config file (Step 3 of Configuration), replace `homea
 Finally, follow this YouTube video to learn how to setup simple cards and automations in Home Assistant with Room Assistant: https://www.youtube.com/watch?v=x5ublCxDDWE&t=379s.
 ### Optional: Install Beta Version
 1. Edit `docker-compose.yml` to:
-```
-sudo nano ~/room-assistant/docker-compose.yml
-```
-```
-version: '3'
-services:
-  room-assistant:
-    image: mkerix/room-assistant:beta
-    restart: unless-stopped
-    network_mode: host
-    privileged: true
-    volumes:
-      - /var/run/dbus:/var/run/dbus
-      - /home/pi/room-assistant/config:/room-assistant/config
-```
+    ```
+    sudo nano ~/room-assistant/docker-compose.yml
+    ```
+    ```
+    version: '3'
+    services:
+    room-assistant:
+        image: mkerix/room-assistant:beta
+        restart: unless-stopped
+        network_mode: host
+        privileged: true
+        volumes:
+        - /var/run/dbus:/var/run/dbus
+        - /home/pi/room-assistant/config:/room-assistant/config
+    ```
 2. cd to where the `docker-compose.yml` is and enter:
-```
-docker-compose stop && docker-compose up
-```
+    ```
+    docker-compose stop && docker-compose up
+    ```
 ### Troubleshooting
 Sometimes Room Assistant bluetooth communication stops working (perhaps due to updating/reinstalling NodeJS). Run the following command to fix it:
 ```
@@ -338,45 +336,45 @@ MQTT communication. This is how the Pi Zero 2 W can communicate with the Pi 4 an
 This will NOT be installed on the Pi Zero 2 W, instead it will be installed on the Pi 4. This guide is placed here for convenience with setting up with Room Assistant.
 ### Installation
 1. SSH into Pi 4 and enter:
-```
-sudo apt update
-sudo apt upgrade
-```
+    ```
+    sudo apt update
+    sudo apt upgrade
+    ```
 2. Install Mosquitto:
-```
-sudo apt install mosquitto mosquitto-clients
-```
+    ```
+    sudo apt install mosquitto mosquitto-clients
+    ```
 3. Check status:
-```
-sudo systemctl status mosquitto
-```
+    ```
+    sudo systemctl status mosquitto
+    ```
 ### Configuration
 1. Create a username and password. This will be used for Home Assistant:
-```
-mosquitto_passwd -c passwordfile [USERNAME]
-```
+    ```
+    mosquitto_passwd -c passwordfile [USERNAME]
+    ```
 2. Edit the config file:
-```
-sudo nano /etc/mosquitto/mosquitto.conf
-```
+    ```
+    sudo nano /etc/mosquitto/mosquitto.conf
+    ```
 3. Add the following lines to the bottom. This will allow you to use your Pi's IP address when testing.
-```
-listener 1883
-allow_anonymous true
-```
+    ```
+    listener 1883
+    allow_anonymous true
+    ```
 4. Reboot:
-```
-sudo reboot
-```
+    ```
+    sudo reboot
+    ```
 ### Testing
 1. On the Pi 4, enter the following:
-```
-mosquitto_sub -h [PIIPADDRESS] -t "mqtt/pimylifeup"
-```
+    ```
+    mosquitto_sub -h [PIIPADDRESS] -t "mqtt/pimylifeup"
+    ```
 2. Open up another SSH terminal into the Pi 4 (keep the other one open still), and enter the following:
-```
-mosquitto_pub -h [PIIPADDRESS] -t "mqtt/pimylifeup" -m "Hello world"
-```
+    ```
+    mosquitto_pub -h [PIIPADDRESS] -t "mqtt/pimylifeup" -m "Hello world"
+    ```
 3. You should see `Hello World` in your original terminal.
 ### Sources
 * https://pimylifeup.com/raspberry-pi-mosquitto-mqtt-server/
@@ -394,131 +392,130 @@ This install guide will begin by setting up syncing between the two Pi's. Adding
 1. Match your settings in Pi-Hole in your second Pi with your primary Pi.
 2. Disable DHCP in Pi-Hole settings.
 3. SSH into second Pi and enter:
-```
-sudo apt update && sudo apt install sqlite3 sudo git rsync ssh
-```
+    ```
+    sudo apt update && sudo apt install sqlite3 sudo git rsync ssh
+    ```
 4. Ensure passwordless sudo. On secondary Pi, enter:
-```
-sudo EDITOR=nano visudo
-```
+    ```
+    sudo EDITOR=nano visudo
+    ```
 5. Scroll down to where you see `%sudo ALL=(ALL:ALL) ALL` and comment it out with `#`. Enter the following underneath it:
-```
-%sudo ALL=(ALL:ALL) NOPASSWD:ALL
-```
+    ```
+    %sudo ALL=(ALL:ALL) NOPASSWD:ALL
+    ```
 6. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 7. Reboot:
-```
-sudo reboot
-```
+    ```
+    sudo reboot
+    ```
 8. Repeat Steps 3-7 on your primary Pi.
 9. On both Pi's, enter:
-```
-curl -sSL https://gravity.vmstan.com | bash
-```
+    ```
+    curl -sSL https://gravity.vmstan.com | bash
+    ```
 10. You will receive prompts to enter an IP Address and host name. On the primary Pi, enter the secondary Pi's IP Address and host name (pi), if it says the authenticity of the host can't be established, enter `yes` in the following prompt. On the secondary Pi, enter the primary Pi's IP Address and host name (pi).
 ### Configuration (Gravity Sync)
 1. Check if there are any differences between the two Pi's in Pi-Hole by entering in the second Pi:
-```
-gravity-sync compare
-```
+    ```
+    gravity-sync compare
+    ```
 2. Pull settings from primary Pi to secondary Pi by entering in the second Pi:
-```
-gravity-sync pull
-```
+    ```
+    gravity-sync pull
+    ```
 3. You should now see adlists and whitelists synchronised between the two Pi's.
 4. Next is to automate this syncing between the two Pi's on a schedule:
-```
-gravity-sync auto
-```
+    ```
+    gravity-sync auto
+    ```
 5. Optional: set sync frequency to 15 mins.
-```
-gravity-sync auto quad
-```
+    ```
+    gravity-sync auto quad
+    ```
 ### Installation (keepalived)
 keepalived is to have a High Availability setup between two Pi's, meaning, one Pi will act as the master server and the other will act as the slave server. When the master server shuts down, internet traffic will be redirected to the slave server until the master server comes back online.
 1. Update:
-```
-sudo apt update
-```
+    ```
+    sudo apt update
+    ```
 2. Install keepalived on both Pi's:
-```
-sudo apt install keepalived
-```
+    ```
+    sudo apt install keepalived
+    ```
 3. Install libipset13 on both Pi's:
-```
-sudo apt install libipset13
-```
+    ```
+    sudo apt install libipset13
+    ```
 4. Enable keepalived on both Pi's:
-```
-sudo systemctl enable keepalived.service
-```
+    ```
+    sudo systemctl enable keepalived.service
+    ```
 5. We will now create the pihole-FTL service check script. Run the following commands on both Pi's:
-```
-sudo mkdir /etc/scripts
-sudo nano /etc/scripts/chk_ftl
-```
+    ```
+    sudo mkdir /etc/scripts
+    sudo nano /etc/scripts/chk_ftl
+    ```
 6. Copy and paste the following in:
-```
-#!/bin/sh
+    ```
+    #!/bin/sh
 
-STATUS=$(ps ax | grep -v grep | grep pihole-FTL)
+    STATUS=$(ps ax | grep -v grep | grep pihole-FTL)
 
-if [ "$STATUS" != "" ]
-then
-    exit 0
-else
-    exit 1
-fi
-```
+    if [ "$STATUS" != "" ]
+    then
+        exit 0
+    else
+        exit 1
+    fi
+    ```
 7. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 8. Enter on both Pi's:
-```
-sudo chmod 755 /etc/scripts/chk_ftl
-```
+    ```
+    sudo chmod 755 /etc/scripts/chk_ftl
+    ```
 9. Now we will add the keepalived configuration on the primary Pi-hole machine, the Master/Active server. Change the settings according to your setup.
-```
-sudo nano /etc/keepalived/keepalived.conf
-```
+    ```
+    sudo nano /etc/keepalived/keepalived.conf
+    ```
 10. Copy and paste the following in (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
-```
-global_defs {
-router_id pihole-dns-01
-script_user root
-enable_script_security
-}
- 
-vrrp_script chk_ftl {
-script "/etc/scripts/chk_ftl"
-interval 1
-weight -10
-}
- 
-vrrp_instance PIHOLE {
-state MASTER
-interface eth0
-virtual_router_id 55
-priority 150
-advert_int 1
-unicast_src_ip [PRIMARYPIIPADDRESS]
-unicast_peer {
-[SECONDARYPIIPADDRESS]
-}
- 
-authentication {
-auth_type PASS
-auth_pass xxXXxxXX
-}
- 
-virtual_ipaddress {
-[LANIPv4PREFIX].20/24
-}
- 
-track_script {
-chk_ftl
-}
- 
-}
-```
+    ```
+    global_defs {
+        router_id pihole-dns-01
+        script_user root
+        enable_script_security
+    }
+    
+    vrrp_script chk_ftl {
+        script "/etc/scripts/chk_ftl"
+        interval 1
+        weight -10
+    }
+    
+    vrrp_instance PIHOLE {
+        state MASTER
+        interface eth0
+        virtual_router_id 55
+        priority 150
+        advert_int 1
+        unicast_src_ip [PRIMARYPIIPADDRESS]
+        unicast_peer {
+            [SECONDARYPIIPADDRESS]
+        }
+    
+        authentication {
+            auth_type PASS
+            auth_pass xxXXxxXX
+        }
+    
+        virtual_ipaddress {
+            [LANIPv4PREFIX].20/24
+        }
+    
+        track_script {
+            chk_ftl
+        }
+    }
+    ```
 Explanation of the options:
 * router_id: should be an unique name, for instance your Pi-hole hostname
 * state: describes which server is the Master/Active and which is the Backup/Standby server.
@@ -530,147 +527,144 @@ Explanation of the options:
 * auth_pass: create your own (max 8 character) password. Must be the same on the Master and Backup configs.
 * virtual_ipaddress: this will be the High Availability IP address.
 11. If you have IPv6 enabled on Pi-Hole, enter the following after everything above. I suggest you double-check your IPv6 address' with `ifconfig`. (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
-```
-vrrp_instance PIHOLEv6 {
-state MASTER
-interface eth0
-virtual_router_id 65
-priority 150
-advert_int 1
-unicast_src_ip [PRIMARYPIIPv6ADDRESS]
-unicast_peer {
-[SECONDARYPIIPv6ADDRESS]
-}
- 
-authentication {
-auth_type PASS
-auth_pass xxXXxxXX
-}
- 
-virtual_ipaddress {
-[LANIPv6PREFIX]::20/64
-}
- 
-track_script {
-chk_ftl
-}
- 
-}
-```
+    ```
+    vrrp_instance PIHOLEv6 {
+        state MASTER
+        interface eth0
+        virtual_router_id 65
+        priority 150
+        advert_int 1
+        unicast_src_ip [PRIMARYPIIPv6ADDRESS]
+        unicast_peer {
+            [SECONDARYPIIPv6ADDRESS]
+        }
+    
+        authentication {
+            auth_type PASS
+            auth_pass xxXXxxXX
+        }
+    
+        virtual_ipaddress {
+            [LANIPv6PREFIX]::20/64
+        }
+    
+        track_script {
+            chk_ftl
+        }
+    }
+    ```
 12. Now we will add the keepalived configuration on the secondary Pi-hole machine, the Backup/Standby server.
-```
-sudo nano /etc/keepalived/keepalived.conf
-```
+    ```
+    sudo nano /etc/keepalived/keepalived.conf
+    ```
 13. Copy and paste the following in (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
-```
-global_defs {
-router_id pihole-dns-02
-script_user root
-enable_script_security
-}
- 
-vrrp_script chk_ftl {
-script "/etc/scripts/chk_ftl"
-interval 1
-weight -10
-}
- 
-vrrp_instance PIHOLE {
-state BACKUP
-interface wlan0
-virtual_router_id 55
-priority 100
-advert_int 1
-unicast_src_ip [SECONDARYPIIPADDRESS]
-unicast_peer {
-[PRIMARYPIIPADDRESS]
-}
- 
-authentication {
-auth_type PASS
-auth_pass xxXXxxXX
-}
- 
-virtual_ipaddress {
-[LANIPv4PREFIX].20/24
-}
- 
-track_script {
-chk_ftl
-}
- 
-}
-```
+    ```
+    global_defs {
+        router_id pihole-dns-02
+        script_user root
+        enable_script_security
+    }
+    
+    vrrp_script chk_ftl {
+        script "/etc/scripts/chk_ftl"
+        interval 1
+        weight -10
+    }
+    
+    vrrp_instance PIHOLE {
+        state BACKUP
+        interface wlan0
+        virtual_router_id 55
+        priority 100
+        advert_int 1
+        unicast_src_ip [SECONDARYPIIPADDRESS]
+        unicast_peer {
+            [PRIMARYPIIPADDRESS]
+        }
+        
+        authentication {
+            auth_type PASS
+            auth_pass xxXXxxXX
+        }
+        
+        virtual_ipaddress {
+            [LANIPv4PREFIX].20/24
+        }
+        
+        track_script {
+            chk_ftl
+        }
+    }
+    ```
 14. If you have IPv6 enabled on Pi-Hole, enter the following after everything above. I suggest you double-check your IPv6 address' with `ifconfig`. (<ins>IMPORTANT:</ins> the password you enter below has a maximum of 8 characters):
-```
-vrrp_instance PIHOLEv6 {
-state BACKUP
-interface wlan0
-virtual_router_id 65
-priority 100
-advert_int 1
-unicast_src_ip [SECONDARYPIIPv6ADDRESS]
-unicast_peer {
-[PRIMARYPIIPv6ADDRESS]
-}
- 
-authentication {
-auth_type PASS
-auth_pass xxXXxxXX
-}
- 
-virtual_ipaddress {
-[LANIPv6PREFIX]::20/64
-}
- 
-track_script {
-chk_ftl
-}
- 
-}
-```
+    ```
+    vrrp_instance PIHOLEv6 {
+        state BACKUP
+        interface wlan0
+        virtual_router_id 65
+        priority 100
+        advert_int 1
+        unicast_src_ip [SECONDARYPIIPv6ADDRESS]
+        unicast_peer {
+            [PRIMARYPIIPv6ADDRESS]
+        }
+        
+        authentication {
+            auth_type PASS
+            auth_pass xxXXxxXX
+        }
+        
+        virtual_ipaddress {
+            [LANIPv6PREFIX]::20/64
+        }
+        
+        track_script {
+            chk_ftl
+        }
+    }
+    ```
 15. Restart keepalived on both Pi's:
-```
-sudo systemctl restart keepalived.service
-```
+    ```
+    sudo systemctl restart keepalived.service
+    ```
 ### Configuration (keepalived)
 Head into your router settings and replace the DNS servers for Pi-Hole with the virtual IP address you configured with keepalived.
 ### Testing (keepalived)
 1. Check the status of keepalived on both Pi's:
-```
-sudo systemctl status keepalived.service
-```
+    ```
+    sudo systemctl status keepalived.service
+    ```
 2. In your command terminal on Windows, check if both Pi's are responding by pinging them:
-```
-ping [PRIMARYPIIPADDRESS]
-ping [SECONDARYPIIPADDRESS]
-```
+    ```
+    ping [PRIMARYPIIPADDRESS]
+    ping [SECONDARYPIIPADDRESS]
+    ```
 3. Now, ping the virtual IP address:
-```
-ping [VIRTUALIPADDRESS]
-```
+    ```
+    ping [VIRTUALIPADDRESS]
+    ```
 4. In our case, there is a noticeable time difference between the ping from Pi 4 and Pi Zero 2 W. This is because the Pi 4 is connected by ethernet, whereas the Pi Zero 2 W is not. This makes it easy to see the switching between the two Pi's in real time. If you can't tell the difference between the two Pi's by this method, you can manually check the logs of each by entering `sudo systemctl status keepalived.service`. Start by pinging our virtual IP address constantly by entering:
-```
-ping [VIRTUALIPADDRESS] -t
-```
+    ```
+    ping [VIRTUALIPADDRESS] -t
+    ```
 5. Now, `sudo reboot` the primary Pi and you can see the time jump up randomly; the virtual IP address switched to our secondary Pi. Once the primary Pi boots back up, we can see the time lower and become consistent. If your virtual IP address does not switch back to the primary Pi, follow the Troubleshooting steps below. 
 6. Instead of rebooting to test, you could also stop and start the service on either Pi's:
-```
-sudo systemctl stop keepalived.service
-```
-```
-sudo systemctl start keepalived.service
-```
+    ```
+    sudo systemctl stop keepalived.service
+    ```
+    ```
+    sudo systemctl start keepalived.service
+    ```
 ### Troubleshooting
 In my case, the virtual IP address does not switch back to the primary Pi after a reboot without restarting keepalived with `sudo systemctl restart keepalived.service`. So, all we have to do is make a crontask to automate this restart when the Pi boots back up.
 1. Enter on both Pi's (try without `sudo` also as files are different between the two for somereason):
-```
-sudo crontab -e
-```
+    ```
+    sudo crontab -e
+    ```
 2. Copy and paste the following in at the bottom:
-```
-@reboot sleep 60 && sudo systemctl restart keepalived.service
-```
+    ```
+    @reboot sleep 60 && sudo systemctl restart keepalived.service
+    ```
 3. To save the file, press `Ctrl+X` then `Y` then `Enter`.
 <!-- -->
 <br>
@@ -680,24 +674,24 @@ Unsure if this is needed, but I've also set a delay for when Pi-Hole starts up a
 sudo nano /etc/pihole/pihole-FTL.conf
 ```
 1. Then copy and paste the following in:
-```
-DELAY_STARTUP=5
-```
+    ```
+    DELAY_STARTUP=5
+    ```
 2. Another delay was added inside the keepalived config file:
-```
-sudo nano /etc/keepalived/keepalived.conf
-```
+    ```
+    sudo nano /etc/keepalived/keepalived.conf
+    ```
 3. Then copy and paste the following in under `enable_script_security` at the top:
-```
-vrrp_startup_delay 5.5
-```
+    ```
+    vrrp_startup_delay 5.5
+    ```
 4. Finally, restart services:
-```
-sudo service pihole-FTL restart 
-sudo systemctl restart dhcpcd 
-sudo service unbound restart
-sudo systemctl restart keepalived.service
-```
+    ```
+    sudo service pihole-FTL restart 
+    sudo systemctl restart dhcpcd 
+    sudo service unbound restart
+    sudo systemctl restart keepalived.service
+    ```
 **Important Note** <br>
 I sometimes experience a problem where the second Pi gets queries even if the keepalived service is stopped. Try removing the IPv6 vrrp block from the keepalived config file, then test for any more queries. If you see no more queries, then add it back and see if it happens again. <br><br> 
 If it happens again, then it’s definitely an IPv6 problem and the reason is because of the file in our router when setting up Unbound [here](https://github.com/justinknguyen/PiGuide/wiki/Raspberry-Pi-4#getting-ipv6-to-work-with-unbound). The fix would be to keep the file but instead of the IP addresses of the Pi's, enter the IPv6 vrrp address when we setup keepalived. You should also disable router advertisement for IPv6 in router settings (this will render IPv6 unusable) then renable it after applying the IPv6 vrrp in the router file and seeing if everything seems ok.
@@ -714,17 +708,17 @@ Used to sync smart lights to picture on display. Far cheaper alternative to the 
 
 ### Installation
 1. First we import the public key from Hyperion:
-```
-wget -qO- https://apt.hyperion-project.org/hyperion.pub.key | sudo gpg --dearmor -o /usr/share/keyrings/hyperion.pub.gpg
-```
+    ```
+    wget -qO- https://apt.hyperion-project.org/hyperion.pub.key | sudo gpg --dearmor -o /usr/share/keyrings/hyperion.pub.gpg
+    ```
 2. After that we enter Hyperion-Project as source of Hyperion:
-```
-echo "deb [signed-by=/usr/share/keyrings/hyperion.pub.gpg] https://apt.hyperion-project.org/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hyperion.list
-```
+    ```
+    echo "deb [signed-by=/usr/share/keyrings/hyperion.pub.gpg] https://apt.hyperion-project.org/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hyperion.list
+    ```
 3. Lastly, we update the package list and install Hyperion:
-```
-sudo apt-get update && sudo apt-get install hyperion
-```
+    ```
+    sudo apt-get update && sudo apt-get install hyperion
+    ```
 
 ### Parts List
 * [USB 2.0 1080p 30Hz Capture Card](https://www.amazon.ca/gp/product/B08F6ZD2RK/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
@@ -759,23 +753,23 @@ If you want to make it so it turns off when it detects rainbow bars, use the fol
 
 ## diyHue
 Turn the Raspberry Pi into another Hue Bridge for multiple entertainment areas/hue sync instances.
-### Pre-Installation
+### Prerequisites
 If you have Pi-Hole installed, you will need to change the port as diyHue will now need to use the default port (80).
 1. Go to:
-```
-sudo nano /etc/lighttpd/lighttpd.conf
-```
+    ```
+    sudo nano /etc/lighttpd/lighttpd.conf
+    ```
 2. Change the line that says `server.port = 80` to `server.port = 8080`.
 3. Restart the service:
-```
-sudo service lighttpd restart
-```
+    ```
+    sudo service lighttpd restart
+    ```
 4. You can test and access Pi-Hole's webui using `[PIIPADDRESS]:8080`.
 ### Installation
 1. Enter the below and replace the X's with the Pi's MAC address:
-```
-docker run -d --name diyHue --restart=always --network=host -e MAC=XX:XX:XX:XX:XX:XX -v /mnt/hue-emulator/config:/opt/hue-emulator/config diyhue/core:latest
-```
+    ```
+    docker run -d --name diyHue --restart=always --network=host -e MAC=XX:XX:XX:XX:XX:XX -v /mnt/hue-emulator/config:/opt/hue-emulator/config diyhue/core:latest
+    ```
 2. Check the container is running using Portainer.
 ### Configuration
 1. Access the webui using `[PIIPADDRESS]`.
@@ -788,20 +782,6 @@ docker run -d --name diyHue --restart=always --network=host -e MAC=XX:XX:XX:XX:X
 * https://diyhue.readthedocs.io/en/latest/getting_started.html#docker-install
 * https://diyhue.discourse.group/t/app-requires-update-of-hue-bridge-update-fails/233
 * https://raspberrypi.stackexchange.com/questions/52090/how-do-i-change-pi-holes-url-path#:~:text=There%20are%20many%20ways%20that,port%20number%20such%20as%208080%20.
-
-***
-
-# Potential Programs
-These programs are interesting, but I have no use for them right now.
-## RetroPie
-An emulator that includes a vast library of retro gaming consoles.
-
-**Disclaimer** <br>
-If you want to install [RetroPie](https://retropie.org.uk/), then you'll need to install "Raspberry Pi OS (Legacy)" in the Imager. RetroPie doesn't work on Bullseye (newest version), only on Buster for now.
-### Sources
-* https://retropie.org.uk/docs/Manual-Installation/
-* https://raspberrypi.stackexchange.com/questions/102028/how-do-i-set-my-gpu-split
-
 
 ***
 
